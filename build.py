@@ -1,5 +1,5 @@
 """build.py - makes hardbass_tracker.html out of ui.template, core.js, rmt.js, mod.js, player.inc, host.asm, languages.txt, presets.json and songs.json. Needs mads.exe in C:/coding.   python build.py"""
-import base64, json, os, re, subprocess, tempfile, languages
+import base64, hashlib, json, os, re, subprocess, tempfile, languages
 HERE = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
 need = 'compare_with_bar_count load_loop_bar load_frames_per_step load_silent_noise_position info_screen sound_first_frame sound_frame_count lead_period_low lead_period_high chord_notes lead_event_note lead_event_instrument instrument_volume_curve_low instrument_volume_curve_high instrument_arpeggio_or_glide instrument_vibrato_delay instrument_vibrato_table instrument_release_position instrument_pulse_movement pulse_width_table vibrato_table channel_3_event_start channel_3_event_note channel_3_pitch channel_3_volume screen_bar_count screen_frames_per_step bar_bass_pattern bar_lead_pattern bar_drum_pattern pattern_address_low pattern_address_high sample_frame_address_low sample_frame_address_high'.split()
 with tempfile.TemporaryDirectory() as t:
@@ -15,6 +15,9 @@ for k, v in (('PRESETS', json.dumps({**json.loads(rd('presets.json')), **json.lo
 # version: the number in core.js + a build number. It goes up only if the page has changed, and starts again at 0001 with a new number in core.js
 out = os.path.join(HERE, 'hardbass_tracker.html'); old = open(out, encoding='utf-8').read() if os.path.exists(out) else ''
 main = re.search(r"const VERSION = '([\d.]+)'", o)[1]; was = re.search(r"const VERSION = '" + re.escape(main) + r"\.(\d{4})'", old); n = int(was[1]) if was else 0
-page = lambda n: o.replace(f"const VERSION = '{main}'", f"const VERSION = '{main}.{n:04d}'", 1)
+# security: only the scripts of this page may run (known by their SHA-256), and the page may not load or send anything. So after a change by hand in hardbass_tracker.html nothing works: change the sources and build
+def page(n):
+    p = o.replace(f"const VERSION = '{main}'", f"const VERSION = '{main}.{n:04d}'", 1); scripts = re.findall(r'(?s)<script>(.*?)</script>', p); assert len(scripts) == p.count('<script') == 3, len(scripts)
+    return p.replace('/*POLICY*/', "default-src 'none'; script-src " + ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in scripts) + "; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'", 1)
 if not n or page(n) != old: n += 1; open(out, 'w', encoding='utf-8', newline='\n').write(page(n))
 print(f'version {main}.{n:04d},', len(page(n)), 'bytes')

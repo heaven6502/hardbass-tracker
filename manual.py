@@ -30,7 +30,7 @@ if __name__ == '__main__':
     heads = {slug(l.lstrip('# ')) for l in rd('README.md').split('\n') if l.startswith('#')}; bad = [a for a in re.findall(r'href="README.md#([^"]+)"', ''.join(out)) if a not in heads]; assert not bad, bad
     body = '\n'.join(q for q in out if 'href="#your-first-song"' not in q and not q.startswith(('<p><b>Functions:', '<p><b>Help:')))
     page = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardbass tracker manual</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardbass tracker manual</title><style>
 :root{{color-scheme:dark;--cobalt:#2138c9;--ink:#080d45;--deep:#14238f;--soft:#c3ccff;--yellow:#ffdd1f;--cyan:#5fe3ff}}
 *{{box-sizing:border-box}}html{{scroll-padding-top:16px}}
 body{{margin:0;background:var(--ink);color:#fff;font:16px/1.5 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;display:grid;grid-template-columns:230px minmax(0,1fr)}}

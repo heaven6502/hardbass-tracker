@@ -2992,3 +2992,19 @@ it: Impossibile salvare {0}: {1}
 es: No se pudo guardar {0}: {1}
 hu: Nem sikerült menteni: {0}: {1}
 sr: {0} nije mogao da se sačuva: {1}
+
+en: {0} is too big for this tracker.
+de: {0} ist zu groß für diesen Tracker.
+fr: {0} est trop gros pour ce tracker.
+it: {0} è troppo grande per questo tracker.
+es: {0} es demasiado grande para este tracker.
+hu: {0} túl nagy ehhez a trackerhez.
+sr: {0} je prevelik za ovaj tracker.
+
+en: The last song is damaged and could not be opened. This is a demo song.
+de: Der letzte Song ist beschädigt und konnte nicht geöffnet werden. Das hier ist ein Demosong.
+fr: Le dernier morceau est endommagé et n'a pas pu être ouvert. Voici un morceau de démo.
+it: L'ultimo brano è danneggiato e non è stato possibile aprirlo. Questo è un brano demo.
+es: La última canción está dañada y no se pudo abrir. Esta es una canción de demostración.
+hu: Az utolsó dal sérült, nem lehetett megnyitni. Ez egy demódal.
+sr: Poslednja pesma je oštećena i nije mogla da se otvori. Ovo je demo pesma.

@@ -154,6 +154,7 @@ function compile(S) {
   const bcell = (c, h) => {
     if (!c) return 0; if (c === 'x') return 1; const p = S.sounds[c[0]]; if (!p) return 0; const m = c[1] || h.bass, kick = fixed(p), key = [c[0], kick ? 0 : m, !kick && p.pad && p.pad !== 'off' ? h.pad.join('/') : ''].join();
     if (!ids.has(key)) {
+      if (chunks.length > 4096) return 0;   // far more than the player can hold (see the errors below): do not calculate for minutes
       const s = sound(master(S, 0) === 15 ? p : { ...p, vol: master(S, 0) }, m, h.pad, step), n = s.length / FRAME; ids.set(key, first.length); first.push(chunks.length); length.push(n); used[c[0]] = (used[c[0]] || 0) + n;
       for (let i = 0; i < n; i++) chunks.push(s.subarray(i * FRAME, (i + 1) * FRAME));
     }

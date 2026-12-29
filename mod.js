@@ -37,20 +37,20 @@ function readXM(b) {
   if (b.length < 336) throw cut(); if (v.getUint16(58, true) < 0x104) throw Error('This XM was saved with a very old version of the format and cannot be read.');
   const w = a => { if (a < 0 || a + 2 > b.length) throw cut(); return v.getUint16(a, true); }, d = a => { if (a < 0 || a + 4 > b.length) throw cut(); return v.getUint32(a, true); };
   const len = Math.min(256, w(64)), restart = w(66), chans = w(68), np = w(70), ni = w(72), order = [...b.subarray(80, 80 + len)]; if (!len || !chans || chans > 128 || np > 256 || ni > 128) throw Error('The header of this XM is damaged.');
-  let at = 60 + d(60); const pats = [], samples = [null], inst = [null];
+  let at = 60 + d(60), sum = 0; const pats = [], samples = [null], inst = [null], none = Array.from({ length: chans }, () => [0, 0, 0, 0, 0]);   // none: one empty row for all, so that a small file cannot fill the memory
   for (let p = 0; p < np; p++) {
     const head = d(at), rows = w(at + 5), size = w(at + 7), out = []; let q = at + head; at = q + size; if (rows > 256 || at > b.length) throw cut();
-    for (let r = 0; r < rows; r++) { const line = []; for (let c = 0; c < chans; c++) { const x = [0, 0, 0, 0, 0]; if (size && q < at) { const f = b[q]; if (f & 128) { q++; for (let i = 0; i < 5; i++) if (f >> i & 1) x[i] = b[q++]; } else for (let i = 0; i < 5; i++) x[i] = b[q++]; } line.push(x); } out.push(line); }
+    for (let r = 0; r < rows; r++) { if (!size || q >= at) { out.push(none); continue; } const line = []; for (let c = 0; c < chans; c++) { const x = [0, 0, 0, 0, 0]; if (size && q < at) { const f = b[q]; if (f & 128) { q++; for (let i = 0; i < 5; i++) if (f >> i & 1) x[i] = b[q++]; } else for (let i = 0; i < 5; i++) x[i] = b[q++]; } line.push(x); } out.push(line); }
     pats.push(out);
   }
   for (let i = 0; i < ni; i++) {
-    if (at + 29 > b.length) { inst.push(null); continue; } const size = d(at), n = w(at + 27), name = text(at + 4, 22), me = { keys: [], nos: [] }; inst.push(me); if (!n) { at += Math.max(size, 29); continue; }
+    if (at + 29 > b.length) { inst.push(null); continue; } const size = d(at), n = w(at + 27), name = text(at + 4, 22), me = { keys: [], nos: [] }; inst.push(me); if (!n) { at += Math.max(size, 29); continue; } if (n > 128) throw Error('The header of this XM is damaged.');
     const hs = d(at + 29) || 40; me.keys = [...b.subarray(at + 33, at + 129)]; const points = Math.min(12, b[at + 225]), type = b[at + 233], env = Array.from({ length: points }, (_, k) => [w(at + 129 + k * 4), w(at + 131 + k * 4)]), hold = type & 2 ? b[at + 227] : type & 4 ? b[at + 229] : -1;
     /* volume envelope: how many frames until the sound is nearly gone, if it does not stay */
     let frames = 0; if (type & 1 && points > 1) { const top = Math.max(...env.map(q => q[1]), 1), stay = hold >= 0 && hold < points && env[hold][1] > top * .3; if (!stay && env[points - 1][1] <= top * .3) { let k = points - 1; while (k && env[k - 1][1] <= top * .3) k--; const [t0, v0] = env[Math.max(0, k - 1)], [t1, v1] = env[k]; frames = Math.max(1, Math.round(v0 > v1 ? t0 + (t1 - t0) * (v0 - top * .3) / (v0 - v1) : t1)); } }
     at += size; const heads = []; for (let k = 0; k < n; k++, at += hs) heads.push({ len: d(at), from: d(at + 4), size: d(at + 8), vol: Math.min(64, b[at + 12]), fine: v.getInt8(at + 13), type: b[at + 14], rel: v.getInt8(at + 16), name: text(at + 18, 22) });
     for (const q of heads) {
-      if (q.len > b.length) throw cut(); const wide = q.type & 16, n0 = wide ? q.len >> 1 : q.len, a = new Int8Array(n0); if (at + q.len > b.length + 64 && at >= b.length) q.type = 0; let o = 0; for (let j = 0; j < n0; j++) { if (wide) { const p = at + j * 2; o = o + (p + 1 < b.length ? b[p] | b[p + 1] << 8 : 0) & 65535; a[j] = o >> 8 << 24 >> 24; } else { o = o + (at + j < b.length ? b[at + j] : 0) & 255; a[j] = o << 24 >> 24; } } at += q.len;
+      if (q.len > b.length || (sum += q.len) > b.length * 2 + 1e6) throw cut(); const wide = q.type & 16, n0 = wide ? q.len >> 1 : q.len, a = new Int8Array(n0); if (at + q.len > b.length + 64 && at >= b.length) q.type = 0; let o = 0; for (let j = 0; j < n0; j++) { if (wide) { const p = at + j * 2; o = o + (p + 1 < b.length ? b[p] | b[p + 1] << 8 : 0) & 65535; a[j] = o >> 8 << 24 >> 24; } else { o = o + (at + j < b.length ? b[at + j] : 0) & 255; a[j] = o << 24 >> 24; } } at += q.len;
       let from = wide ? q.from >> 1 : q.from, size = wide ? q.size >> 1 : q.size, data = a, rel = q.rel; const loop = (q.type & 3) && size > 2 && from < n0; if (loop) size = Math.min(size, n0 - from);
       if (loop && (q.type & 3) === 2) { data = new Int8Array(from + size * 2); data.set(a.subarray(0, from + size)); for (let j = 0; j < size; j++) data[from + size + j] = a[from + size - 1 - j]; size *= 2; }   // to and fro = a loop of twice the length
       /* samples with a high rate: halve them until the rate is like on the Amiga */

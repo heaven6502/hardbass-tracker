@@ -393,6 +393,8 @@ It needs an instrument that is set to **Chords from the list**. New songs have o
 | **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [README](README.md#player-in-your-own-program) |
 | **Export .wav** | the song once from start to end, 44.1 kHz |
 
+Every button opens the same dialog as **Save file**: choose the folder and the name. Do not rename the two `.inc` files unless your program includes them under the new names. Browsers without the dialog download the files.
+
 **Single channels as sound file:** mute the others, then export the `.wav`. The window says what is missing, and the file name gets an ending such as `_only_bass`.
 
 If a song is over a limit, the exports are blocked and the window shows the reason.
@@ -470,6 +472,9 @@ The keys do not work while the cursor is in a text field. Enter in the title or 
 | "Make a chord first" | the instrument plays chords, but the list is empty: add one in **Roots and chords** |
 | "The copied pattern belongs to ..." | patterns can be pasted only into the same column |
 | "... was saved with a newer tracker" | use the newer version of the tracker |
+| "... is not a song from this tracker" | the file is damaged, too long or something else. The open song stays |
+| "... is too big for this tracker" | song files can have 2 MB, modules 30 MB |
+| "The last song is damaged" | the browser's copy cannot be read. Open the song from your file |
 | Export buttons are grey | the song is over a limit, or for `.wav` all channels are muted. The window says which |
 | A held note stops early | a new sound on the same channel ends it. On channel 3 also a hat does |
 | The release of an instrument is not heard | put the `OFF` some steps before the next note |

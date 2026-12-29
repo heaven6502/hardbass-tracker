@@ -24,7 +24,7 @@ Version 1.3. The version, with a build number (`1.3.0001`), is shown under the n
 2. Click **Play from start**, or press Space to play from the cursor. **Play all demo songs** plays them all in a row and starts over.
 3. Click a step in the pattern and play notes with the keyboard or the piano.
 4. Write **Title** and **Author** above the song list.
-5. **Save file** keeps the song: choose folder and name in the dialog (Chrome and Edge on a computer; other browsers download the file). **Export** makes a program for the Atari.
+5. **Save file** keeps the song: choose folder and name in the dialog (Chrome and Edge on a computer; other browsers download the file). **Export** makes a program for the Atari and asks in the same way.
 
 The browser remembers the current song. Save a file anyway: clearing the browser data deletes it.
 
@@ -299,6 +299,12 @@ A module belongs to its author. Ask before you publish a converted song.
 
 If a song goes over a limit, the tracker says which one, and the exports are blocked.
 
+### Security
+
+- The page loads nothing and sends nothing. Its Content-Security-Policy forbids that, and lets only its own scripts run.
+- Every song file is checked before it opens. Damaged files and files far over the limits are refused, and the open song stays. Most in a file: 2 MB, 255 bars, 512 patterns of each kind, 512 roots, 64 chords, 256 frames for one drum. Modules: 30 MB.
+- The song that the browser remembers is checked in the same way. If it is damaged, the tracker starts with a demo song and says so.
+
 ## Demo songs
 
 | Song | BPM | Shows |
@@ -412,6 +418,8 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `manual.py`, `manual.html` | makes one web page out of the manual; do not edit the page |
 
 ## Building
+
+Do not change `hardbass_tracker.html` by hand: `build.py` writes a checksum of its scripts into the page, and the browser runs no script that does not fit. Change the sources and build.
 
 Needs Python 3, Node.js (only for `songs.js`) and MADS as `C:/coding/mads.exe`.
 
