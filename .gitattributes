@@ -1,0 +1,2 @@
+# keep every file byte for byte: build.py compares the page with the last one
+* -text
