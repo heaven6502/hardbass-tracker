@@ -100,10 +100,10 @@ You can change anything while the song plays; you hear it from the next step on.
 | **Open demo songs** | a menu with 82 songs and their BPM. You can change them and save them as your own file |
 | **Open file** | opens a song (`.json.hbs`, older ones `.json`). A `.mod`, `.xm` or `.rmt` file goes to the [import](#import) |
 | **Import MOD/XM/RMT (experimental)** | makes a song out of a module, see [Import](#import) |
-| **Save file** | downloads the song under the name that is shown next to the time |
+| **Save file** | opens a dialog for the folder and the name; the name next to the time is the suggestion. If you choose another name, the song keeps it. An existing file is only replaced after a question. Browsers without this dialog (Firefox, Safari, phones) download the file instead |
 | **Export** | program, source, include files or sound file, see [Export](#export) |
 | **Colours** (the menu left of the language) | seven colour themes. The choice stays in the browser and is not part of the song |
-| **Language** (EN, DE, FR, IT, ES) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
+| **Language** (EN, DE, FR, IT, ES, HU, SR) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
 | **Undo**, **Redo** | up to 200 steps back, also over opening and importing a song. Closing the page clears them |
 | **Help** | the keyboard shortcuts |
 | **Title** | up to 38 characters, shown in the Atari program |

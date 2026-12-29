@@ -1,12 +1,12 @@
 """languages.py - reads languages.txt for build.py and checks it: no text of the page without a translation, no translation without a text, the same {0} and tags in all languages.   python languages.py"""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
-CODES = ['en', 'de', 'fr', 'it', 'es']; STR = r"'((?:[^'\\]|\\.)*)'"
+CODES = ['en', 'de', 'fr', 'it', 'es', 'hu', 'sr']; STR = r"'((?:[^'\\]|\\.)*)'"
 plain = lambda t: t.replace("\\'", "'")
 def read():
     out = {}
     for block in re.split(r'\n\s*\n', re.sub(r'(?m)^#.*\n?', '', rd('languages.txt')).strip()):
-        L = block.split('\n'); assert [l[:4] for l in L] == [c + ': ' for c in CODES], 'languages.txt, five lines en de fr it es expected:\n' + block
+        L = block.split('\n'); assert [l[:4] for l in L] == [c + ': ' for c in CODES], 'languages.txt, seven lines en de fr it es hu sr expected:\n' + block
         en, *rest = [l[4:].strip() for l in L]; assert en not in out, 'twice in languages.txt: ' + en; out[en] = rest
         for c, t in zip(CODES[1:], rest):
             assert t, f'{c} is empty: {en}'

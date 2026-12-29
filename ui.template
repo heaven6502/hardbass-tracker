@@ -205,7 +205,7 @@ let S,D,bar=0,row=0,ch=0,sel=0,li=0,last=69,chord=0,drum=1,lastd=48,oct=[2,4,2],
 
 /* ---- languages: TEXTS = English text: [German, French, Italian, Spanish], made from languages.txt. English is in the source and is the fallback ----
    _t(text, values) translates a text of the page and fills {0}, {1} ...; _m(message) does it for a finished English message of core.js, mod.js or rmt.js. Names in songs are never translated */
-const LANGS={en:'English',de:'Deutsch',fr:'Fran\u00e7ais',it:'Italiano',es:'Espa\u00f1ol'},LKEYS=Object.keys(LANGS),LOCALE={en:'en-GB',de:'de-DE',fr:'fr-FR',it:'it-IT',es:'es-ES'};let lang='en';
+const LANGS={en:'English',de:'Deutsch',fr:'Fran\u00e7ais',it:'Italiano',es:'Espa\u00f1ol',hu:'Magyar',sr:'Srpski'},LKEYS=Object.keys(LANGS),LOCALE={en:'en-GB',de:'de-DE',fr:'fr-FR',it:'it-IT',es:'es-ES',hu:'hu-HU',sr:'sr-Latn-RS'};let lang='en';
 function _t(s,...v){const i=LKEYS.indexOf(lang)-1,q=i<0?s:Object.hasOwn(TEXTS,s)?TEXTS[s][i]:s;return v.length?q.replace(/\{(\d)\}/g,(_,n)=>v[n]):q}
 const PATTERNS=Object.keys(TEXTS).filter(k=>/\{0\}.*[a-z]{4}/.test(k)&&k.endsWith('.')).map(k=>[k,RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\d\}/g,'(.+?)')+'$')]);
 function _m(s){if(lang==='en'||Object.hasOwn(TEXTS,s))return _t(s);for(const [k,r] of PATTERNS){const m=r.exec(s);if(m)return _t(k,...m.slice(1))}return s}
@@ -213,7 +213,7 @@ function _m(s){if(lang==='en'||Object.hasOwn(TEXTS,s))return _t(s);for(const [k,
 const FIXED=[];{const word=t=>/[a-z]{2}/i.test(t)||t.includes('<kbd>');for(const e of document.querySelectorAll('td,p'))if(!e.matches('.credits')&&word(e.innerHTML))FIXED.push([e,'innerHTML',e.innerHTML.trim()]);
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let q;q=w.nextNode();){const p=q.parentElement;if(word(q.data)&&!p.closest('td,p,script,h1'))FIXED.push([q,'data',q.data])}
  for(const e of document.querySelectorAll('[title],[aria-label]'))for(const a of ['title','aria-label'])if(e.hasAttribute(a))FIXED.push([e,a,e.getAttribute(a)])}
-function language(k,first){if(!Object.hasOwn(LANGS,k))k='en';lang=k;document.documentElement.lang=k;$('#lang').value=k;
+function language(k,first){if(!Object.hasOwn(LANGS,k))k='en';lang=k;document.documentElement.lang=LOCALE[k];$('#lang').value=k;
  for(const [e,a,o] of FIXED)if(a==='data')e.data=o.replace(o.trim(),()=>_t(o.trim()));else if(a==='innerHTML')e.innerHTML=_t(o);else e.setAttribute(a,_t(o));
  for(const o of $('#theme').options)o.textContent=_t(THEMES[o.value]);$('#preset').options[0].textContent=_t('Open demo songs');
  if(first)return k;trans();all();if(MOD)drawMod();if($('#exp').open)drawExport();return k}
@@ -421,7 +421,14 @@ $('#sauthor').oninput=e=>edit(()=>S.author=e.target.value,'author');
 for(const q of ['#stitle','#sauthor'])$(q).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('#new').onclick=()=>{undo.push(JSON.stringify(S));redo=[];load(EMPTY(),_t('New song. Undo brings back the song from before.'),'noname')};
 $('#clear').onclick=()=>{undo.push(JSON.stringify(S));redo=[];const s=clone(S),e=()=>[Array(16).fill(0)];s.title='Untitled';s.loop=0;s.order=[[0,0,0,0]];s.bass=e();s.lead=e();s.drum=e();load(s,_t('Song cleared, all sounds are still here. Undo brings it back.'),'noname')};
-$('#save').onclick=()=>down(fname(EXT),songFile());$('#open').onclick=()=>$('#file').click();
+/* Save file: a dialog for folder and name. Browsers without it (Firefox, Safari, phones) download the file, as before. The song is taken before the dialog opens, because the music plays on and another demo song may start */
+$('#save').onclick=async()=>{const song=S,name=fname(EXT),text=songFile();
+ if(!window.showSaveFilePicker)return down(name,text);
+ let f;try{f=await showSaveFilePicker({id:'hardbass-song',suggestedName:name,types:[{description:'Hardbass tracker',accept:{'application/octet-stream':['.hbs']}}]})}catch(e){return e.name==='AbortError'?undefined:down(name,text)}
+ try{const w=await f.createWritable();await w.write(text);await w.close()}catch(e){return fault(_t('{0} could not be saved: {1}',f.name,e.message))}
+ if(S===song&&f.name!==name){S.file=baseName(f.name);all()}
+ toast(_t('Saved {0}',f.name))};
+$('#open').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(/\.(mod|xm|rmt)$/i.test(f.name))return openMod(f);let s=null;try{s=JSON.parse(await f.text())}catch{}const head=s&&s.header||{},nr=+(/^hardbass-(\d+)$/.exec(s&&s.format||head.format)||[])[1];if(nr>5)return toast(_t('{0} was saved with a newer tracker ({1}). This is version {2}.',f.name,head.tracker||_t('unknown version'),VERSION));if(s)delete s.header;s=migrate(s);if(!valid(s))return toast(_t('{0} is not a song from this tracker.',f.name));undo.push(JSON.stringify(S));redo=[];load(s,head.tracker?_t('Opened {0}, saved with version {1}',f.name,head.tracker):_t('Opened {0}',f.name),baseName(f.name))};
 const ord=fn=>()=>{edit(fn);drawOrder();drawMid()};
 $('#oins').onclick=()=>{if(S.order.length>=255)return toast(_t('255 bars are possible.'));ord(()=>{S.order.splice(bar+1,0,clone(S.order[bar]));if(S.loop>bar)S.loop++;bar++;for(const c of[0,1,2]){let i=S[CH[c]].findIndex(p=>p.every(v=>!v));if(i<0){S[CH[c]].push(Array(16).fill(0));i=S[CH[c]].length-1}S.order[bar][c===0?0:c+1]=i}})()};
@@ -448,7 +455,7 @@ addEventListener('resize',()=>{drawBar();if(tab!=='notes')drawPanel()});
 const THEMES={tracksuit:'Tracksuit blue',concrete:'Concrete',xl:'800XL brown',green:'Green screen',workbench:'Workbench grey',daylight:'Daylight',contrast:'High contrast'};
 function theme(k){if(!Object.hasOwn(THEMES,k))k='tracksuit';document.documentElement.dataset.theme=k;const c=getComputedStyle(document.documentElement),v=n=>c.getPropertyValue('--'+n).trim();for(const n of ['grid','grid2','now','dead','white'])TH[n]=v(n);['yellow','cyan','violet'].forEach((n,i)=>COL[i]=v(n));$('#theme').value=k;return k}
 $('#theme').append(...Object.entries(THEMES).map(([k,t])=>h('option',{value:k},_t(t))));
-$('#lang').append(...LKEYS.map(k=>h('option',{value:k,title:LANGS[k],lang:k},k.toUpperCase())));
+$('#lang').append(...LKEYS.map(k=>h('option',{value:k,title:LANGS[k],lang:LOCALE[k]},k.toUpperCase())));
 $('#lang').onchange=e=>{const k=language(e.target.value);try{localStorage.setItem(KEY+'-lang',k)}catch{}};
 {let k='';try{k=localStorage.getItem(KEY+'-lang')}catch{}language(k,true)}
 $('#theme').onchange=e=>{const k=theme(e.target.value);try{localStorage.setItem(KEY+'-theme',k)}catch{}drawPanel();status();drawBar()};
