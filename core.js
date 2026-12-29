@@ -1,5 +1,5 @@
 /* Hardbass core: sounds -> samples, song -> numbers, the player routine, POKEY, exports.
-   Player.frame() does what mplay in player.inc does, frame by frame. */
+   Player.frame() does what music_calculate_frame in player.inc does, frame by frame. */
 const VERSION = '1.3';   // build.py adds the build number: 1.3.0001; shown in the tracker and written into the exported source files
 const CLK = 1773447, FCYC = 312 * 114, RATE = CLK / 912, FRAME = 39, OVER = 16;
 const NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -265,15 +265,15 @@ const lohi = D => [D.nval.map(v => v & 255), D.nval.map(v => v >> 8)];
 const nsc = D => D.noise.map(([, v, k = 0x80]) => v ? k | v : 0), vib128 = D => D.vib.map(v => v + 128);
 function incFile(D, title) {
   const T = (n, v, per = 20) => { let o = n ? n + '\n' : ''; for (let i = 0; i < v.length; i += per) o += '        .byte ' + Array.from(v.slice(i, i + per)).join(',') + '\n'; return o; };
-  const n = D.chunks.length, P = D.pats, hole = Math.floor((n - 1) / 6), at = P.map((_, i) => i < hole ? `smp+${i * 256 + 6 * FRAME}` : `pats+${(i - hole) * 16}`), [lo, hi] = lohi(D);
-  let o = `* ${title.replace(/[^\x20-\x7e]/g, '?')} - made by hardbass_tracker.html ${VERSION}\nMBARS   = ${D.order.length}\nMLOOP   = ${D.loop}\nMSTEP   = ${D.step}\nNOISEND = ${D.noise.length - 1}\n`;
-  o += '* sounds of channel 4: first frame, number of frames\n' + T('sfirst', D.first) + T('slen', D.length) + '* notes, 16 bit\n' + T('nlo', lo) + T('nhi', hi) + '* chords, 4 notes each\n' + T('chords', D.chords.length ? D.chords : [0], 4);
-  o += '* lead, pairs of note and instrument: evn = place in nlo or chords, evi = instrument\n' + T('evn', D.evn.length ? D.evn : [0]) + T('evi', D.evi.length ? D.evi : [0]);
-  o += '* instruments, 0 = silence: volume curve; $80 = arpeggio, 1-5 = glide; vibrato from this frame on; its table; place in the curve for note off: release or end\n' + T('ienl', D.ienv.map(i => `<[envd+${D.eat[i]}]`), 8) + T('ienh', D.ienv.map(i => `>[envd+${D.eat[i]}]`), 8) + T('ifl', D.ifl) + T('ivd', D.ivd) + T('ivo', D.ivo) + T('irel', D.irel) + (D.sid ? '* SID pulse: 32 + speed + 64 * table; width, 0 = 50 percent\n' + T('ipw', D.ipw) + T('pwt', D.pwt) : '');
-  o += '* volume curves with waveform, 0 = end, 1 = hold until note off\n' + T('envd', D.envd) + '* vibrato, + 128\n' + T('vib', vib128(D)) + '* noise: pitch, volume\n' + T('nst', D.nst) + (D.tone ? T('ndn', D.ndn) : '') + T('nsf', D.noise.map(q => q[0])) + T('nsc', nsc(D)) + '* patterns of every bar: bass, lead, drums\n';
-  ['ordb', 'ordl', 'ordd'].forEach((k, i) => o += T(k, D.order.map(q => q[i])));
-  o += '* patterns, 16 steps; the first ones are between the samples\n' + T('patl', at.map(a => `<[${a}]`), 8) + T('path', at.map(a => `>[${a}]`), 8) + 'pats\n' + P.slice(hole).map(p => T('', p)).join('');
-  o += '* samples: 39 bytes for each frame, 6 frames in a page\n' + T('chl', D.chunks.map((_, i) => i % 6 * FRAME)) + T('chh', D.chunks.map((_, i) => `>[smp+${Math.floor(i / 6) * 256}]`), 8) + '        :[[256-[*&255]]&255] .byte 0           ; not .align: this part is loaded at another place\nsmp\n';
+  const n = D.chunks.length, P = D.pats, hole = Math.floor((n - 1) / 6), at = P.map((_, i) => i < hole ? `sample_frames+${i * 256 + 6 * FRAME}` : `more_patterns+${(i - hole) * 16}`), [lo, hi] = lohi(D);
+  let o = `* ${title.replace(/[^\x20-\x7e]/g, '?')} - made by hardbass_tracker.html ${VERSION}\nMUSIC_BAR_COUNT                     = ${D.order.length}\nMUSIC_LOOP_BAR                      = ${D.loop}\nMUSIC_FRAMES_PER_STEP               = ${D.step}\nSILENT_NOISE_POSITION               = ${D.noise.length - 1}\n`;
+  o += '* sounds of channel 4: first frame, number of frames\n' + T('sound_first_frame', D.first) + T('sound_frame_count', D.length) + '* notes, 16 bit\n' + T('lead_period_low', lo) + T('lead_period_high', hi) + '* chords, 4 notes each\n' + T('chord_notes', D.chords.length ? D.chords : [0], 4);
+  o += '* lead, pairs of note and instrument: place of the note in lead_period or chord_notes; instrument\n' + T('lead_event_note', D.evn.length ? D.evn : [0]) + T('lead_event_instrument', D.evi.length ? D.evi : [0]);
+  o += '* instruments, 0 = silence: volume curve; $80 = arpeggio, 1-5 = glide; vibrato from this frame on; its table; place in the curve for note off: release or end\n' + T('instrument_volume_curve_low', D.ienv.map(i => `<[volume_curves+${D.eat[i]}]`), 8) + T('instrument_volume_curve_high', D.ienv.map(i => `>[volume_curves+${D.eat[i]}]`), 8) + T('instrument_arpeggio_or_glide', D.ifl) + T('instrument_vibrato_delay', D.ivd) + T('instrument_vibrato_table', D.ivo) + T('instrument_release_position', D.irel) + (D.sid ? '* SID pulse: 32 + speed + 64 * table; width, 0 = 50 percent\n' + T('instrument_pulse_movement', D.ipw) + T('pulse_width_table', D.pwt) : '');
+  o += '* volume curves with waveform, 0 = end, 1 = hold until note off\n' + T('volume_curves', D.envd) + '* vibrato, + 128\n' + T('vibrato_table', vib128(D)) + '* noise: pitch, volume\n' + T('channel_3_event_start', D.nst) + (D.tone ? T('channel_3_event_note', D.ndn) : '') + T('channel_3_pitch', D.noise.map(q => q[0])) + T('channel_3_volume', nsc(D)) + '* patterns of every bar: bass, lead, drums\n';
+  ['bar_bass_pattern', 'bar_lead_pattern', 'bar_drum_pattern'].forEach((k, i) => o += T(k, D.order.map(q => q[i])));
+  o += '* patterns, 16 steps; the first ones are between the samples\n' + T('pattern_address_low', at.map(a => `<[${a}]`), 8) + T('pattern_address_high', at.map(a => `>[${a}]`), 8) + 'more_patterns\n' + P.slice(hole).map(p => T('', p)).join('');
+  o += '* samples: 39 bytes for each frame, 6 frames in a page\n' + T('sample_frame_address_low', D.chunks.map((_, i) => i % 6 * FRAME)) + T('sample_frame_address_high', D.chunks.map((_, i) => `>[sample_frames+${Math.floor(i / 6) * 256}]`), 8) + '        :[[256-[*&255]]&255] .byte 0           ; not .align: this part is loaded at another place\nsample_frames\n';
   D.chunks.forEach((c, i) => { o += T('', c, 39); if (i % 6 === 5 && i < n - 1) o += T('', (P[(i / 6) | 0] || new Array(16).fill(0)).concat(new Array(6).fill(0)), 22); });
   return o;
 }
@@ -293,26 +293,26 @@ const loopTime = D => { const t = D.loop * 16 * D.step * 1314, m = mmss(t / 6553
 const codes = t => [...t].map(c => { c = c.charCodeAt(0); return c < 96 ? c - 32 : c; });
 /* the whole program as one MADS source: host.asm without its fixed addresses, player.inc, the tune */
 /* the player for this tune: the SID part only if the tune needs it */
-const playerFile = (D, src) => `MSID    = ${D.sid ? 1 : 0}                     ; 1 = with the SID pulse; made for this tune\nMTONE   = ${D.tone ? 1 : 0}                     ; 1 = with tones on channel 3\n` + src;
+const playerFile = (D, src) => `WITH_SID_PULSE                      = ${D.sid ? 1 : 0}                    ; 1 = with the SID pulse; made for this tune\nWITH_CHANNEL_3_TONES                = ${D.tone ? 1 : 0}                    ; 1 = with tones on channel 3\n` + src;
 function asmFile(D, S, host, player) {
-  const a = host.indexOf('* ---- the tune'), b = host.indexOf('tick    ='), i = host.indexOf("        icl 'player.inc'"); if (a < 0 || b < a || i < b) throw Error('host.asm');
+  const a = host.indexOf('* ---- the tune'), b = host.indexOf('frame_has_started                   ='), i = host.indexOf("        icl 'player.inc'"); if (a < 0 || b < a || i < b) throw Error('host.asm');
   const text = screenText(D, S).map(t => /['"]/.test(t) ? '        .byte ' + codes(t).join(',') + '\n' : `        dta d'${t}'\n`).join('');
   return `* ${S.title.replace(/[^\x20-\x7e]/g, '?')} - whole program, made by hardbass_tracker.html ${VERSION}\n* mads <this file> -o:tune.xex        Atari XL/XE with 64 KB, PAL\n` + host.slice(host.indexOf('\n') + 1, a) + host.slice(b, i) + playerFile(D, player)
-    + `        ert *>FONT\n\n        org SCR                 ; title, author, time, raster time, stripes\n${text}        :120 .byte 0\n        .byte ${loopTime(D).join(',')}      ; time of the loop\n\n        org $3000               ; the tune\n` + incFile(D, S.title) + '        ert *>$CFFF\n        run start\n';
+    + `        ert *>FONT_COPY\n\n        org INFO_SCREEN         ; title, author, time, raster time, stripes\n${text}        :120 .byte 0\n        .byte ${loopTime(D).join(',')}      ; time of the loop\n\n        org $3000               ; the tune\n` + incFile(D, S.title) + '        ert *>$CFFF\n        run program_start\n';
 }
 /* which of the four players */
 const playerOf = (D, T) => D.sid ? D.tone ? T.sidtone : T.sid : D.tone ? T.tone : T;
 function xexFile(D, S, T) {
   T = playerOf(D, T);
   const x = unb64(T.xex), L = T.labels, poke = (a, v) => { for (let i = 2; i < x.length;) { if (x[i] === 255 && x[i + 1] === 255) { i += 2; continue; } const s = x[i] | x[i + 1] << 8, e = x[i + 2] | x[i + 3] << 8; if (a >= s && a <= e) { x[i + 4 + a - s] = v; return; } i += 5 + e - s; } throw Error('template'); };
-  poke(L.hb_pbars + 1, D.order.length); poke(L.hbars, D.order.length); poke(L.hstep, D.step); poke(L.hb_ploop + 1, D.loop); poke(L.hb_pstep + 1, D.step); poke(L.hb_pnoise + 1, D.noise.length - 1);
+  poke(L.compare_with_bar_count + 1, D.order.length); poke(L.screen_bar_count, D.order.length); poke(L.screen_frames_per_step, D.step); poke(L.load_loop_bar + 1, D.loop); poke(L.load_frames_per_step + 1, D.step); poke(L.load_silent_noise_position + 1, D.noise.length - 1);
   const out = [...x], seg = (a, v) => { if (!v.length) return; const e = a + v.length - 1; out.push(a & 255, a >> 8, e & 255, e >> 8); for (const q of v) out.push(q); };
   const [lo, hi] = lohi(D);
-  seg(L.scr, codes(screenText(D, S).join('')).concat(new Array(120).fill(0), loopTime(D)));
-  seg(L.sfirst, D.first); seg(L.slen, D.length); seg(L.nlo, lo); seg(L.nhi, hi); seg(L.chords, D.chords); const EN = 0x5200, ep = D.ienv.map(i => EN + D.eat[i]); seg(L.evn, D.evn); seg(L.evi, D.evi); seg(L.ienl, ep.map(v => v & 255)); seg(L.ienh, ep.map(v => v >> 8)); seg(L.ifl, D.ifl); seg(L.ivd, D.ivd); seg(L.ivo, D.ivo); seg(L.irel, D.irel); if (D.sid) { seg(L.ipw, D.ipw); seg(L.pwt, D.pwt); } seg(EN, D.envd); seg(L.vib, vib128(D)); seg(L.nst, D.nst); if (D.tone) seg(L.ndn, D.ndn); seg(L.nsf, D.noise.map(q => q[0])); seg(L.nsc, nsc(D));
-  ['ordb', 'ordl', 'ordd'].forEach((k, i) => seg(L[k], D.order.map(q => q[i])));
-  const PA = 0x4000, SM = 0x6200; seg(L.patl, D.pats.map((_, i) => PA + i * 16 & 255)); seg(L.path, D.pats.map((_, i) => PA + i * 16 >> 8)); seg(PA, D.pats.flat());
-  seg(L.chl, D.chunks.map((_, i) => i % 6 * FRAME)); seg(L.chh, D.chunks.map((_, i) => (SM >> 8) + Math.floor(i / 6)));
+  seg(L.info_screen, codes(screenText(D, S).join('')).concat(new Array(120).fill(0), loopTime(D)));
+  seg(L.sound_first_frame, D.first); seg(L.sound_frame_count, D.length); seg(L.lead_period_low, lo); seg(L.lead_period_high, hi); seg(L.chord_notes, D.chords); const EN = 0x5200, ep = D.ienv.map(i => EN + D.eat[i]); seg(L.lead_event_note, D.evn); seg(L.lead_event_instrument, D.evi); seg(L.instrument_volume_curve_low, ep.map(v => v & 255)); seg(L.instrument_volume_curve_high, ep.map(v => v >> 8)); seg(L.instrument_arpeggio_or_glide, D.ifl); seg(L.instrument_vibrato_delay, D.ivd); seg(L.instrument_vibrato_table, D.ivo); seg(L.instrument_release_position, D.irel); if (D.sid) { seg(L.instrument_pulse_movement, D.ipw); seg(L.pulse_width_table, D.pwt); } seg(EN, D.envd); seg(L.vibrato_table, vib128(D)); seg(L.channel_3_event_start, D.nst); if (D.tone) seg(L.channel_3_event_note, D.ndn); seg(L.channel_3_pitch, D.noise.map(q => q[0])); seg(L.channel_3_volume, nsc(D));
+  ['bar_bass_pattern', 'bar_lead_pattern', 'bar_drum_pattern'].forEach((k, i) => seg(L[k], D.order.map(q => q[i])));
+  const PA = 0x4000, SM = 0x6200; seg(L.pattern_address_low, D.pats.map((_, i) => PA + i * 16 & 255)); seg(L.pattern_address_high, D.pats.map((_, i) => PA + i * 16 >> 8)); seg(PA, D.pats.flat());
+  seg(L.sample_frame_address_low, D.chunks.map((_, i) => i % 6 * FRAME)); seg(L.sample_frame_address_high, D.chunks.map((_, i) => (SM >> 8) + Math.floor(i / 6)));
   for (let i = 0; i < D.chunks.length; i += 6) seg(SM + i / 6 * 256, D.chunks.slice(i, i + 6).flatMap(c => [...c]));
   return new Uint8Array(out);
 }

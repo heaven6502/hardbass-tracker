@@ -40,6 +40,8 @@ Why there is no fourth voice: the lead needs two channels for exact pitches, and
 
 **Vol** under each channel is its master volume, 0 to 15. Every volume in the song is multiplied by it / 15, so nothing gets louder than this value. A new song has 15, 10, 15. It is part of the song, works in all exports and costs no time on the Atari. **Mute** only works in the tracker.
 
+On phones and other touch screens the volumes and **Mute** stand in their own block above the pattern. All sliders there are 44 pixels high and as wide as the panel, with **-** and **+** for single steps. A swipe up or down over a slider scrolls the page and leaves the value as it was.
+
 ## Window
 
 - **Clear song**, next to New song: removes all bars and patterns, keeps sounds, instruments, drums, roots, chords, speed and volumes.
@@ -49,6 +51,7 @@ Why there is no fourth voice: the lead needs two channels for exact pitches, and
 - **Play all demo songs**: every demo song once, then from the beginning again, also in a background tab. **Next song** skips one. Stop and Undo bring back your own song; a demo song that you changed meanwhile is in Undo too.
 - **Time**: position / length. The file name is next to it.
 - **Colours**, left of Undo: Tracksuit blue, Concrete, 800XL brown, Green screen, Workbench grey, Daylight, High contrast. The choice is kept in the browser, not in the song.
+- **Language**, next to the colours: EN, DE, FR, IT, ES. Buttons, tips, messages and the help window change at once; song, undo and playing stay as they are. The page starts in English and keeps the choice in the browser. Names of songs, sounds and instruments, note names, exported sources and the manual are always English.
 - **Memory**, at the bottom: player, song and samples.
 - Bars, steps, patterns and sounds are hexadecimal, as in RMT. The Atari screen of the exports counts bars in decimal from 001.
 
@@ -330,6 +333,11 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | Copper sunrise (Amiga demo style) | 125 | string chords as samples, breakbeat, a lead with its own echo |
 | Filled vectors (Amiga rave style) | 150 | Hoover, piano stabs, breakbeat |
 | Credits and starfield (Amiga ballad) | 93 | Pan pipe, long string chords (200 frames of samples) |
+| Banners on the wall (Amiga march) | 107 | brass, strings as samples, kettledrum and field drum on channel 3 (190 frames of samples); an own tune |
+| Fleet leaving orbit (Amiga space epic) | 125 | a wide lead (SID) in long notes, long string chords, fast runs (180 frames of samples); an own tune |
+| Wings of steel (Amiga jet shooter) | 150 | galloping bass, two leads (SID) that answer each other; the last chorus goes up a whole tone; an own tune |
+| Dragon over the fjord (Amiga quest) | 150 | 12 steps are a bar, 3 patterns are 4 bars, so it feels like 100; horn, harp, kettledrum (222 frames of samples); an own tune |
+| Crown for the winner (Amiga victory) | 93 | fanfare, golden horn, strings as samples (222 frames of samples); an own tune |
 | Mushroom meadow (Super Mario style) | 150 | oom-pah and walking bass, a bass solo; an own tune |
 | Dino picnic (Yoshi's Island style) | 125 | bass that jumps up at every note, bongos, music box, second voice on channel 3; an own tune |
 | Bubble reef (water level waltz) | 125 | a waltz, chords broken by the bass, no kick at first (134 frames of samples); an own tune |
@@ -394,9 +402,11 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
-| `songs.js`, `songs.json` | 73 of the 77 demo songs: text patterns, and the result |
+| `songs.js`, `songs.json` | 78 of the 82 demo songs: text patterns, and the result |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
+| `languages.txt` | all texts of the page in English, German, French, Italian and Spanish |
+| `languages.py` | reads and checks them for `build.py` |
 | `build.py` | puts everything together |
 | `MANUAL.md`, `img/` | the manual and its pictures |
 | `manual.py`, `manual.html` | makes one web page out of the manual; do not edit the page |
@@ -413,15 +423,19 @@ python build.py      always: writes hardbass_tracker.html
 python manual.py     only after a change in MANUAL.md or img: writes manual.html, checks the links
 ```
 
-`build.py` assembles `host.asm` four times (without and with `MSID` and `MTONE`) and puts the four programs into the page. The `.xex` export takes the right one and fills in the tune, so the browser needs no assembler.
+`build.py` assembles `host.asm` four times (without and with `WITH_SID_PULSE` and `WITH_CHANNEL_3_TONES`) and puts the four programs into the page. The `.xex` export takes the right one and fills in the tune, so the browser needs no assembler.
 
 Rules for changes:
 
-- `Player.frame()` in `core.js` and `mplay` in `player.inc` must do the same. Change both or none.
+- `Player.frame()` in `core.js` and `music_calculate_frame` in `player.inc` must do the same. Change both or none.
 - New features of the player go into a conditional part. A song that does not use them must give the same `.xex` as before, byte for byte.
 - The version has two parts, for example `1.3.0001`. `1.3` is `VERSION` in `core.js`: raise it only for a real new version, by hand, and add it to [Versions](#versions). `0001` is the build number: `build.py` raises it by itself if the page has changed, and starts again at 0001 after a new `VERSION`. It reads the last number from `hardbass_tracker.html`, so do not delete that file.
 - Raise the song format only if older trackers cannot read the data any more.
 - `../euflag/build.py` takes its tune and player from this folder. Run it after changes to `ode` or the player.
+
+**Languages.** English texts stand in the source, inside `_t('...')`; values go in as `{0}`, `{1}`: `_t('Bar {0} of {1}', a, b)`. Messages of `core.js`, `mod.js` and `rmt.js` stay plain English there and are translated by `_m(message)`. `languages.txt` has five lines for every text: `en` is the key, then `de`, `fr`, `it`, `es`. The build stops if a text has no translation, a translation is not used any more, or a `{0}` or a tag is missing; `python languages.py` does only this check. For another language: one more line in every block, its code in `CODES` (`languages.py`), and an entry in `LANGS` and `LOCALE` (`ui.template`).
+
+**Touch screens.** The rules are in one block of the style sheet, for `max-width:760px` or `pointer:coarse`. `drawMixer()` makes the volume block; `setVol` and `muteButton` keep it and the columns the same. Every slider of the panel (`.sl`) gets its **-** and **+** at the end of `drawPanel()`; with a mouse they are hidden.
 
 **Colour themes.** Each theme is one line `html[data-theme=...]` near the top of `ui.template`, with a value for every colour; its name is in `THEMES`. The names of the colours come from the first theme: `white` is the text and the selected button, `ink` the dark fields, `yellow`, `cyan` and `violet` the three channels. In the light themes `white` is therefore dark and `ink` light. Canvas drawings take their colours from the same line (`theme()`).
 
@@ -432,72 +446,73 @@ Rules for changes:
 `hardbass_player.inc` is code, `hardbass_music.inc` is data. They can be at different places in memory. The first two lines of the player file are written by the tracker:
 
 ```
-MSID    = 0      ; 1 = with the SID pulse
-MTONE   = 0      ; 1 = with tones on channel 3
+WITH_SID_PULSE                      = 0                    ; 1 = with the SID pulse
+WITH_CHANNEL_3_TONES                = 0                    ; 1 = with tones on channel 3
 ```
 
 Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FFFE`) and `VCOUNT` (`$D40B`). The other registers are defined in the player.
 
 | Call | When |
 |---|---|
-| `minit` | once, with interrupts off. Copies the interrupt routine to the zero page, sets `IRQVEC` and POKEY, waits for line 252 and starts the timer |
-| `mout` | first thing in every vertical blank: writes the values calculated one frame ago |
-| `cli` | right behind `mout`, so that the samples go on |
-| `mplay` | once in every frame after that: calculates the next frame |
+| `music_initialize` | once, with interrupts off. Copies the interrupt routine to the zero page, sets `IRQVEC` and POKEY, waits for line 252 and starts the timer |
+| `music_output_frame` | first thing in every vertical blank: writes the values calculated one frame ago |
+| `cli` | right behind `music_output_frame`, so that the samples go on |
+| `music_calculate_frame` | once in every frame after that: calculates the next frame |
 
-- The ROM must be switched off, because the player uses the vector at `$FFFE`. After `minit`, write 4 to `IRQEN` and allow interrupts with `cli`, as `host.asm` does.
+- **Names:** since 1.3.0042 the player and the tune have long names. The old names of the three routines and of the main variables (`minit`, `mout`, `mplay`, `mbar`, `mstp`, `mcnt`, `MSTEP` and others, see the head of the player file) still work. Always export both files together: an old tune does not fit a new player.
+- The ROM must be switched off, because the player uses the vector at `$FFFE`. After `music_initialize`, write 4 to `IRQEN` and allow interrupts with `cli`, as `host.asm` does.
 - Zero page: `$40`-`$7D` belongs to the player.
 - PAL only: 39 samples of 8 lines are exactly the 312 lines of a PAL frame.
 - The player uses all four channels, `AUDCTL`, `SKCTL`, `STIMER` and `IRQEN`.
-- OPTION switches the music off and on (`mon`, `$76`).
-- `mbar` (`$62`), `mstp` (`$61`) and `mcnt` (`$60`) are the bar, the step and the frames left in the step. Use them to synchronise effects. `mreg+3` (`$71`) and `mreg+5` (`$73`) are the volumes of lead and channel 3 with their waveform.
+- OPTION switches the music off and on (`music_is_on`, `$76`).
+- `current_bar` (`$62`), `current_step` (`$61`) and `step_frames_left` (`$60`) are the bar, the step and the frames left in the step. Use them to synchronise effects. `pokey_values_next_frame+3` (`$71`) and `pokey_values_next_frame+5` (`$73`) are the volumes of lead and channel 3 with their waveform.
 - **With the SID pulse**, other interrupts and `SEI` must be shorter than the shortest half wave, 256 cycles. Otherwise the pitch crackles.
 
 ## How the player works
 
-**Channel 4, samples.** Timer 4 interrupts every 8 scanlines, 39 times in a frame. The routine at `irqz` (`$40`) writes the next byte to `AUDC4` as volume only; about 45 cycles each time. The address is inside the code (`smpa`), and the 39 bytes of a frame never cross a page. At the start of every frame `mout` sets the address again.
+**Channel 4, samples.** Timer 4 interrupts every 8 scanlines, 39 times in a frame. The routine at `sample_interrupt` (`$40`) writes the next byte to `AUDC4` as volume only; about 45 cycles each time. The address is inside the code (`sample_address`), and the 39 bytes of a frame never cross a page. At the start of every frame `music_output_frame` sets the address again.
 
 **Channels 1+2, lead.** 16 bit period with the 1.77 MHz clock. An instrument is a volume curve with its waveform, plus arpeggio or glide, plus vibrato.
 
 - Values of a curve: AUDC value (`$A0` pure, `$C0` buzz, `$80` noise, plus the volume), `0` = end, `1` = hold the value before it until note off.
-- ADSR is made by `adsrParts()`: attack, decay, sustain, `1`, release, `0`. Note off jumps to `irel` of the instrument and on to the first value that is not louder than now. For a drawn curve `irel` is its end.
+- ADSR is made by `adsrParts()`: attack, decay, sustain, `1`, release, `0`. Note off jumps to `instrument_release_position` of the instrument and on to the first value that is not louder than now. For a drawn curve `instrument_release_position` is its end.
 - Noise at the start is only another waveform in the first values.
 - Buzz uses the 4 bit pattern of POKEY. Its period must share no factor with 15, or the sound changes.
 
-**SID pulse, `MSID = 1`.** A new AUDF value counts only from the next reload of the timer on. So timer 2 interrupts at every half wave and sets the length of the half wave after it. The hardware does the switching, and a late interrupt does not change the tone. `sidirq` asks which timer it was; `pulse` serves timer 2, about 64 cycles each time. `ien1` and `ien2` are the two values that confirm timer 4: 0, 4 without a pulse, 2, 6 with one. So timer 2 interrupts only while a pulse is sounding. From a period under 768 on, the player goes back to a plain square.
+**SID pulse, `WITH_SID_PULSE = 1`.** A new AUDF value counts only from the next reload of the timer on. So timer 2 interrupts at every half wave and sets the length of the half wave after it. The hardware does the switching, and a late interrupt does not change the tone. `timer_interrupt_handler` asks which timer it was; `pulse_interrupt` serves timer 2, about 64 cycles each time. `timer_4_confirm_value_1` and `timer_4_confirm_value_2` are the two values that confirm timer 4: 0, 4 without a pulse, 2, 6 with one. So timer 2 interrupts only while a pulse is sounding. From a period under 768 on, the player goes back to a plain square.
 
 **Channel 3, noise and tones.** Every sound is a list of frames with an AUDF and an AUDC value.
 
-- `MTONE = 0`: always noise, 1.77 MHz clock, `AUDCTL` = `$71`.
-- `MTONE = 1`: bit 5 of the AUDC value (`$A0`) means tone. For a tone, `mout` sets `AUDCTL` to `$51`: channel 3 with the 15.6 kHz clock, everything else as before. An AUDF of 0 means the pitch of the note (`mdn`). Bit 4 means hold; it is cleared before the value goes to POKEY.
+- `WITH_CHANNEL_3_TONES = 0`: always noise, 1.77 MHz clock, `AUDCTL` = `$71`.
+- `WITH_CHANNEL_3_TONES = 1`: bit 5 of the AUDC value (`$A0`) means tone. For a tone, `music_output_frame` sets `AUDCTL` to `$51`: channel 3 with the 15.6 kHz clock, everything else as before. An AUDF of 0 means the pitch of the note (`channel_3_note_pitch`). Bit 4 means hold; it is cleared before the value goes to POKEY.
 
 **Volume.** `compile()` scales all volumes before the export. What sounds stays at 1 or more. The player knows nothing about it.
 
 ## Tables of the music file
 
-`MBARS` = number of bars, `MLOOP` = bar after the end, `MSTEP` = frames for each step, `NOISEND` = silent entry of the noise table.
+`MUSIC_BAR_COUNT` = number of bars, `MUSIC_LOOP_BAR` = bar after the end, `MUSIC_FRAMES_PER_STEP` = frames for each step, `SILENT_NOISE_POSITION` = silent entry of the noise table.
 
 | Table | Content |
 |---|---|
-| `sfirst`, `slen` | sounds of channel 4: first frame, number of frames |
-| `nlo`, `nhi` | lead pitches, 16 bit |
-| `chords` | groups of four places in `nlo` |
-| `evn`, `evi` | lead events: place in `nlo` or `chords`, instrument |
-| `ienl`, `ienh` | instruments: address of the volume curve |
-| `ifl` | `$80` + slow = arpeggio, 1-5 = glide |
-| `ivd`, `ivo` | first frame of the vibrato, its place in `vib` |
-| `irel` | place in the curve for note off |
-| `ipw`, `pwt` | only with SID pulse: 32 + speed + 64 * table; 64 widths for each table |
-| `envd` | volume curves |
-| `vib` | vibrato, 16 values for each table, + 128 |
-| `nst` | channel 3 events: first entry in `nsf` and `nsc` |
-| `ndn` | only with tones: AUDF of the note |
-| `nsf`, `nsc` | channel 3: AUDF and AUDC of every frame |
-| `ordb`, `ordl`, `ordd` | patterns of every bar |
-| `patl`, `path` | addresses of the patterns, 16 bytes each |
-| `pats` | the patterns that do not fit between the samples |
-| `chl`, `chh` | addresses of the sample frames |
-| `smp` | samples, 6 frames in a page. Patterns fill the gaps behind them |
+| `sound_first_frame`, `sound_frame_count` | sounds of channel 4: first frame, number of frames |
+| `lead_period_low`, `lead_period_high` | lead pitches, 16 bit |
+| `chord_notes` | groups of four places in `lead_period_low` |
+| `lead_event_note`, `lead_event_instrument` | lead events: place in `lead_period_low` or `chord_notes`, instrument |
+| `instrument_volume_curve_low`, `instrument_volume_curve_high` | instruments: address of the volume curve |
+| `instrument_arpeggio_or_glide` | `$80` + slow = arpeggio, 1-5 = glide |
+| `instrument_vibrato_delay`, `instrument_vibrato_table` | first frame of the vibrato, its place in `vibrato_table` |
+| `instrument_release_position` | place in the curve for note off |
+| `instrument_pulse_movement`, `pulse_width_table` | only with SID pulse: 32 + speed + 64 * table; 64 widths for each table |
+| `volume_curves` | volume curves |
+| `vibrato_table` | vibrato, 16 values for each table, + 128 |
+| `channel_3_event_start` | channel 3 events: first entry in `channel_3_pitch` and `channel_3_volume` |
+| `channel_3_event_note` | only with tones: AUDF of the note |
+| `channel_3_pitch`, `channel_3_volume` | channel 3: AUDF and AUDC of every frame |
+| `bar_bass_pattern`, `bar_lead_pattern`, `bar_drum_pattern` | patterns of every bar |
+| `pattern_address_low`, `pattern_address_high` | addresses of the patterns, 16 bytes each |
+| `more_patterns` | the patterns that do not fit between the samples |
+| `sample_frame_address_low`, `sample_frame_address_high` | addresses of the sample frames |
+| `sample_frames` | samples, 6 frames in a page. Patterns fill the gaps behind them |
 
 Bytes in the patterns:
 
@@ -505,43 +520,7 @@ Bytes in the patterns:
 |---|---|---|---|
 | 0 | goes on | goes on | goes on |
 | 1 | silence | note off | first sound |
-| from 2 on | sound (`sfirst`) | event 2 = first entry of `evn` | the other sounds, then note off and pairs of sound and note |
-
-## Song format
-
-The fields behind the header:
-
-| Field | Content |
-|---|---|
-| `format` | `hardbass-2`, or `hardbass-3` for songs with tones or note off on channel 3, `hardbass-4` for songs with voice samples, `hardbass-5` for songs with guitars |
-| `title`, `author` | up to 38 characters |
-| `step`, `loop` | speed, loop bar |
-| `vol` | `[kick and bass, lead, drums]`, 0-15. Missing: 15, 10, 15 |
-| `harm` | roots: `{bass, pad: [...]}` |
-| `sounds` | settings of the kicks and basses; a guitar has `type: "guitar"`, `chord`, `drive`, `tone`, `mute`, `pick`, `scoop`, `gain`, `kick`, `frames`; a voice has `type: "sample"`, `data` (base64, 8 bit, 128 = middle, 1,945 values a second), `start`, `frames`, `speed`, `bright`, `gain`, `kick` |
-| `inst` | lead instruments: `{name, wave, env, mode, arp, slow, glide, vib, delay}`, optional `adsr: {a, d, s, r, v}`, `sid: {from, to, speed}`, `click` |
-| `vib` | vibrato shape, 16 values from -16 to 16 |
-| `chords` | `{name, notes: [4]}` |
-| `drums` | sounds of channel 3: `{name, data: [[AUDF, volume], ...]}`, optional `tone: {note, click, hold}` |
-| `bass`, `lead`, `drum` | patterns with 16 cells |
-| `order` | bars: `[bass, root, lead, drum]`, numbers from 0 |
-
-Notes are MIDI numbers: 60 = C-4, 69 = A-4 = 440 Hz.
-
-| Pattern | Cells |
-|---|---|
-| `bass` | `0`, `"x"`, `[sound, note]`; note 0 = root |
-| `lead` | `0`, `"x"`, `[instrument, note]`, with a chord instrument `[instrument, chord]` |
-| `drum` | `0`, `"x"`, `number`, or `[number, note]` for a tone that plays notes; numbers from 1 |
-
-`0` = the sound goes on, `"x"` = off.
-
-`migrate()` in `core.js` reads all formats:
-
-- `hardbass-1`, the first version, also in `presets.json`: four fixed kinds of lead notes instead of instruments.
-- `hardbass-3` is `hardbass-2` with tones. The other number only makes trackers before 1.3 refuse the file instead of playing it wrong. In memory it is always `hardbass-2`.
-- `hardbass-4` is the same with voice samples; trackers before 1.3.0030 refuse it.
-- `hardbass-5` is the same with guitars; trackers before 1.3.0033 refuse it.
+| from 2 on | sound (`sound_first_frame`) | event 2 = first entry of `lead_event_note` | the other sounds, then note off and pairs of sound and note |
 
 ## Atari program
 
@@ -549,12 +528,12 @@ Notes are MIDI numbers: 60 = C-4, 69 = A-4 = 440 Hz.
 
 | Number | Meaning |
 |---|---|
-| `player` | `mplay`, measured in every frame, rounded up, with 2 lines for `mout` |
+| `player` | `music_calculate_frame`, measured in every frame, rounded up, with 2 lines for `music_output_frame` |
 | `digi` | the 39 sample interrupts, a constant: 17 lines, 21 with the SID pulse |
 | `sum`, `most` | now, and the most until now |
 | `sid` | only with the SID pulse: its interrupts, counted in every frame |
 
-The yellow bar is `mplay`; in this program it runs in the visible part. The red bars are the sample interrupts. The colours cost about 16 more lines, only in this program and not counted.
+The yellow bar is `music_calculate_frame`; in this program it runs in the visible part. The red bars are the sample interrupts. The colours cost about 16 more lines, only in this program and not counted.
 
 Memory: program from `$2000`, font `$2800`, screen `$2C00`, tables `$2E00`-`$3FFF`, patterns `$4000`, sample addresses `$5000`, volume curves `$5200`, samples `$6200`. The `.asm` export leaves the fixed addresses out and uses the labels of the music file.
 
@@ -588,12 +567,14 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The six metal, funk and oriental songs, `.xex` | full length |
 | The same as `.asm`, with pulse widths | 1,200 each |
+| The five heroic Amiga style songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 3,890 to 4,978 each |
+| The same as `.asm`, with pulse widths | 1,200 each |
 
 Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones give the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs). The program without the SID pulse is the same as before the SID pulse was added.
-- All 77 songs assemble as `.asm`.
+- All 82 songs assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
 - Saving and opening gives the same song again (22 songs, version 1.1).
@@ -604,7 +585,7 @@ Also checked:
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in five languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

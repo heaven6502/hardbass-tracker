@@ -2,490 +2,553 @@
 *  Hardbass player. The tune (hardbass_music.inc) is made by hardbass_tracker.html
 *  Channel 4 = kick and bass: 4 bit samples, one every 8 scanlines (39 in a frame), written by a timer interrupt
 *  Channels 1+2 joined, 16 bit = lead: instruments with volume curve, waveform, arpeggio, glide, vibrato. Channel 3 = noise
-*  MSID = 1 before this file: with the SID pulse (a second timer interrupt for every half wave of the lead). 0 = without, no byte more
-*  MTONE = 1 before this file: channel 3 also plays tones, with the 15.6 kHz clock. 0 = noise only, no byte more
-*  minit once; then in every vertical blank first mout, cli, and later mplay
+*  WITH_SID_PULSE = 1 before this file: with the SID pulse (a second timer interrupt for every half wave of the lead). 0 = without, no byte more
+*  WITH_CHANNEL_3_TONES = 1 before this file: channel 3 also plays tones, with the 15.6 kHz clock. 0 = noise only, no byte more
+*  music_initialize once; then in every vertical blank first music_output_frame, cli, and later music_calculate_frame
 * ============================================================================
-AUDF1   = $D200
-AUDC4   = $D207
-AUDCTL  = $D208
-STIMER  = $D209
-SKCTL   = $D20F
-MSYNC   = 126           ; line / 2 where timer 4 starts
+AUDF1                               = $D200
+AUDC4                               = $D207
+AUDCTL                              = $D208
+STIMER                              = $D209
+SKCTL                               = $D20F
+SAMPLE_TIMER_START_VCOUNT           = 126                   ; line / 2 where timer 4 starts
+* ---- short names from versions before 1.3.0042, so that programs written for them still assemble
+MBARS                               = MUSIC_BAR_COUNT
+MLOOP                               = MUSIC_LOOP_BAR
+MSTEP                               = MUSIC_FRAMES_PER_STEP
+minit                               = music_initialize
+mout                                = music_output_frame
+mplay                               = music_calculate_frame
+smpa                                = sample_address
+mcnt                                = step_frames_left
+mstp                                = current_step
+mbar                                = current_bar
+mpb                                 = bass_pattern_pointer
+mpl                                 = lead_pattern_pointer
+mpd                                 = drum_pattern_pointer
+mreg                                = pokey_values_next_frame
+mon                                 = music_is_on
 * ---- zero page, the OS is off
-irqz    = $40           ; the interrupt routine runs here: the shortest way
-smpa    = irqz+2        ; word inside of it: address of the next sample
-mvt     = $5F           ; frames since the note started
-mcnt    = $60           ; frames left in this step
-mstp    = $61           ; step 0-15
-mbar    = $62
-mleft   = $63           ; frames of samples left ...
-mch     = $64           ; ... and the next one
-mnote   = $65           ; place in the pitch table, or in the chords
-mle     = $66           ; place in the volume curve
-mni     = $67           ; place in the noise table
-mpb     = $68           ; words: the three patterns of this bar
-mpl     = $6A
-mpd     = $6C
-mreg    = $6E           ; 6 values for AUDF1..AUDC3 in the next frame
-nsl     = $74           ; samples of the next frame
-nsh     = $75
-mon     = $76           ; 1 = music on
-mkey    = $77           ; OPTION in the last frame
-mins    = $78           ; instrument of the lead
-mev     = $79           ; word: its volume curve
-mcur    = $7B           ; word: pitch now, for the glide
-mtmp    = $7D
+sample_interrupt                    = $40                   ; the interrupt routine runs here: the shortest way
+sample_address                      = sample_interrupt+2    ; word inside of it: address of the next sample
+note_frame_counter                  = $5F                   ; frames since the note started
+step_frames_left                    = $60                   ; frames left in this step
+current_step                        = $61                   ; step 0-15
+current_bar                         = $62
+sample_frames_left                  = $63                   ; frames of samples left ...
+next_sample_frame                   = $64                   ; ... and the next one
+lead_pitch_index                    = $65                   ; place in the pitch table, or in the chords
+volume_curve_position               = $66                   ; place in the volume curve
+noise_table_position                = $67                   ; place in the noise table
+bass_pattern_pointer                = $68                   ; words: the three patterns of this bar
+lead_pattern_pointer                = $6A
+drum_pattern_pointer                = $6C
+pokey_values_next_frame             = $6E                   ; 6 values for AUDF1..AUDC3 in the next frame
+next_sample_address_low             = $74                   ; samples of the next frame
+next_sample_address_high            = $75
+music_is_on                         = $76                   ; 1 = music on
+option_key_last_frame               = $77                   ; OPTION in the last frame
+lead_instrument                     = $78                   ; instrument of the lead
+volume_curve_pointer                = $79                   ; word: its volume curve
+current_period                      = $7B                   ; word: pitch now, for the glide
+music_temporary_value               = $7D
 
-irqcode pha                     ; every 8 scanlines, about 46 cycles
-        lda $FFFF               ; the address changes all the time
-        sta AUDC4               ; volume only: the value goes straight to the loudspeaker
-        inc smpa                ; the 39 samples of a frame never cross a page
-        lda #0                  ; confirm the interrupt
+sample_interrupt_code
+        pha                                                 ; every 8 scanlines, about 46 cycles
+        lda $FFFF                                           ; the address changes all the time
+        sta AUDC4                                           ; volume only: the value goes straight to the loudspeaker
+        inc sample_address                                  ; the 39 samples of a frame never cross a page
+        lda #0                                              ; confirm the interrupt
         sta IRQEN
         lda #4
         sta IRQEN
         pla
         rti
-IRQLEN  = *-irqcode
-        .if MSID
-IRQST   = $D20E
-ien1    = irqz+10               ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
-ien2    = irqz+15
-sidirq  pha                     ; which timer?
+SAMPLE_INTERRUPT_LENGTH             = *-sample_interrupt_code
+        .if WITH_SID_PULSE
+IRQST                               = $D20E
+timer_4_confirm_value_1             = sample_interrupt+10   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
+timer_4_confirm_value_2             = sample_interrupt+15
+timer_interrupt_handler
+        pha                                                 ; which timer?
         lda IRQST
         and #2
-        beq pulse
-        jmp irqz+1
-pulse   lda #4                  ; timer 2 = a half wave of the lead has ended. The next one is already loaded, set the one after it
+        beq pulse_interrupt
+        jmp sample_interrupt+1
+pulse_interrupt
+        lda #4                                              ; timer 2 = a half wave of the lead has ended. The next one is already loaded, set the one after it
         sta IRQEN
         lda #6
         sta IRQEN
-        .ifdef PCOUNT
-        inc PCOUNT
+        .ifdef PULSE_INTERRUPT_COUNTER
+        inc PULSE_INTERRUPT_COUNTER
         .endif
-phs     lda #0
+switch_half_wave
+        lda #0
         eor #$80
-        sta phs+1
-        bmi pl2
-pl1l    lda #0
+        sta switch_half_wave+1
+        bmi load_second_half_wave_low
+load_first_half_wave_low
+        lda #0
         sta AUDF1
-pl1h    lda #0
+load_first_half_wave_high
+        lda #0
         sta AUDF1+2
         pla
         rti
-pl2     lda #0
+load_second_half_wave_low
+        lda #0
         sta AUDF1
-pl2h    lda #0
+load_second_half_wave_high
+        lda #0
         sta AUDF1+2
         pla
         rti
-pn      .byte 0,$FF,0,0         ; the two half waves of the next frame; $FF = no pulse
-mpw     .byte 0                 ; place in the movement of the width
-pwl     .byte 0,0
+next_half_waves                     .byte 0,$FF,0,0         ; the two half waves of the next frame; $FF = no pulse
+pulse_movement_position             .byte 0                 ; place in the movement of the width
+half_wave_difference                .byte 0,0
         .endif
 
-minit   ldx #IRQLEN-1
-mi1     lda irqcode,x
-        sta irqz,x
+music_initialize
+        ldx #SAMPLE_INTERRUPT_LENGTH-1
+copy_interrupt_code_loop
+        lda sample_interrupt_code,x
+        sta sample_interrupt,x
         dex
-        bpl mi1
-        .if MSID
-        lda #<sidirq
+        bpl copy_interrupt_code_loop
+        .if WITH_SID_PULSE
+        lda #<timer_interrupt_handler
         sta IRQVEC
-        lda #>sidirq
+        lda #>timer_interrupt_handler
         sta IRQVEC+1
         .else
-        lda #<irqz
+        lda #<sample_interrupt
         sta IRQVEC
-        lda #>irqz
+        lda #>sample_interrupt
         sta IRQVEC+1
         .endif
-        ldx #mtmp-mvt
+        ldx #music_temporary_value-note_frame_counter
         lda #0
-mi2     sta mvt,x
+clear_music_variables_loop
+        sta note_frame_counter,x
         dex
-        bpl mi2
-        inc mcnt
-        inc mon
-        lda #15                 ; the first step begins with a new bar: number 0
-        sta mstp
-        lda #$FF                ; one before bar 0, also when the loop starts later
-        sta mbar
-hb_pnoise lda #NOISEND            ; silence
-        sta mni
-        lda ienl                ; curve 0 = silence
-        sta mev
-        lda ienh
-        sta mev+1
-        lda chl
-        sta nsl
-        sta smpa
-        lda chh
-        sta nsh
-        sta smpa+1
+        bpl clear_music_variables_loop
+        inc step_frames_left
+        inc music_is_on
+        lda #15                                             ; the first step begins with a new bar: number 0
+        sta current_step
+        lda #$FF                                            ; one before bar 0, also when the loop starts later
+        sta current_bar
+load_silent_noise_position
+        lda #SILENT_NOISE_POSITION                          ; silence
+        sta noise_table_position
+        lda instrument_volume_curve_low                     ; curve 0 = silence
+        sta volume_curve_pointer
+        lda instrument_volume_curve_high
+        sta volume_curve_pointer+1
+        lda sample_frame_address_low
+        sta next_sample_address_low
+        sta sample_address
+        lda sample_frame_address_high
+        sta next_sample_address_high
+        sta sample_address+1
         lda #0
         sta SKCTL
         ldx #7
-mi3     sta AUDF1,x
+clear_pokey_loop
+        sta AUDF1,x
         dex
-        bpl mi3
+        bpl clear_pokey_loop
         lda #3
         sta SKCTL
-        lda #$71                ; 1 and 3 with 1.77 MHz, 1+2 joined, 4 with 15.6 kHz = one step per scanline
+        lda #$71                                            ; 1 and 3 with 1.77 MHz, 1+2 joined, 4 with 15.6 kHz = one step per scanline
         sta AUDCTL
-        lda #7                  ; timer 4: 8 scanlines
+        lda #7                                              ; timer 4: 8 scanlines
         sta AUDF1+6
-        lda #MSYNC              ; it starts at a fixed line, so it never meets the color changes
+        lda #SAMPLE_TIMER_START_VCOUNT                      ; it starts at a fixed line, so it never meets the color changes
         cmp VCOUNT
         bne *-3
         sta STIMER
         rts
 
 * ---- once per frame, first thing in the vertical blank: everything that was prepared one frame ago
-        .if MTONE
-mdn     .byte 0                 ; pitch of the note on channel 3
+        .if WITH_CHANNEL_3_TONES
+channel_3_note_pitch                .byte 0                 ; pitch of the note on channel 3
         .endif
-mout
-        .if MTONE
-        lda mreg+5              ; tone = slow clock for channel 3, noise = fast clock
+music_output_frame
+        .if WITH_CHANNEL_3_TONES
+        lda pokey_values_next_frame+5                       ; tone = slow clock for channel 3, noise = fast clock
         and #$20
         eor #$71
         sta AUDCTL
         .endif
-        lda nsl
-        sta smpa
-        lda nsh
-        sta smpa+1
-        .if MSID
-        lda pn+1
+        lda next_sample_address_low
+        sta sample_address
+        lda next_sample_address_high
+        sta sample_address+1
+        .if WITH_SID_PULSE
+        lda next_half_waves+1
         cmp #$FF
-        beq mo_2
-        sta pl1h+1
-        lda pn
-        sta pl1l+1
-        lda pn+2
-        sta pl2+1
-        lda pn+3
-        sta pl2h+1
-        ldx #2                  ; the pitch is set by the interrupt
-mo_3    lda mreg+3,x
+        beq output_without_pulse
+        sta load_first_half_wave_high+1
+        lda next_half_waves
+        sta load_first_half_wave_low+1
+        lda next_half_waves+2
+        sta load_second_half_wave_low+1
+        lda next_half_waves+3
+        sta load_second_half_wave_high+1
+        ldx #2                                              ; the pitch is set by the interrupt
+output_other_channels_loop
+        lda pokey_values_next_frame+3,x
         sta AUDF1+3,x
         dex
-        bpl mo_3
-        lda ien2
+        bpl output_other_channels_loop
+        lda timer_4_confirm_value_2
         cmp #6
-        beq mo_4
-        lda pn                  ; the pulse begins
+        beq output_is_done
+        lda next_half_waves                                 ; the pulse begins
         sta AUDF1
-        lda pn+1
+        lda next_half_waves+1
         sta AUDF1+2
         lda #0
-        sta phs+1
+        sta switch_half_wave+1
         lda #2
-        sta ien1
+        sta timer_4_confirm_value_1
         lda #6
-        sta ien2
+        sta timer_4_confirm_value_2
         sta IRQEN
-mo_4    rts
-mo_2    lda #0
-        sta ien1
+output_is_done
+        rts
+output_without_pulse
+        lda #0
+        sta timer_4_confirm_value_1
         lda #4
-        sta ien2
+        sta timer_4_confirm_value_2
         sta IRQEN
         .endif
         ldx #5
-mo_1    lda mreg,x
+output_all_channels_loop
+        lda pokey_values_next_frame,x
         sta AUDF1,x
         dex
-        bpl mo_1
+        bpl output_all_channels_loop
         rts
 
 * ---- and then calculate the next frame
-mplay   lda CONSOL              ; OPTION: music on, off
+music_calculate_frame
+        lda CONSOL                                          ; OPTION: music on, off
         and #4
-        cmp mkey
-        sta mkey
-        beq mp0
+        cmp option_key_last_frame
+        sta option_key_last_frame
+        beq option_key_is_handled
         tax
-        bne mp0
-        lda mon
+        bne option_key_is_handled
+        lda music_is_on
         eor #1
-        sta mon
-mp0     lda mon
-        bne mp1
-        sta mreg+3              ; off
-        sta mreg+5
-        .if MSID
+        sta music_is_on
+option_key_is_handled
+        lda music_is_on
+        bne count_step_frames
+        sta pokey_values_next_frame+3                       ; off
+        sta pokey_values_next_frame+5
+        .if WITH_SID_PULSE
         lda #$FF
-        sta pn+1
+        sta next_half_waves+1
         .endif
-        lda chl
-        sta nsl
-        lda chh
-        sta nsh
+        lda sample_frame_address_low
+        sta next_sample_address_low
+        lda sample_frame_address_high
+        sta next_sample_address_high
         rts
-mp1     dec mcnt
+count_step_frames
+        dec step_frames_left
         beq *+5
-        jmp mp5
-hb_pstep lda #MSTEP              ; next step
-        sta mcnt
-        ldy mstp
+        jmp calculate_next_frame
+load_frames_per_step
+        lda #MUSIC_FRAMES_PER_STEP                          ; next step
+        sta step_frames_left
+        ldy current_step
         iny
         cpy #16
-        bcc mp2
-        ldx mbar                ; next bar: three patterns
+        bcc read_step
+        ldx current_bar                                     ; next bar: three patterns
         inx
-hb_pbars cpx #MBARS
+compare_with_bar_count
+        cpx #MUSIC_BAR_COUNT
         bcc *+4
-hb_ploop ldx #MLOOP              ; after the last bar
-        stx mbar
-        ldy ordb,x
-        lda patl,y
-        sta mpb
-        lda path,y
-        sta mpb+1
-        ldy ordl,x
-        lda patl,y
-        sta mpl
-        lda path,y
-        sta mpl+1
-        ldy ordd,x
-        lda patl,y
-        sta mpd
-        lda path,y
-        sta mpd+1
+load_loop_bar
+        ldx #MUSIC_LOOP_BAR                                 ; after the last bar
+        stx current_bar
+        ldy bar_bass_pattern,x
+        lda pattern_address_low,y
+        sta bass_pattern_pointer
+        lda pattern_address_high,y
+        sta bass_pattern_pointer+1
+        ldy bar_lead_pattern,x
+        lda pattern_address_low,y
+        sta lead_pattern_pointer
+        lda pattern_address_high,y
+        sta lead_pattern_pointer+1
+        ldy bar_drum_pattern,x
+        lda pattern_address_low,y
+        sta drum_pattern_pointer
+        lda pattern_address_high,y
+        sta drum_pattern_pointer+1
         ldy #0
-mp2     sty mstp
-        lda (mpb),y             ; kick or bass
-        beq mp3
+read_step
+        sty current_step
+        lda (bass_pattern_pointer),y                        ; kick or bass
+        beq read_lead_event
         tax
-        lda sfirst,x
-        sta mch
-        lda slen,x
-        sta mleft
-mp3     lda (mpl),y             ; lead
-        beq mp4
+        lda sound_first_frame,x
+        sta next_sample_frame
+        lda sound_frame_count,x
+        sta sample_frames_left
+read_lead_event
+        lda (lead_pattern_pointer),y                        ; lead
+        beq read_channel_3_event
         tax
         dex
-        beq mpr                 ; 1 = note off
+        beq release_note                                    ; 1 = note off
         ldy #0
-        sty mle
-        sty mvt
-        .if MSID
-        sty mpw
+        sty volume_curve_position
+        sty note_frame_counter
+        .if WITH_SID_PULSE
+        sty pulse_movement_position
         .endif
-        lda evn-1,x
-        sta mnote
-        ldy evi-1,x
-        sty mins
-        lda ienl,y
-        sta mev
-        lda ienh,y
-        sta mev+1
-        bne mpr3                ; always
-mpr     ldx mins                ; note off: on to the release, or to the end of the curve
-        ldy irel,x
-        lda mreg+3              ; from the volume it has now
-mpr1    cmp (mev),y
-        bcs mpr2
+        lda lead_event_note-1,x
+        sta lead_pitch_index
+        ldy lead_event_instrument-1,x
+        sty lead_instrument
+        lda instrument_volume_curve_low,y
+        sta volume_curve_pointer
+        lda instrument_volume_curve_high,y
+        sta volume_curve_pointer+1
+        bne reload_step_number                              ; always
+release_note
+        ldx lead_instrument                                 ; note off: on to the release, or to the end of the curve
+        ldy instrument_release_position,x
+        lda pokey_values_next_frame+3                       ; from the volume it has now
+find_release_volume_loop
+        cmp (volume_curve_pointer),y
+        bcs store_volume_curve_position
         iny
-        bne mpr1
-mpr2    sty mle
-mpr3    ldy mstp
-mp4     lda (mpd),y             ; hi-hat or clap
-        beq mp5
+        bne find_release_volume_loop
+store_volume_curve_position
+        sty volume_curve_position
+reload_step_number
+        ldy current_step
+read_channel_3_event
+        lda (drum_pattern_pointer),y                        ; hi-hat or clap
+        beq calculate_next_frame
         tax
-        lda nst,x
-        sta mni
-        .if MTONE
-        lda ndn,x
-        sta mdn
+        lda channel_3_event_start,x
+        sta noise_table_position
+        .if WITH_CHANNEL_3_TONES
+        lda channel_3_event_note,x
+        sta channel_3_note_pitch
         .endif
-mp5     ldx #0                  ; samples of the next frame, 0 = silence
-        lda mleft
-        beq mp6
-        dec mleft
-        ldx mch
-        inc mch
-mp6     lda chl,x
-        sta nsl
-        lda chh,x
-        sta nsh
-        ldy mle
-        lda (mev),y             ; waveform and volume, 0 = end, 1 = hold the one before until note off
+calculate_next_frame
+        ldx #0                                              ; samples of the next frame, 0 = silence
+        lda sample_frames_left
+        beq set_next_sample_address
+        dec sample_frames_left
+        ldx next_sample_frame
+        inc next_sample_frame
+set_next_sample_address
+        lda sample_frame_address_low,x
+        sta next_sample_address_low
+        lda sample_frame_address_high,x
+        sta next_sample_address_high
+        ldy volume_curve_position
+        lda (volume_curve_pointer),y                        ; waveform and volume, 0 = end, 1 = hold the one before until note off
         cmp #1
-        beq mph1
-        bcc mph2
-        inc mle
-        bcs mph2
-mph1    dey
-        lda (mev),y
-mph2    sta mreg+3
-        ldy mins
-        ldx mnote
-        lda ifl,y
-        bpl mp7
-        lsr @                   ; arpeggio: another one of four notes in every frame, or every second
-        lda mvt
+        beq hold_volume
+        bcc store_lead_volume
+        inc volume_curve_position
+        bcs store_lead_volume
+hold_volume
+        dey
+        lda (volume_curve_pointer),y
+store_lead_volume
+        sta pokey_values_next_frame+3
+        ldy lead_instrument
+        ldx lead_pitch_index
+        lda instrument_arpeggio_or_glide,y
+        bpl check_glide
+        lsr @                                               ; arpeggio: another one of four notes in every frame, or every second
+        lda note_frame_counter
         bcc *+3
         lsr @
         and #3
-        ora mnote
+        ora lead_pitch_index
         tax
-        lda chords,x
+        lda chord_notes,x
         tax
-        jmp mp10
-mp7     and #$3F
-        beq mp10
-        tay                     ; glide: a part of the way in every frame, 1/2 to 1/32
-        lda nlo,x
+        jmp set_pitch_at_once
+check_glide
+        and #$3F
+        beq set_pitch_at_once
+        tay                                                 ; glide: a part of the way in every frame, 1/2 to 1/32
+        lda lead_period_low,x
         sec
-        sbc mcur
-        sta mtmp
-        lda nhi,x
-        sbc mcur+1
-mp12    cmp #$80
+        sbc current_period
+        sta music_temporary_value
+        lda lead_period_high,x
+        sbc current_period+1
+halve_pitch_distance_loop
+        cmp #$80
         ror @
-        ror mtmp
+        ror music_temporary_value
         dey
-        bne mp12
+        bne halve_pitch_distance_loop
         tay
-        ora mtmp
-        beq mp10                ; close enough
-        lda mtmp
+        ora music_temporary_value
+        beq set_pitch_at_once                               ; close enough
+        lda music_temporary_value
         clc
-        adc mcur
-        sta mcur
+        adc current_period
+        sta current_period
         tya
-        adc mcur+1
-        sta mcur+1
-        jmp mp13
-mp10    lda nlo,x
-        sta mcur
-        lda nhi,x
-        sta mcur+1
-mp13    ldy mins                ; vibrato
-        lda mvt
-        cmp ivd,y
+        adc current_period+1
+        sta current_period+1
+        jmp calculate_vibrato
+set_pitch_at_once
+        lda lead_period_low,x
+        sta current_period
+        lda lead_period_high,x
+        sta current_period+1
+calculate_vibrato
+        ldy lead_instrument                                 ; vibrato
+        lda note_frame_counter
+        cmp instrument_vibrato_delay,y
         lda #128
-        bcc mp8
-        lda mvt
+        bcc add_vibrato
+        lda note_frame_counter
         and #15
-        ora ivo,y
+        ora instrument_vibrato_table,y
         tay
-        lda vib,y
-mp8     clc
-        adc mcur
-        sta mreg
-        lda mcur+1
+        lda vibrato_table,y
+add_vibrato
+        clc
+        adc current_period
+        sta pokey_values_next_frame
+        lda current_period+1
         adc #0
-        sta mreg+2
-        lda mreg                ; the table is 128 too high
+        sta pokey_values_next_frame+2
+        lda pokey_values_next_frame                         ; the table is 128 too high
         sec
         sbc #128
-        sta mreg
+        sta pokey_values_next_frame
         bcs *+4
-        dec mreg+2
-        .if MSID
-        ldy mins
-        lda ipw,y               ; 0 = no pulse, else 32 + speed + 64 * table
-        beq pw9
-        lda mreg+3
-        beq pw9
-        lda mreg+2              ; from D-6 on a plain square: too many interrupts
+        dec pokey_values_next_frame+2
+        .if WITH_SID_PULSE
+        ldy lead_instrument
+        lda instrument_pulse_movement,y                     ; 0 = no pulse, else 32 + speed + 64 * table
+        beq no_pulse_in_next_frame
+        lda pokey_values_next_frame+3
+        beq no_pulse_in_next_frame
+        lda pokey_values_next_frame+2                       ; from D-6 on a plain square: too many interrupts
         cmp #3
-        bcs pw0
-pw9     lda #$FF
-        sta pn+1
-        jmp pw8
-pw0     lda ipw,y
+        bcs calculate_pulse_width
+no_pulse_in_next_frame
+        lda #$FF
+        sta next_half_waves+1
+        jmp pulse_is_calculated
+calculate_pulse_width
+        lda instrument_pulse_movement,y
         and #$1F
         clc
-        adc mpw
-        sta mpw
+        adc pulse_movement_position
+        sta pulse_movement_position
         lsr @
         lsr @
-        sta mtmp
-        lda ipw,y
+        sta music_temporary_value
+        lda instrument_pulse_movement,y
         and #$C0
-        ora mtmp
+        ora music_temporary_value
         tax
-        lda pwt,x               ; 0 = 50 percent, 128 = 25, 240 = 3
-        sta mtmp
-        lda #0                  ; half wave * this / 256
-        sta pwl
+        lda pulse_width_table,x                             ; 0 = 50 percent, 128 = 25, 240 = 3
+        sta music_temporary_value
+        lda #0                                              ; half wave * this / 256
+        sta half_wave_difference
         ldx #8
-pw1     lsr mtmp
-        bcc pw2
+multiply_pulse_width_loop
+        lsr music_temporary_value
+        bcc pulse_width_bit_is_zero
         tay
-        lda pwl
+        lda half_wave_difference
         clc
-        adc mreg
-        sta pwl
+        adc pokey_values_next_frame
+        sta half_wave_difference
         tya
-        adc mreg+2
-pw2     ror @
-        ror pwl
+        adc pokey_values_next_frame+2
+pulse_width_bit_is_zero
+        ror @
+        ror half_wave_difference
         dex
-        bne pw1
-        sta pwl+1
-        lda mreg                ; one half wave shorter ...
+        bne multiply_pulse_width_loop
+        sta half_wave_difference+1
+        lda pokey_values_next_frame                         ; one half wave shorter ...
         sec
-        sbc pwl
-        sta pn
-        lda mreg+2
-        sbc pwl+1
-        bne pw3
-        sta pn                  ; not under 256 cycles, the interrupt needs time
+        sbc half_wave_difference
+        sta next_half_waves
+        lda pokey_values_next_frame+2
+        sbc half_wave_difference+1
+        bne store_first_half_wave
+        sta next_half_waves                                 ; not under 256 cycles, the interrupt needs time
         lda #1
-pw3     sta pn+1
-        lda mreg                ; ... the other one longer: the pitch stays
+store_first_half_wave
+        sta next_half_waves+1
+        lda pokey_values_next_frame                         ; ... the other one longer: the pitch stays
         asl @
-        sta pn+2
-        lda mreg+2
+        sta next_half_waves+2
+        lda pokey_values_next_frame+2
         rol @
-        sta pn+3
-        lda pn+2
+        sta next_half_waves+3
+        lda next_half_waves+2
         sec
-        sbc pn
-        sta pn+2
-        lda pn+3
-        sbc pn+1
-        sta pn+3
-pw8
+        sbc next_half_waves
+        sta next_half_waves+2
+        lda next_half_waves+3
+        sbc next_half_waves+1
+        sta next_half_waves+3
+pulse_is_calculated
         .endif
-        inc mvt
-        lda mvt
+        inc note_frame_counter
+        lda note_frame_counter
         cmp #248
         bne *+6
         lda #232
-        sta mvt
-        ldx mni
-        .if MTONE
-        lda nsc,x
+        sta note_frame_counter
+        ldx noise_table_position
+        .if WITH_CHANNEL_3_TONES
+        lda channel_3_volume,x
         and #$20
-        beq mt1
-        lda nsf,x               ; tone: own pitch, or 0 = pitch of the note
-        bne mt2
-        lda mdn
-        jmp mt2
-mt1     lda nsf,x
-mt2     sta mreg+4
-        lda nsc,x
+        beq read_noise_pitch
+        lda channel_3_pitch,x                               ; tone: own pitch, or 0 = pitch of the note
+        bne store_channel_3_pitch
+        lda channel_3_note_pitch
+        jmp store_channel_3_pitch
+read_noise_pitch
+        lda channel_3_pitch,x
+store_channel_3_pitch
+        sta pokey_values_next_frame+4
+        lda channel_3_volume,x
         and #$EF
-        sta mreg+5
-        beq mt3
-        eor nsc,x               ; bit 4 = hold until the next one
-        bne mt3
-        inc mni
-mt3     rts
+        sta pokey_values_next_frame+5
+        beq channel_3_is_done
+        eor channel_3_volume,x                              ; bit 4 = hold until the next one
+        bne channel_3_is_done
+        inc noise_table_position
+channel_3_is_done
+        rts
         .else
-        lda nsf,x
-        sta mreg+4
-        lda nsc,x
-        sta mreg+5
+        lda channel_3_pitch,x
+        sta pokey_values_next_frame+4
+        lda channel_3_volume,x
+        sta pokey_values_next_frame+5
         beq *+4
-        inc mni
+        inc noise_table_position
         rts
         .endif

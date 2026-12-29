@@ -1,88 +1,89 @@
 * Stand-alone program around the player. The tracker puts the tune into it (fixed addresses below).
-RTCLOK  = 20
-COLDST  = $0244
-SDMCTL  = $022F
-CONSOL  = $D01F
-COLPF1  = $D017
-COLPF2  = $D018
-COLBK   = $D01A
-IRQEN   = $D20E
-PORTB   = $D301
-DMACTL  = $D400
-DLISTL  = $D402
-CHBASE  = $D409
-VCOUNT  = $D40B
-NMIEN   = $D40E
-NMIVEC  = $FFFA
-IRQVEC  = $FFFE
-FONT    = $2800
-SCR     = $2C00                 ; 5 lines of 40: title, author, time and bar, two lines about the raster time. Filled by the tracker
-BARS    = SCR+200               ; three stripes, 40 each
-LPT     = SCR+320               ; time of the bar where the loop starts: 4 figures, fraction of a second (2 bytes)
-TIME    = SCR+87                ; mm:ss
-WSYNC   = $D40A
-ZONE    = 94                    ; line / 2: the player starts one step behind it, in the empty part of the screen and just after a sample
-DIGIL   = 17                    ; digi: 39 interrupts of 45 cycles in a frame, 105 free cycles in a line
-DIGIS   = 21                    ; with the SID pulse: 56 cycles, it has to ask which timer it was
-VBLL    = 2                     ; mout and the way into the vertical blank
+RTCLOK                              = 20
+COLDST                              = $0244
+SDMCTL                              = $022F
+CONSOL                              = $D01F
+COLPF1                              = $D017
+COLPF2                              = $D018
+COLBK                               = $D01A
+IRQEN                               = $D20E
+PORTB                               = $D301
+DMACTL                              = $D400
+DLISTL                              = $D402
+CHBASE                              = $D409
+VCOUNT                              = $D40B
+NMIEN                               = $D40E
+NMIVEC                              = $FFFA
+IRQVEC                              = $FFFE
+FONT_COPY                           = $2800
+INFO_SCREEN                         = $2C00                 ; 5 lines of 40: title, author, time and bar, two lines about the raster time. Filled by the tracker
+STRIPE_LINES                        = INFO_SCREEN+200       ; three stripes, 40 each
+LOOP_TIME                           = INFO_SCREEN+320       ; time of the bar where the loop starts: 4 figures, fraction of a second (2 bytes)
+TIME_ON_SCREEN                      = INFO_SCREEN+87        ; mm:ss
+WSYNC                               = $D40A
+PLAYER_START_VCOUNT                 = 94                    ; line / 2: the player starts one step behind it, in the empty part of the screen and just after a sample
+DIGI_RASTER_LINES                   = 17                    ; digi: 39 interrupts of 45 cycles in a frame, 105 free cycles in a line
+DIGI_RASTER_LINES_WITH_PULSE        = 21                    ; with the SID pulse: 56 cycles, it has to ask which timer it was
+VERTICAL_BLANK_RASTER_LINES         = 2                     ; music_output_frame and the way into the vertical blank
 * ---- the tune, filled by the tracker
-sfirst  = $3000
-slen    = $3100
-nlo     = $3200
-nhi     = $3300
-chords  = $3400
-evn     = $3500
-evi     = $3600
-ienl    = $3700
-ienh    = $3730
-ifl     = $3760
-ivd     = $3790
-ivo     = $37C0
-irel    = $2E00
-ipw     = $2E30
-pwt     = $2F00
-MSID    = 0
-MTONE   = 0
-        .if MTONE
-nst     = $2E60                 ; more of them: one for each pair of drum and note
+sound_first_frame                   = $3000
+sound_frame_count                   = $3100
+lead_period_low                     = $3200
+lead_period_high                    = $3300
+chord_notes                         = $3400
+lead_event_note                     = $3500
+lead_event_instrument               = $3600
+instrument_volume_curve_low         = $3700
+instrument_volume_curve_high        = $3730
+instrument_arpeggio_or_glide        = $3760
+instrument_vibrato_delay            = $3790
+instrument_vibrato_table            = $37C0
+instrument_release_position         = $2E00
+instrument_pulse_movement           = $2E30
+pulse_width_table                   = $2F00
+WITH_SID_PULSE                      = 0
+WITH_CHANNEL_3_TONES                = 0
+        .if WITH_CHANNEL_3_TONES
+channel_3_event_start               = $2E60                 ; more of them: one for each pair of drum and note
         .else
-nst     = $37F0
+channel_3_event_start               = $37F0
         .endif
-ndn     = $2EB0
-vib     = $3800
-nsf     = $3900
-nsc     = $3A00
-ordb    = $3B00
-ordl    = $3C00
-ordd    = $3D00
-patl    = $3E00
-path    = $3F00
-chl     = $5000
-chh     = $5100
-MBARS   = 1
-MLOOP   = 0
-MSTEP   = 6
-NOISEND = 0
-tick    = $80
-t1      = $81
-pk      = $82                   ; 3 bytes, height of the stripes
-frac    = $85                   ; word, fraction of a second
-pbar    = $87                   ; bar before
-most    = $88                   ; most raster lines until now
-t2      = $89
-PCOUNT  = $8B                   ; interrupts of the SID pulse in this frame
-bg      = $8A                   ; colour of the background now: black or yellow
-RED     = $38
-BACK    = $00                   ; black: PAL mixes the colours of two lines, one line of red on blue would be grey
-HPOS    = 3                     ; where in the line the bars begin
+channel_3_event_note                = $2EB0
+vibrato_table                       = $3800
+channel_3_pitch                     = $3900
+channel_3_volume                    = $3A00
+bar_bass_pattern                    = $3B00
+bar_lead_pattern                    = $3C00
+bar_drum_pattern                    = $3D00
+pattern_address_low                 = $3E00
+pattern_address_high                = $3F00
+sample_frame_address_low            = $5000
+sample_frame_address_high           = $5100
+MUSIC_BAR_COUNT                     = 1
+MUSIC_LOOP_BAR                      = 0
+MUSIC_FRAMES_PER_STEP               = 6
+SILENT_NOISE_POSITION               = 0
+frame_has_started                   = $80
+screen_temporary_value              = $81
+stripe_heights                      = $82                   ; 3 bytes, height of the stripes
+second_fraction                     = $85                   ; word, fraction of a second
+previous_bar                        = $87                   ; bar before
+most_raster_lines                   = $88                   ; most raster lines until now
+raster_line_value                   = $89
+PULSE_INTERRUPT_COUNTER             = $8B                   ; interrupts of the SID pulse in this frame
+background_color_now                = $8A                   ; colour of the background now: black or yellow
+INTERRUPT_COLOR                     = $38
+BACKGROUND_COLOR                    = $00                   ; black: PAL mixes the colours of two lines, one line of red on blue would be grey
+RASTER_BAR_START_DELAY              = 3                     ; where in the line the bars begin
 
         org $2000
-start   lda #0
+program_start
+        lda #0
         sta SDMCTL
         lda RTCLOK
         cmp RTCLOK
         beq *-2
-        lda #1                  ; RESET = cold start
+        lda #1                                              ; RESET = cold start
         sta COLDST
         sei
         lda #0
@@ -90,72 +91,73 @@ start   lda #0
         sta IRQEN
         sta DMACTL
         tax
-cp1     lda $E000,x             ; the letters, before the ROM goes
-        sta FONT,x
+copy_font_loop
+        lda $E000,x                                         ; the letters, before the ROM goes
+        sta FONT_COPY,x
         lda $E100,x
-        sta FONT+$100,x
+        sta FONT_COPY+$100,x
         lda $E200,x
-        sta FONT+$200,x
+        sta FONT_COPY+$200,x
         lda $E300,x
-        sta FONT+$300,x
+        sta FONT_COPY+$300,x
         inx
-        bne cp1
+        bne copy_font_loop
         lda #$FE
         sta PORTB
-        lda #<nmi
+        lda #<vertical_blank_handler
         sta NMIVEC
-        lda #>nmi
+        lda #>vertical_blank_handler
         sta NMIVEC+1
         lda #0
-        sta tick
-        sta pk
-        sta pk+1
-        sta pk+2
-        sta frac
-        sta frac+1
-        sta most
+        sta frame_has_started
+        sta stripe_heights
+        sta stripe_heights+1
+        sta stripe_heights+2
+        sta second_fraction
+        sta second_fraction+1
+        sta most_raster_lines
         lda #$FF
-        sta pbar
-        .if MSID
+        sta previous_bar
+        .if WITH_SID_PULSE
         lda #0
-        sta PCOUNT
-        lda #DIGIS
+        sta PULSE_INTERRUPT_COUNTER
+        lda #DIGI_RASTER_LINES_WITH_PULSE
         ldy #176
         .else
-        lda #DIGIL
+        lda #DIGI_RASTER_LINES
         ldy #178
         .endif
-        jsr put2
-        lda #<dl
+        jsr show_two_digits
+        lda #<info_display_list
         sta DLISTL
-        lda #>dl
+        lda #>info_display_list
         sta DLISTL+1
-        lda #>FONT
+        lda #>FONT_COPY
         sta CHBASE
         lda #$0E
         sta COLPF1
-        lda #BACK
+        lda #BACKGROUND_COLOR
         sta COLPF2
         sta COLBK
         lda #8
         sta CONSOL
-        lda #BACK
-        sta bg
-        jsr minit
-* ---- the samples as raster bars: the second half of the interrupt goes to hirq
+        lda #BACKGROUND_COLOR
+        sta background_color_now
+        jsr music_initialize
+* ---- the samples as raster bars: the second half of the interrupt goes to colored_sample_interrupt
         lda #$4C
-        sta irqz+4
-        lda #<hirq
-        sta irqz+5
-        lda #>hirq
-        sta irqz+6
-        lda #125                ; timer 4 starts again at a fixed place of the line, so that the bars stand still
+        sta sample_interrupt+4
+        lda #<colored_sample_interrupt
+        sta sample_interrupt+5
+        lda #>colored_sample_interrupt
+        sta sample_interrupt+6
+        lda #125                                            ; timer 4 starts again at a fixed place of the line, so that the bars stand still
         cmp VCOUNT
         bne *-3
         cmp VCOUNT
         beq *-3
         sta WSYNC
-        ldx #HPOS
+        ldx #RASTER_BAR_START_DELAY
         dex
         bne *-1
         sta STIMER
@@ -170,12 +172,13 @@ cp1     lda $E000,x             ; the letters, before the ROM goes
         lda #$40
         sta NMIEN
 
-main    lda tick
-        beq main
+main_loop
+        lda frame_has_started
+        beq main_loop
         lda #0
-        sta tick
-        ldy #20                 ; distance from the middle = loudness of the bass
-        lda (smpa),y
+        sta frame_has_started
+        ldy #20                                             ; distance from the middle = loudness of the bass
+        lda (sample_address),y
         and #15
         sec
         sbc #8
@@ -184,228 +187,248 @@ main    lda tick
         adc #1
         asl @
         ldx #0
-        jsr stripe
-        lda mreg+3
+        jsr update_stripe
+        lda pokey_values_next_frame+3
         ldx #1
-        jsr stripe
-        lda mreg+5
+        jsr update_stripe
+        lda pokey_values_next_frame+5
         ldx #2
-        jsr stripe
-        lda mbar
+        jsr update_stripe
+        lda current_bar
         clc
         adc #1
-        jsr digit
+        jsr show_three_digits
 
 * ---- the player, in the visible part: the yellow bar is the time it needs
-        lda #ZONE
+        lda #PLAYER_START_VCOUNT
         cmp VCOUNT
         bne *-3
         cmp VCOUNT
         beq *-3
         lda #$1C
-        sta bg
+        sta background_color_now
         sta COLBK
-        jsr mplay
+        jsr music_calculate_frame
         ldx VCOUNT
         sta WSYNC
-        lda #BACK
-        sta bg
+        lda #BACKGROUND_COLOR
+        sta background_color_now
         sta COLBK
-        lda VCOUNT              ; ended in the first or second line of the pair?
-        sta t1
-        lda #1+VBLL
-        cpx t1
+        lda VCOUNT                                          ; ended in the first or second line of the pair?
+        sta screen_temporary_value
+        lda #1+VERTICAL_BLANK_RASTER_LINES
+        cpx screen_temporary_value
         beq *+4
-        lda #2+VBLL
-        sta t2
+        lda #2+VERTICAL_BLANK_RASTER_LINES
+        sta raster_line_value
         txa
         sec
-        sbc #ZONE+1
+        sbc #PLAYER_START_VCOUNT+1
         asl @
         clc
-        adc t2
+        adc raster_line_value
         pha
         ldy #168
-        jsr put2
-        .if MSID
-        lda PCOUNT              ; interrupts of the pulse in this frame, 64 cycles each
+        jsr show_two_digits
+        .if WITH_SID_PULSE
+        lda PULSE_INTERRUPT_COUNTER                         ; interrupts of the pulse in this frame, 64 cycles each
         ldx #0
-        stx PCOUNT
-        sta t2
+        stx PULSE_INTERRUPT_COUNTER
+        sta raster_line_value
         asl @
         asl @
-        adc t2
+        adc raster_line_value
         lsr @
         lsr @
         lsr @
-        sta t2
+        sta raster_line_value
         ldy #183
-        jsr put2
+        jsr show_two_digits
         pla
         clc
-        adc t2
-        adc #DIGIS
-        cmp most
+        adc raster_line_value
+        adc #DIGI_RASTER_LINES_WITH_PULSE
+        cmp most_raster_lines
         bcc *+4
-        sta most
+        sta most_raster_lines
         ldy #190
-        jsr put2
-        lda most
+        jsr show_two_digits
+        lda most_raster_lines
         ldy #198
         .else
         pla
         clc
-        adc #DIGIL
-        cmp most
+        adc #DIGI_RASTER_LINES
+        cmp most_raster_lines
         bcc *+4
-        sta most
+        sta most_raster_lines
         ldy #187
-        jsr put2
-        lda most
+        jsr show_two_digits
+        lda most_raster_lines
         ldy #197
         .endif
-        jsr put2
+        jsr show_two_digits
 
 * ---- time: 1314 / 65536 seconds for each frame
-        lda mon
-        beq tm9
-        lda mstp                ; a new bar?
-        bne tm2
-        lda mcnt
-        cmp hstep
-        bne tm2
-        ldx pbar
+        lda music_is_on
+        beq time_is_updated
+        lda current_step                                    ; a new bar?
+        bne add_frame_time
+        lda step_frames_left
+        cmp screen_frames_per_step
+        bne add_frame_time
+        ldx previous_bar
         inx
-        cpx hbars               ; behind the last one: the time of the loop
-        bne tm1
+        cpx screen_bar_count                                ; behind the last one: the time of the loop
+        bne store_new_bar
         ldx #3
-tm0     lda LPT,x
-        ldy tofs,x
-        sta TIME,y
+copy_loop_time_loop
+        lda LOOP_TIME,x
+        ldy time_digit_position,x
+        sta TIME_ON_SCREEN,y
         dex
-        bpl tm0
-        lda LPT+4
-        sta frac
-        lda LPT+5
-        sta frac+1
-tm1     lda mbar
-        sta pbar
-tm2     lda frac
+        bpl copy_loop_time_loop
+        lda LOOP_TIME+4
+        sta second_fraction
+        lda LOOP_TIME+5
+        sta second_fraction+1
+store_new_bar
+        lda current_bar
+        sta previous_bar
+add_frame_time
+        lda second_fraction
         clc
         adc #<1314
-        sta frac
-        lda frac+1
+        sta second_fraction
+        lda second_fraction+1
         adc #>1314
-        sta frac+1
-        bcc tm9
-        ldx #3                  ; next second
-tm3     ldy tofs,x
-        lda TIME,y
+        sta second_fraction+1
+        bcc time_is_updated
+        ldx #3                                              ; next second
+add_second_loop
+        ldy time_digit_position,x
+        lda TIME_ON_SCREEN,y
         clc
         adc #1
-        cmp tend,x
-        bcc tm4
+        cmp time_digit_limit,x
+        bcc store_time_digit
         lda #$10
-        sta TIME,y
+        sta TIME_ON_SCREEN,y
         dex
-        bpl tm3
-        bmi tm9
-tm4     sta TIME,y
-tm9     jmp main
-tofs    .byte 0,1,3,4
-tend    .byte $1A,$1A,$16,$1A
-hbars   .byte MBARS
-hstep   .byte MSTEP
+        bpl add_second_loop
+        bmi time_is_updated
+store_time_digit
+        sta TIME_ON_SCREEN,y
+time_is_updated
+        jmp main_loop
+time_digit_position                 .byte 0,1,3,4
+time_digit_limit                    .byte $1A,$1A,$16,$1A
+screen_bar_count                    .byte MUSIC_BAR_COUNT
+screen_frames_per_step              .byte MUSIC_FRAMES_PER_STEP
 
-put2    ldx #$10                ; A = 0-99 as two figures at SCR+Y
-pt1     cmp #10
-        bcc pt2
+show_two_digits
+        ldx #$10                                            ; A = 0-99 as two figures at INFO_SCREEN+Y
+count_tens_loop
+        cmp #10
+        bcc write_two_digits
         sbc #10
         inx
-        bne pt1
-pt2     ora #$10
-        sta SCR+1,y
+        bne count_tens_loop
+write_two_digits
+        ora #$10
+        sta INFO_SCREEN+1,y
         txa
-        sta SCR,y
+        sta INFO_SCREEN,y
         rts
 
-stripe  and #15                 ; X = 0-2, A = 0-15: up at once, down slowly
-        cmp pk,x
-        bcs st1
-        lda pk,x
-        beq st1
+update_stripe
+        and #15                                             ; X = 0-2, A = 0-15: up at once, down slowly
+        cmp stripe_heights,x
+        bcs store_stripe_height
+        lda stripe_heights,x
+        beq store_stripe_height
         sec
         sbc #1
-st1     sta pk,x
+store_stripe_height
+        sta stripe_heights,x
         asl @
-        sta t1
-        ldy stofs,x
+        sta screen_temporary_value
+        ldy stripe_screen_offset,x
         ldx #0
-st2     cpx t1
+draw_stripe_loop
+        cpx screen_temporary_value
         lda #0
         bcs *+4
         lda #$80
-        sta BARS+4,y
+        sta STRIPE_LINES+4,y
         iny
         inx
         cpx #30
-        bne st2
+        bne draw_stripe_loop
         rts
-stofs   .byte 0,40,80
+stripe_screen_offset                .byte 0,40,80
 
-digit   ldx #$10                ; A = 0-255 as three figures
-dg1     cmp #100
-        bcc dg2
+show_three_digits
+        ldx #$10                                            ; A = 0-255 as three figures
+count_hundreds_loop
+        cmp #100
+        bcc write_hundreds
         sbc #100
         inx
-        bne dg1
-dg2     stx SCR+108
+        bne count_hundreds_loop
+write_hundreds
+        stx INFO_SCREEN+108
         ldx #$10
-dg3     cmp #10
-        bcc dg4
+count_bar_tens_loop
+        cmp #10
+        bcc write_tens_and_ones
         sbc #10
         inx
-        bne dg3
-dg4     stx SCR+109
+        bne count_bar_tens_loop
+write_tens_and_ones
+        stx INFO_SCREEN+109
         ora #$10
-        sta SCR+110
+        sta INFO_SCREEN+110
         rts
 
 * red for 45 cycles, as long as the interrupt of the player takes without the colours
-hirq    sta AUDC4
-        lda #RED
+colored_sample_interrupt
+        sta AUDC4
+        lda #INTERRUPT_COLOR
         sta COLBK
         sta COLPF2
-        inc smpa
-        .if MSID
-        lda ien1
+        inc sample_address
+        .if WITH_SID_PULSE
+        lda timer_4_confirm_value_1
         sta IRQEN
-        lda ien2
+        lda timer_4_confirm_value_2
         .else
         lda #0
         sta IRQEN
         lda #4
         .endif
         sta IRQEN
-        jsr hi9                 ; 17 cycles
-        bit bg
+        jsr wait_17_cycles                                  ; 17 cycles
+        bit background_color_now
         nop
-        lda bg
+        lda background_color_now
         sta COLBK
-        lda #BACK
+        lda #BACKGROUND_COLOR
         sta COLPF2
         pla
         rti
-hi9     rts
+wait_17_cycles
+        rts
 
-nmi     pha
+vertical_blank_handler
+        pha
         txa
         pha
         tya
         pha
-        jsr mout
-        cli                     ; the samples go on during the rest
-        inc tick                ; mplay follows in the main loop
+        jsr music_output_frame
+        cli                                                 ; the samples go on during the rest
+        inc frame_has_started                               ; music_calculate_frame follows in the main loop
         pla
         tay
         pla
@@ -413,12 +436,13 @@ nmi     pha
         pla
         rti
 
-dl      .byte $70,$50,$42,a(SCR),$42,a(SCR+40),$70,$42,a(SCR+80),$70
-        .byte $42,a(BARS),$42,a(BARS),$42,a(BARS),$70
-        .byte $42,a(BARS+40),$42,a(BARS+40),$42,a(BARS+40),$70
-        .byte $42,a(BARS+80),$42,a(BARS+80),$42,a(BARS+80),$70
-        .byte $42,a(SCR+120),$42,a(SCR+160),$70,$70,$70,$70,$70,$41,a(dl)
+info_display_list
+        .byte $70,$50,$42,a(INFO_SCREEN),$42,a(INFO_SCREEN+40),$70,$42,a(INFO_SCREEN+80),$70
+        .byte $42,a(STRIPE_LINES),$42,a(STRIPE_LINES),$42,a(STRIPE_LINES),$70
+        .byte $42,a(STRIPE_LINES+40),$42,a(STRIPE_LINES+40),$42,a(STRIPE_LINES+40),$70
+        .byte $42,a(STRIPE_LINES+80),$42,a(STRIPE_LINES+80),$42,a(STRIPE_LINES+80),$70
+        .byte $42,a(INFO_SCREEN+120),$42,a(INFO_SCREEN+160),$70,$70,$70,$70,$70,$41,a(info_display_list)
         icl 'player.inc'
-HOSTEND = *
-        ert *>FONT
-        run start
+PROGRAM_END                         = *
+        ert *>FONT_COPY
+        run program_start

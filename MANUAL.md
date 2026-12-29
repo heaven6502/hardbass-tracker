@@ -42,7 +42,7 @@ Bars, steps, patterns and sounds have hexadecimal numbers, as in RMT: after 09 c
 | | Part | See |
 |---|---|---|
 | 1 | Play buttons, Follow, speed, time and file name | [Playing](#playing) |
-| 2 | New song, Clear song, demo songs, files, export, colours, undo, help | [Songs and files](#songs-and-files) |
+| 2 | New song, Clear song, demo songs, files, export, colours, language, undo, help | [Songs and files](#songs-and-files) |
 | 3 | Title and author | [Songs and files](#songs-and-files) |
 | 4 | Song list, one line for each bar | [Song list](#song-list) |
 | 5 | Buttons for the selected bar | [Song list](#song-list) |
@@ -97,12 +97,13 @@ You can change anything while the song plays; you hear it from the next step on.
 |---|---|
 | **New song** | four bars with kick, bass and roots; lead and drums are empty. The sounds of the first demo song are there |
 | **Clear song** | empties the song and keeps its sounds: one empty bar is left. All kicks, basses, instruments and drums stay, also roots, chords, speed, volumes and the author. The title is reset and the file name becomes `noname`, so that saving does not replace the old file. Undo brings the song back |
-| **Open demo songs** | a menu with 77 songs and their BPM. You can change them and save them as your own file |
+| **Open demo songs** | a menu with 82 songs and their BPM. You can change them and save them as your own file |
 | **Open file** | opens a song (`.json.hbs`, older ones `.json`). A `.mod`, `.xm` or `.rmt` file goes to the [import](#import) |
 | **Import MOD/XM/RMT (experimental)** | makes a song out of a module, see [Import](#import) |
 | **Save file** | downloads the song under the name that is shown next to the time |
 | **Export** | program, source, include files or sound file, see [Export](#export) |
-| **Colours** (the menu left of Undo) | seven colour themes. The choice stays in the browser and is not part of the song |
+| **Colours** (the menu left of the language) | seven colour themes. The choice stays in the browser and is not part of the song |
+| **Language** (EN, DE, FR, IT, ES) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
 | **Undo**, **Redo** | up to 200 steps back, also over opening and importing a song. Closing the page clears them |
 | **Help** | the keyboard shortcuts |
 | **Title** | up to 38 characters, shown in the Atari program |
@@ -158,6 +159,7 @@ Every fourth line is lighter: that is the beat. Point at a step to see its full 
 | **Copy** | gives this bar its own copy, so that you can change it without changing the other bars |
 | **Mute** | silent in the tracker and in the `.wav` export. The Atari exports always have all channels |
 | **Vol** | master volume, 0 to 15. Every sound of the channel is scaled to it: at 10 nothing is louder than 10. It is part of the song and works in all exports |
+| On a phone or tablet | **Mute** and the volumes are in their own block above the pattern, with a wide slider and **-** and **+** for each channel. The sliders in the sound panels look the same. Swiping up or down over a slider only scrolls the page |
 
 ### Entering notes
 

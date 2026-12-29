@@ -1,0 +1,2234 @@
+# The texts of the page in five languages: used by build.py. English is the key: it must be exactly the text in ui.template, core.js, mod.js or rmt.js.
+# {0}, {1} ... are filled in by the program; they may change places, but none may be missing. Build again after a change: python build.py
+
+en: Play from start
+de: Von Anfang spielen
+fr: Jouer du début
+it: Suona dall'inizio
+es: Tocar desde el inicio
+
+en: Play from here
+de: Ab hier spielen
+fr: Jouer d'ici
+it: Suona da qui
+es: Tocar desde aquí
+
+en: Loop this bar
+de: Takt wiederholen
+fr: Boucler la mesure
+it: Ripeti la battuta
+es: Repetir el compás
+
+en: Play all demo songs
+de: Alle Demosongs spielen
+fr: Jouer toutes les démos
+it: Suona tutte le demo
+es: Tocar todas las demos
+
+en: Stop
+de: Stopp
+fr: Arrêter
+it: Ferma
+es: Parar
+
+en: Next song
+de: Nächster Song
+fr: Morceau suivant
+it: Brano successivo
+es: Canción siguiente
+
+en: Follow
+de: Mitlaufen
+fr: Suivre
+it: Segui
+es: Seguir
+
+en: Ctrl + Space
+de: Strg + Leertaste
+fr: Ctrl + Espace
+it: Ctrl + Spazio
+es: Ctrl + Espacio
+
+en: Shift + Space
+de: Umschalt + Leertaste
+fr: Maj + Espace
+it: Maiusc + Spazio
+es: Mayús + Espacio
+
+en: Space: from the bar and step of the cursor
+de: Leertaste: ab Takt und Schritt des Cursors
+fr: Espace : à partir de la mesure et du pas du curseur
+it: Spazio: dalla battuta e dal passo del cursore
+es: Espacio: desde el compás y el paso del cursor
+
+en: Plays every demo song once, one after another, and then starts over
+de: Spielt jeden Demosong einmal, einen nach dem anderen, und fängt dann von vorn an
+fr: Joue chaque morceau de démo une fois, l'un après l'autre, puis recommence
+it: Suona ogni brano demo una volta, uno dopo l'altro, poi ricomincia
+es: Toca cada canción de demostración una vez, una tras otra, y vuelve a empezar
+
+en: Frames per step, 2 to 12. A smaller number is faster
+de: Frames pro Schritt, 2 bis 12. Eine kleinere Zahl ist schneller
+fr: Trames par pas, de 2 à 12. Un nombre plus petit est plus rapide
+it: Frame per passo, da 2 a 12. Un numero più piccolo è più veloce
+es: Cuadros por paso, de 2 a 12. Un número menor es más rápido
+
+en: Speed
+de: Tempo
+fr: Vitesse
+it: Velocità
+es: Velocidad
+
+en: Speed number down, faster
+de: Zahl kleiner, schneller
+fr: Diminuer le nombre, plus rapide
+it: Numero più basso, più veloce
+es: Bajar el número, más rápido
+
+en: Speed number up, slower
+de: Zahl größer, langsamer
+fr: Augmenter le nombre, plus lent
+it: Numero più alto, più lento
+es: Subir el número, más lento
+
+en: Position in the song / length of the song
+de: Position im Song / Länge des Songs
+fr: Position dans le morceau / durée du morceau
+it: Posizione nel brano / durata del brano
+es: Posición en la canción / duración de la canción
+
+en: New song
+de: Neuer Song
+fr: Nouveau morceau
+it: Nuovo brano
+es: Canción nueva
+
+en: Clear song
+de: Song leeren
+fr: Vider le morceau
+it: Svuota brano
+es: Vaciar canción
+
+en: Empties all bars and patterns. Sounds, instruments, drums, roots, chords, speed and volumes stay
+de: Leert alle Takte und Patterns. Klänge, Instrumente, Drums, Grundtöne, Akkorde, Tempo und Lautstärken bleiben
+fr: Vide toutes les mesures et tous les patterns. Les sons, instruments, percussions, fondamentales, accords, vitesse et volumes restent
+it: Svuota tutte le battute e i pattern. Restano suoni, strumenti, percussioni, fondamentali, accordi, velocità e volumi
+es: Vacía todos los compases y patterns. Se conservan sonidos, instrumentos, percusión, fundamentales, acordes, velocidad y volúmenes
+
+en: Open demo songs
+de: Demosongs öffnen
+fr: Ouvrir une démo
+it: Apri brani demo
+es: Abrir demos
+
+en: Open file
+de: Datei öffnen
+fr: Ouvrir un fichier
+it: Apri file
+es: Abrir archivo
+
+en: Import MOD/XM/RMT (experimental)
+de: MOD/XM/RMT importieren (experimentell)
+fr: Importer MOD/XM/RMT (expérimental)
+it: Importa MOD/XM/RMT (sperimentale)
+es: Importar MOD/XM/RMT (experimental)
+
+en: Make a song out of a module, .mod, .xm or .rmt. Experimental
+de: Macht aus einem Modul (.mod, .xm oder .rmt) einen Song. Experimentell
+fr: Crée un morceau à partir d'un module .mod, .xm ou .rmt. Expérimental
+it: Crea un brano da un modulo .mod, .xm o .rmt. Sperimentale
+es: Crea una canción a partir de un módulo .mod, .xm o .rmt. Experimental
+
+en: Save file
+de: Datei speichern
+fr: Enregistrer
+it: Salva file
+es: Guardar archivo
+
+en: Export
+de: Exportieren
+fr: Exporter
+it: Esporta
+es: Exportar
+
+en: Undo
+de: Rückgängig
+fr: Annuler
+it: Annulla
+es: Deshacer
+
+en: Redo
+de: Wiederholen
+fr: Rétablir
+it: Ripristina
+es: Rehacer
+
+en: Help
+de: Hilfe
+fr: Aide
+it: Aiuto
+es: Ayuda
+
+en: Keyboard shortcuts
+de: Tastenkürzel
+fr: Raccourcis clavier
+it: Scorciatoie da tastiera
+es: Atajos de teclado
+
+en: Colours of the page
+de: Farben der Seite
+fr: Couleurs de la page
+it: Colori della pagina
+es: Colores de la página
+
+en: Language
+de: Sprache
+fr: Langue
+it: Lingua
+es: Idioma
+
+en: Song
+de: Song
+fr: Morceau
+it: Brano
+es: Canción
+
+en: Title
+de: Titel
+fr: Titre
+it: Titolo
+es: Título
+
+en: Author
+de: Autor/in
+fr: Auteur
+it: Autore
+es: Autor
+
+en: Insert bar
+de: Takt einfügen
+fr: Insérer une mesure
+it: Inserisci battuta
+es: Insertar compás
+
+en: Repeat bar
+de: Takt verdoppeln
+fr: Dupliquer la mesure
+it: Duplica battuta
+es: Duplicar compás
+
+en: Delete bar
+de: Takt löschen
+fr: Supprimer la mesure
+it: Elimina battuta
+es: Borrar compás
+
+en: Up
+de: Hoch
+fr: Monter
+it: Su
+es: Subir
+
+en: Down
+de: Runter
+fr: Descendre
+it: Giù
+es: Bajar
+
+en: Move bar up
+de: Takt nach oben schieben
+fr: Déplacer la mesure vers le haut
+it: Sposta la battuta in su
+es: Mover el compás hacia arriba
+
+en: Move bar down
+de: Takt nach unten schieben
+fr: Déplacer la mesure vers le bas
+it: Sposta la battuta in giù
+es: Mover el compás hacia abajo
+
+en: Loop from here
+de: Schleife ab hier
+fr: Boucle à partir d'ici
+it: Ripeti da qui
+es: Bucle desde aquí
+
+en: Pattern
+de: Pattern
+fr: Pattern
+it: Pattern
+es: Pattern
+
+en: Kick and bass samples of this bar
+de: Kick- und Bass-Samples dieses Takts
+fr: Échantillons de kick et de basse de cette mesure
+it: Campioni di kick e basso di questa battuta
+es: Muestras de kick y bajo de este compás
+
+en: Close
+de: Schließen
+fr: Fermer
+it: Chiudi
+es: Cerrar
+
+en: Import MOD, XM or RMT (experimental)
+de: MOD, XM oder RMT importieren (experimentell)
+fr: Importer un MOD, XM ou RMT (expérimental)
+it: Importa MOD, XM o RMT (sperimentale)
+es: Importar MOD, XM o RMT (experimental)
+
+en: Other file
+de: Andere Datei
+fr: Autre fichier
+it: Altro file
+es: Otro archivo
+
+en: The tracker has fewer voices than a module: one for kick, snare and bass, one for the melody, one for hats and a second voice. <span id="modkeep"></span> Check <b>Use as</b>; the first choice is a guess.
+de: Der Tracker hat weniger Stimmen als ein Modul: eine für Kick, Snare und Bass, eine für die Melodie, eine für Hi-Hats und eine zweite Stimme. <span id="modkeep"></span> Prüfe <b>Verwenden als</b>; die erste Auswahl ist nur geraten.
+fr: Le tracker a moins de voix qu'un module : une pour le kick, la caisse claire et la basse, une pour la mélodie, une pour les charleys et une seconde voix. <span id="modkeep"></span> Vérifiez <b>Utiliser comme</b> ; le premier choix est une supposition.
+it: Il tracker ha meno voci di un modulo: una per kick, rullante e basso, una per la melodia, una per i charleston e una seconda voce. <span id="modkeep"></span> Controlla <b>Usa come</b>; la prima scelta è un'ipotesi.
+es: El tracker tiene menos voces que un módulo: una para kick, caja y bajo, una para la melodía, una para los charles y una segunda voz. <span id="modkeep"></span> Revisa <b>Usar como</b>; la primera elección es una suposición.
+
+en: Second voice on channel 3
+de: Zweite Stimme auf Kanal 3
+fr: Seconde voix sur le canal 3
+it: Seconda voce sul canale 3
+es: Segunda voz en el canal 3
+
+en: Melody with SID pulse (more raster time)
+de: Melodie mit SID-Puls (mehr Rasterzeit)
+fr: Mélodie avec impulsion SID (plus de temps raster)
+it: Melodia con impulso SID (più tempo raster)
+es: Melodía con pulso SID (más tiempo de ráster)
+
+en: Make a song
+de: Song erstellen
+fr: Créer le morceau
+it: Crea il brano
+es: Crear canción
+
+en: Help: keyboard shortcuts
+de: Hilfe: Tastenkürzel
+fr: Aide : raccourcis clavier
+it: Aiuto: scorciatoie da tastiera
+es: Ayuda: atajos de teclado
+
+en: <kbd>Space</kbd>
+de: <kbd>Leertaste</kbd>
+fr: <kbd>Espace</kbd>
+it: <kbd>Spazio</kbd>
+es: <kbd>Espacio</kbd>
+
+en: Play from the bar and step of the cursor, stop
+de: Ab Takt und Schritt des Cursors spielen, stoppen
+fr: Jouer à partir de la mesure et du pas du curseur, arrêter
+it: Suona dalla battuta e dal passo del cursore, ferma
+es: Tocar desde el compás y el paso del cursor, parar
+
+en: <kbd>Ctrl</kbd> <kbd>Space</kbd>
+de: <kbd>Strg</kbd> <kbd>Leertaste</kbd>
+fr: <kbd>Ctrl</kbd> <kbd>Espace</kbd>
+it: <kbd>Ctrl</kbd> <kbd>Spazio</kbd>
+es: <kbd>Ctrl</kbd> <kbd>Espacio</kbd>
+
+en: Play from the start
+de: Von Anfang an spielen
+fr: Jouer depuis le début
+it: Suona dall'inizio
+es: Tocar desde el inicio
+
+en: <kbd>Shift</kbd> <kbd>Space</kbd>
+de: <kbd>Umschalt</kbd> <kbd>Leertaste</kbd>
+fr: <kbd>Maj</kbd> <kbd>Espace</kbd>
+it: <kbd>Maiusc</kbd> <kbd>Spazio</kbd>
+es: <kbd>Mayús</kbd> <kbd>Espacio</kbd>
+
+en: <kbd>Z</kbd> to <kbd>M</kbd>, <kbd>Q</kbd> to <kbd>P</kbd>
+de: <kbd>Y</kbd> bis <kbd>M</kbd>, <kbd>Q</kbd> bis <kbd>P</kbd>
+fr: <kbd>W</kbd> à <kbd>,</kbd> et <kbd>A</kbd> à <kbd>P</kbd>
+it: da <kbd>Z</kbd> a <kbd>M</kbd>, da <kbd>Q</kbd> a <kbd>P</kbd>
+es: de <kbd>Z</kbd> a <kbd>M</kbd>, de <kbd>Q</kbd> a <kbd>P</kbd>
+
+en: Two rows of piano keys (by position, so any keyboard layout works). With Shift: only listen
+de: Zwei Reihen Klaviertasten (nach ihrer Lage, also mit jeder Tastaturbelegung). Mit Umschalt: nur anhören
+fr: Deux rangées de touches de piano (selon leur position, donc avec toute disposition de clavier). Avec Maj : écouter seulement
+it: Due file di tasti del pianoforte (in base alla posizione, quindi con qualsiasi tastiera). Con Maiusc: solo ascolto
+es: Dos filas de teclas de piano (por su posición, así que sirve cualquier teclado). Con Mayús: solo escuchar
+
+en: A step
+de: Ein Schritt
+fr: Un pas
+it: Un passo
+es: Un paso
+
+en: Note, then the number of the sound: <kbd>C-3 01</kbd>. <kbd>R</kbd> behind it: the note is the root of the bar. <kbd>--- --</kbd> the sound goes on, <kbd>OFF</kbd> silence. Bars, steps and patterns are hexadecimal
+de: Note, dann die Nummer des Klangs: <kbd>C-3 01</kbd>. <kbd>R</kbd> dahinter: Die Note ist der Grundton des Takts. <kbd>--- --</kbd> der Klang läuft weiter, <kbd>OFF</kbd> Stille. Takte, Schritte und Patterns sind hexadezimal. B ist das deutsche H, A# das deutsche B
+fr: Note (C = do, D = ré … B = si), puis numéro du son : <kbd>C-3 01</kbd>. <kbd>R</kbd> derrière : la note est la fondamentale de la mesure. <kbd>--- --</kbd> le son continue, <kbd>OFF</kbd> silence. Mesures, pas et patterns sont en hexadécimal
+it: Nota (C = do, D = re … B = si), poi il numero del suono: <kbd>C-3 01</kbd>. <kbd>R</kbd> dopo: la nota è la fondamentale della battuta. <kbd>--- --</kbd> il suono continua, <kbd>OFF</kbd> silenzio. Battute, passi e pattern sono in esadecimale
+es: Nota (C = do, D = re … B = si) y luego el número del sonido: <kbd>C-3 01</kbd>. <kbd>R</kbd> detrás: la nota es la fundamental del compás. <kbd>--- --</kbd> el sonido sigue, <kbd>OFF</kbd> silencio. Compases, pasos y patterns están en hexadecimal
+
+en: <kbd>Enter</kbd>
+de: <kbd>Eingabe</kbd>
+fr: <kbd>Entrée</kbd>
+it: <kbd>Invio</kbd>
+es: <kbd>Intro</kbd>
+
+en: Bass: the bass note of this bar. Lead: the selected chord, or the last note again
+de: Bass: der Grundton dieses Takts. Lead: der gewählte Akkord oder noch einmal die letzte Note
+fr: Basse : la note de basse de cette mesure. Lead : l'accord choisi, ou encore la dernière note
+it: Basso: la nota di basso di questa battuta. Lead: l'accordo scelto o di nuovo l'ultima nota
+es: Bajo: la nota de bajo de este compás. Lead: el acorde elegido o de nuevo la última nota
+
+en: Silence. In the drum column 1 to 9 are the sounds and 0 is silence
+de: Stille. In der Drum-Spalte sind 1 bis 9 die Klänge und 0 ist Stille
+fr: Silence. Dans la colonne des percussions, 1 à 9 sont les sons et 0 le silence
+it: Silenzio. Nella colonna delle percussioni da 1 a 9 sono i suoni e 0 è il silenzio
+es: Silencio. En la columna de percusión, del 1 al 9 son los sonidos y 0 es silencio
+
+en: <kbd>Delete</kbd>
+de: <kbd>Entf</kbd>
+fr: <kbd>Suppr</kbd>
+it: <kbd>Canc</kbd>
+es: <kbd>Supr</kbd>
+
+en: Clear the step: the sound goes on
+de: Schritt leeren: Der Klang läuft weiter
+fr: Vider le pas : le son continue
+it: Svuota il passo: il suono continua
+es: Vaciar el paso: el sonido sigue
+
+en: Arrows, <kbd>Page up</kbd> <kbd>Page down</kbd>
+de: Pfeile, <kbd>Bild auf</kbd> <kbd>Bild ab</kbd>
+fr: Flèches, <kbd>Page préc.</kbd> <kbd>Page suiv.</kbd>
+it: Frecce, <kbd>Pag su</kbd> <kbd>Pag giù</kbd>
+es: Flechas, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>
+
+en: Move in the pattern, change the bar
+de: Im Pattern bewegen, Takt wechseln
+fr: Se déplacer dans le pattern, changer de mesure
+it: Muoversi nel pattern, cambiare battuta
+es: Moverse por el pattern, cambiar de compás
+
+en: <kbd>-</kbd> <kbd>=</kbd>
+de: <kbd>ß</kbd> <kbd>´</kbd>
+fr: <kbd>)</kbd> <kbd>=</kbd>
+it: <kbd>'</kbd> <kbd>ì</kbd>
+es: <kbd>'</kbd> <kbd>¡</kbd>
+
+en: Octave down, up (the two keys left of Backspace)
+de: Oktave tiefer, höher (die zwei Tasten links neben der Rücktaste)
+fr: Octave plus basse, plus haute (les deux touches à gauche de Retour arrière)
+it: Ottava giù, su (i due tasti a sinistra di Backspace)
+es: Octava abajo, arriba (las dos teclas a la izquierda de Retroceso)
+
+en: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+de: <kbd>Strg</kbd> <kbd>C</kbd>, <kbd>Strg</kbd> <kbd>V</kbd>
+fr: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+it: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+es: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+
+en: Copy and paste the pattern of this channel
+de: Pattern dieses Kanals kopieren und einfügen
+fr: Copier et coller le pattern de ce canal
+it: Copia e incolla il pattern di questo canale
+es: Copiar y pegar el pattern de este canal
+
+en: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+de: <kbd>Strg</kbd> <kbd>Z</kbd>, <kbd>Strg</kbd> <kbd>Y</kbd>
+fr: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+it: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+es: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+
+en: Undo, redo
+de: Rückgängig, wiederholen
+fr: Annuler, rétablir
+it: Annulla, ripristina
+es: Deshacer, rehacer
+
+en: Every function is explained in <a href="manual.html" target="_blank">manual.html</a>, in the folder of the tracker.
+de: Jede Funktion ist in <a href="manual.html" target="_blank">manual.html</a> erklärt (auf Englisch), im Ordner des Trackers.
+fr: Chaque fonction est expliquée dans <a href="manual.html" target="_blank">manual.html</a> (en anglais), dans le dossier du tracker.
+it: Ogni funzione è spiegata in <a href="manual.html" target="_blank">manual.html</a> (in inglese), nella cartella del tracker.
+es: Cada función se explica en <a href="manual.html" target="_blank">manual.html</a> (en inglés), en la carpeta del tracker.
+
+en: Something failed: {0}
+de: Etwas ist schiefgegangen: {0}
+fr: Une erreur s'est produite : {0}
+it: Qualcosa non ha funzionato: {0}
+es: Algo ha fallado: {0}
+
+en: Kick and bass
+de: Kick und Bass
+fr: Kick et basse
+it: Kick e basso
+es: Kick y bajo
+
+en: Lead
+de: Lead
+fr: Lead
+it: Lead
+es: Lead
+
+en: Drums
+de: Drums
+fr: Batterie
+it: Batteria
+es: Batería
+
+en: Bar
+de: Takt
+fr: Mes.
+it: Batt.
+es: Comp.
+
+en: Bass
+de: Bass
+fr: Basse
+it: Basso
+es: Bajo
+
+en: Root
+de: Grundton
+fr: Fond.
+it: Fond.
+es: Fund.
+
+en: POKEY 4: digi, 4 bit
+de: POKEY 4: Digi, 4 Bit
+fr: POKEY 4 : digi, 4 bits
+it: POKEY 4: digi, 4 bit
+es: POKEY 4: digi, 4 bits
+
+en: POKEY 1+2: one 16 bit voice
+de: POKEY 1+2: eine Stimme, 16 Bit
+fr: POKEY 1+2 : une voix, 16 bits
+it: POKEY 1+2: una voce a 16 bit
+es: POKEY 1+2: una voz de 16 bits
+
+en: POKEY 3: noise or tone
+de: POKEY 3: Rauschen oder Ton
+fr: POKEY 3 : bruit ou note
+it: POKEY 3: rumore o tono
+es: POKEY 3: ruido o tono
+
+en: Chrome has not started the sound output ({0}). Check the sound device and the sound setting of this page.
+de: Chrome hat die Tonausgabe nicht gestartet ({0}). Prüfe das Audiogerät und die Toneinstellung dieser Seite.
+fr: Chrome n'a pas démarré la sortie audio ({0}). Vérifiez le périphérique audio et le réglage du son de cette page.
+it: Chrome non ha avviato l'uscita audio ({0}). Controlla il dispositivo audio e l'impostazione audio di questa pagina.
+es: Chrome no ha iniciado la salida de sonido ({0}). Revisa el dispositivo de audio y el ajuste de sonido de esta página.
+
+en: Song {0} of {1}: {2}
+de: Song {0} von {1}: {2}
+fr: Morceau {0} sur {1} : {2}
+it: Brano {0} di {1}: {2}
+es: Canción {0} de {1}: {2}
+
+en: Bar {0}, {1} pattern, hexadecimal
+de: Takt {0}, Pattern {1}, hexadezimal
+fr: Mesure {0}, pattern {1}, hexadécimal
+it: Battuta {0}, pattern {1}, esadecimale
+es: Compás {0}, pattern {1}, hexadecimal
+
+en: Bar {0}, root
+de: Takt {0}, Grundton
+fr: Mesure {0}, fondamentale
+it: Battuta {0}, fondamentale
+es: Compás {0}, fundamental
+
+en: Bar {0} of {1}
+de: Takt {0} von {1}
+fr: Mesure {0} sur {1}
+it: Battuta {0} di {1}
+es: Compás {0} de {1}
+
+en: Write a hexadecimal number like 0A.
+de: Schreibe eine hexadezimale Zahl wie 0A.
+fr: Écrivez un nombre hexadécimal comme 0A.
+it: Scrivi un numero esadecimale come 0A.
+es: Escribe un número hexadecimal como 0A.
+
+en: Empty: the sound goes on
+de: Leer: Der Klang läuft weiter
+fr: Vide : le son continue
+it: Vuoto: il suono continua
+es: Vacío: el sonido sigue
+
+en: Silence
+de: Stille
+fr: Silence
+it: Silenzio
+es: Silencio
+
+en: {0}, 1 cent too low
+de: {0}, 1 Cent zu tief
+fr: {0}, 1 cent trop bas
+it: {0}, 1 cent troppo basso
+es: {0}, 1 cent demasiado bajo
+
+en: {0}, 1 cent too high
+de: {0}, 1 Cent zu hoch
+fr: {0}, 1 cent trop haut
+it: {0}, 1 cent troppo alto
+es: {0}, 1 cent demasiado alto
+
+en: {0}, {1} cents too low
+de: {0}, {1} Cent zu tief
+fr: {0}, {1} cents trop bas
+it: {0}, {1} cent troppo basso
+es: {0}, {1} cents demasiado bajo
+
+en: {0}, {1} cents too high
+de: {0}, {1} Cent zu hoch
+fr: {0}, {1} cents trop haut
+it: {0}, {1} cent troppo alto
+es: {0}, {1} cents demasiado alto
+
+en: {0}, root of the bar
+de: {0}, Grundton des Takts
+fr: {0}, fondamentale de la mesure
+it: {0}, fondamentale della battuta
+es: {0}, fundamental del compás
+
+en: {0}, chord {1}
+de: {0}, Akkord {1}
+fr: {0}, accord {1}
+it: {0}, accordo {1}
+es: {0}, acorde {1}
+
+en: only in this bar
+de: nur in diesem Takt
+fr: seulement dans cette mesure
+it: solo in questa battuta
+es: solo en este compás
+
+en: in {0} bars
+de: in {0} Takten
+fr: dans {0} mesures
+it: in {0} battute
+es: en {0} compases
+
+en: New
+de: Neu
+fr: Vide
+it: Nuovo
+es: Nuevo
+
+en: Copy
+de: Kopie
+fr: Copie
+it: Copia
+es: Copiar
+
+en: Mute
+de: Stumm
+fr: Muet
+it: Muto
+es: Silenciar
+
+en: Give this bar an empty pattern
+de: Diesem Takt ein leeres Pattern geben
+fr: Donner un pattern vide à cette mesure
+it: Assegna a questa battuta un pattern vuoto
+es: Dar a este compás un pattern vacío
+
+en: Give this bar its own copy of the pattern
+de: Diesem Takt eine eigene Kopie des Patterns geben
+fr: Donner à cette mesure sa propre copie du pattern
+it: Assegna a questa battuta una sua copia del pattern
+es: Dar a este compás su propia copia del pattern
+
+en: Silent in the tracker and in the .wav export; the other exports always have all channels
+de: Stumm im Tracker und im .wav-Export; die anderen Exporte haben immer alle Kanäle
+fr: Muet dans le tracker et dans l'export .wav ; les autres exports contiennent toujours tous les canaux
+it: Muto nel tracker e nell'esportazione .wav; le altre esportazioni hanno sempre tutti i canali
+es: En silencio en el tracker y en la exportación .wav; las demás exportaciones llevan siempre todos los canales
+
+en: Master volume of the channel, also in the exports. 15 = as drawn. Lower: every sound is scaled down and never gets louder than this
+de: Gesamtlautstärke des Kanals, auch in den Exporten. 15 = wie gezeichnet. Kleiner: Jeder Klang wird leiser und nie lauter als dieser Wert
+fr: Volume général du canal, aussi dans les exports. 15 = comme dessiné. Plus bas : chaque son est réduit et ne dépasse jamais cette valeur
+it: Volume generale del canale, anche nelle esportazioni. 15 = come disegnato. Più basso: ogni suono viene ridotto e non supera mai questo valore
+es: Volumen general del canal, también en las exportaciones. 15 = como está dibujado. Más bajo: cada sonido se reduce y nunca supera este valor
+
+en: Master volume, {0}
+de: Gesamtlautstärke, {0}
+fr: Volume général, {0}
+it: Volume generale, {0}
+es: Volumen general, {0}
+
+en: There are already 256 patterns.
+de: Es gibt schon 256 Patterns.
+fr: Il y a déjà 256 patterns.
+it: Ci sono già 256 pattern.
+es: Ya hay 256 patterns.
+
+en: Make a chord first: open the Notes tab.
+de: Lege zuerst einen Akkord an: Öffne den Reiter „Grundtöne und Akkorde“.
+fr: Créez d'abord un accord : ouvrez l'onglet « Fondamentales et accords ».
+it: Crea prima un accordo: apri la scheda "Fondamentali e accordi".
+es: Crea primero un acorde: abre la pestaña «Fundamentales y acordes».
+
+en: Low pitch
+de: Tiefe Tonhöhe
+fr: Hauteur basse
+it: Altezza bassa
+es: Tono grave
+
+en: Pitch drop
+de: Tonhöhenfall
+fr: Chute de hauteur
+it: Caduta di altezza
+es: Caída de tono
+
+en: Drop speed
+de: Falltempo
+fr: Vitesse de chute
+it: Velocità caduta
+es: Velocidad de caída
+
+en: Fade speed
+de: Ausklingtempo
+fr: Vitesse du fondu
+it: Velocità sfumatura
+es: Velocidad de apagado
+
+en: Noise
+de: Rauschen
+fr: Bruit
+it: Rumore
+es: Ruido
+
+en: Noise fade
+de: Rauschen ausblenden
+fr: Fondu du bruit
+it: Sfumatura rumore
+es: Apagado del ruido
+
+en: Volume
+de: Lautstärke
+fr: Volume
+it: Volume
+es: Volumen
+
+en: Drive
+de: Übersteuerung
+fr: Saturation
+it: Saturazione
+es: Saturación
+
+en: Length in frames
+de: Länge in Frames
+fr: Durée en trames
+it: Durata in frame
+es: Duración en cuadros
+
+en: Saw
+de: Sägezahn
+fr: Dent de scie
+it: Dente di sega
+es: Diente de sierra
+
+en: Square
+de: Rechteck
+fr: Carré
+it: Onda quadra
+es: Cuadrada
+
+en: Square width
+de: Rechteckbreite
+fr: Largeur du carré
+it: Ampiezza quadra
+es: Ancho de cuadrada
+
+en: Sine
+de: Sinus
+fr: Sinus
+it: Sinusoide
+es: Seno
+
+en: Filter low
+de: Filter unten
+fr: Filtre bas
+it: Filtro basso
+es: Filtro grave
+
+en: Filter opens by
+de: Filter öffnet um
+fr: Ouverture filtre
+it: Apertura filtro
+es: Apertura del filtro
+
+en: Filter speed
+de: Filtertempo
+fr: Vitesse du filtre
+it: Velocità filtro
+es: Velocidad del filtro
+
+en: Resonance
+de: Resonanz
+fr: Résonance
+it: Risonanza
+es: Resonancia
+
+en: Pitch bend
+de: Tonhöhenbiegung
+fr: Pitch bend
+it: Pitch bend
+es: Pitch bend
+
+en: Bend speed
+de: Biegetempo
+fr: Vitesse du bend
+it: Velocità bend
+es: Velocidad del bend
+
+en: Attack speed
+de: Attack-Tempo
+fr: Vitesse d'attaque
+it: Velocità attacco
+es: Velocidad de ataque
+
+en: Rhythm
+de: Rhythmus
+fr: Rythme
+it: Ritmo
+es: Ritmo
+
+en: One note
+de: Eine Note
+fr: Une note
+it: Una nota
+es: Una nota
+
+en: Between the kicks
+de: Zwischen den Kicks
+fr: Entre les kicks
+it: Tra i kick
+es: Entre los kicks
+
+en: Three notes
+de: Drei Noten
+fr: Trois notes
+it: Tre note
+es: Tres notas
+
+en: Pad
+de: Pad
+fr: Nappe
+it: Pad
+es: Pad
+
+en: None
+de: Keins
+fr: Aucune
+it: Nessuno
+es: Ninguno
+
+en: Chopped
+de: Zerhackt
+fr: Hachée
+it: Spezzato
+es: Cortado
+
+en: Swelling
+de: Anschwellend
+fr: Montante
+it: Crescente
+es: Creciente
+
+en: Opens and fades
+de: Öffnet und verklingt
+fr: S'ouvre et s'éteint
+it: Si apre e sfuma
+es: Se abre y se apaga
+
+en: Pad volume
+de: Pad-Lautstärke
+fr: Volume de nappe
+it: Volume pad
+es: Volumen del pad
+
+en: Pad detune
+de: Pad-Verstimmung
+fr: Désaccord nappe
+it: Scordatura pad
+es: Desafinación del pad
+
+en: Strings
+de: Saiten
+fr: Cordes
+it: Corde
+es: Cuerdas
+
+en: Power chord
+de: Powerchord
+fr: Power chord
+it: Power chord
+es: Power chord
+
+en: Octave
+de: Oktave
+fr: Octave
+it: Ottava
+es: Octava
+
+en: One string
+de: Eine Saite
+fr: Une corde
+it: Una corda
+es: Una cuerda
+
+en: Distortion
+de: Verzerrung
+fr: Distorsion
+it: Distorsione
+es: Distorsión
+
+en: Loudspeaker
+de: Lautsprecher
+fr: Haut-parleur
+it: Altoparlante
+es: Altavoz
+
+en: Muted by hand
+de: Mit Hand gedämpft
+fr: Étouffé à la main
+it: Smorzato a mano
+es: Apagado con la mano
+
+en: Pick noise
+de: Plektrumgeräusch
+fr: Bruit du médiator
+it: Rumore del plettro
+es: Ruido de la púa
+
+en: Slide in, half tones
+de: Einrutschen, Halbtöne
+fr: Glissé d'entrée, demi-tons
+it: Slide iniziale, semitoni
+es: Slide inicial, semitonos
+
+en: Kick mixed in
+de: Kick beigemischt
+fr: Kick ajouté
+it: Kick aggiunto
+es: Kick mezclado
+
+en: Start in frames
+de: Start in Frames
+fr: Début en trames
+it: Inizio in frame
+es: Inicio en cuadros
+
+en: Speed and pitch
+de: Tempo und Tonhöhe
+fr: Vitesse et hauteur
+it: Velocità e altezza
+es: Velocidad y tono
+
+en: Brightness
+de: Helligkeit
+fr: Brillance
+it: Brillantezza
+es: Brillo
+
+en: Roots and chords
+de: Grundtöne und Akkorde
+fr: Fondamentales et accords
+it: Fondamentali e accordi
+es: Fundamentales y acordes
+
+en: Volume of the note
+de: Lautstärke der Note
+fr: Volume de la note
+it: Volume della nota
+es: Volumen de la nota
+
+en: Samples of this sound
+de: Samples dieses Klangs
+fr: Échantillons de ce son
+it: Campioni di questo suono
+es: Muestras de este sonido
+
+en: Takes {0} of the 256 frames of samples.
+de: Belegt {0} der 256 Sample-Frames.
+fr: Occupe {0} des 256 trames d'échantillons.
+it: Occupa {0} dei 256 frame di campioni.
+es: Ocupa {0} de los 256 cuadros de muestras.
+
+en: Not used in the song.
+de: Wird im Song nicht benutzt.
+fr: Non utilisé dans le morceau.
+it: Non usato nel brano.
+es: No se usa en la canción.
+
+en: Name of the sound
+de: Name des Klangs
+fr: Nom du son
+it: Nome del suono
+es: Nombre del sonido
+
+en: Name of the instrument
+de: Name des Instruments
+fr: Nom de l'instrument
+it: Nome dello strumento
+es: Nombre del instrumento
+
+en: Listen
+de: Anhören
+fr: Écouter
+it: Ascolta
+es: Escuchar
+
+en: Delete
+de: Löschen
+fr: Supprimer
+it: Elimina
+es: Borrar
+
+en: New bass
+de: Neuer Bass
+fr: Nouvelle basse
+it: Nuovo basso
+es: Bajo nuevo
+
+en: New kick
+de: Neue Kick
+fr: Nouveau kick
+it: Nuovo kick
+es: Kick nuevo
+
+en: New guitar
+de: Neue Gitarre
+fr: Nouvelle guitare
+it: Nuova chitarra
+es: Guitarra nueva
+
+en: New muted guitar
+de: Neue gedämpfte Gitarre
+fr: Nouvelle guitare étouffée
+it: Nuova chitarra smorzata
+es: Guitarra apagada nueva
+
+en: A palm mute: short and dull
+de: Mit dem Handballen gedämpft: kurz und dumpf
+fr: Étouffé avec la paume : court et sourd
+it: Palm mute: breve e sordo
+es: Palm mute: corto y sordo
+
+en: Load WAV
+de: WAV laden
+fr: Charger un WAV
+it: Carica WAV
+es: Cargar WAV
+
+en: A voice or another short recording, up to 1.3 seconds are kept
+de: Eine Stimme oder eine andere kurze Aufnahme, bis zu 1,3 Sekunden bleiben erhalten
+fr: Une voix ou un autre court enregistrement ; 1,3 seconde au plus est conservée
+it: Una voce o un'altra breve registrazione; si conservano al massimo 1,3 secondi
+es: Una voz u otra grabación corta; se conservan como máximo 1,3 segundos
+
+en: Voices
+de: Stimmen
+fr: Voix
+it: Voci
+es: Voces
+
+en: Samples play at 1,945 values a second: no frequencies above 970 Hz, so vowels are clear and S, T and F are not.
+de: Samples laufen mit 1945 Werten pro Sekunde: keine Frequenzen über 970 Hz. Vokale sind deshalb klar, S, T und F nicht.
+fr: Les échantillons sont joués à 1945 valeurs par seconde : aucune fréquence au-dessus de 970 Hz. Les voyelles sont donc claires, mais pas S, T et F.
+it: I campioni suonano a 1945 valori al secondo: nessuna frequenza sopra 970 Hz. Le vocali sono quindi chiare, S, T e F no.
+es: Las muestras suenan a 1945 valores por segundo: sin frecuencias por encima de 970 Hz. Por eso las vocales se entienden bien, pero S, T y F no.
+
+en: Add solo guitar
+de: Sologitarre hinzufügen
+fr: Ajouter une guitare solo
+it: Aggiungi chitarra solista
+es: Añadir guitarra solista
+
+en: Waveform
+de: Wellenform
+fr: Forme d'onde
+it: Forma d'onda
+es: Forma de onda
+
+en: Pure square
+de: Reines Rechteck
+fr: Carré pur
+it: Onda quadra pura
+es: Cuadrada pura
+
+en: Buzz
+de: Buzz
+fr: Buzz
+it: Buzz
+es: Buzz
+
+en: SID pulse (needs more raster time)
+de: SID-Puls (braucht mehr Rasterzeit)
+fr: Impulsion SID (plus de temps raster)
+it: Impulso SID (più tempo raster)
+es: Pulso SID (más tiempo de ráster)
+
+en: Plays
+de: Spielt
+fr: Joue
+it: Suona
+es: Toca
+
+en: Single notes
+de: Einzelne Noten
+fr: Notes seules
+it: Note singole
+es: Notas sueltas
+
+en: Arpeggio
+de: Arpeggio
+fr: Arpège
+it: Arpeggio
+es: Arpegio
+
+en: Chords from the list
+de: Akkorde aus der Liste
+fr: Accords de la liste
+it: Accordi dalla lista
+es: Acordes de la lista
+
+en: Width from
+de: Breite von
+fr: Largeur de
+it: Ampiezza da
+es: Ancho desde
+
+en: Width to
+de: Breite bis
+fr: Largeur à
+it: Ampiezza a
+es: Ancho hasta
+
+en: Width speed
+de: Breitentempo
+fr: Vitesse de largeur
+it: Velocità ampiezza
+es: Velocidad del ancho
+
+en: still
+de: fest
+fr: fixe
+it: ferma
+es: fijo
+
+en: off
+de: aus
+fr: non
+it: no
+es: no
+
+en: {0} fr
+de: {0} Fr.
+fr: {0} tr.
+it: {0} fr.
+es: {0} cu.
+
+en: Noise at start
+de: Rauschen am Anfang
+fr: Bruit au début
+it: Rumore all'inizio
+es: Ruido al inicio
+
+en: The first frames of each note are noise, as in many C64 tunes
+de: Die ersten Frames jeder Note sind Rauschen, wie in vielen C64-Stücken
+fr: Les premières trames de chaque note sont du bruit, comme dans beaucoup de musiques C64
+it: I primi frame di ogni nota sono rumore, come in molti brani per C64
+es: Los primeros cuadros de cada nota son ruido, como en muchas canciones de C64
+
+en: Half tone steps
+de: Halbtonschritte
+fr: Demi-tons
+it: Semitoni
+es: Semitonos
+
+en: Write four numbers from -36 to 36, like 0 3 7 12.
+de: Schreibe vier Zahlen von -36 bis 36, zum Beispiel 0 3 7 12.
+fr: Écrivez quatre nombres de -36 à 36, par exemple 0 3 7 12.
+it: Scrivi quattro numeri da -36 a 36, per esempio 0 3 7 12.
+es: Escribe cuatro números de -36 a 36, por ejemplo 0 3 7 12.
+
+en: Change
+de: Wechsel
+fr: Changement
+it: Cambio
+es: Cambio
+
+en: Every frame
+de: In jedem Frame
+fr: À chaque trame
+it: A ogni frame
+es: En cada cuadro
+
+en: Every second frame
+de: In jedem zweiten Frame
+fr: Toutes les deux trames
+it: Ogni due frame
+es: Cada dos cuadros
+
+en: Glide
+de: Glide
+fr: Glissando
+it: Glide
+es: Glide
+
+en: Vibrato
+de: Vibrato
+fr: Vibrato
+it: Vibrato
+es: Vibrato
+
+en: Vibrato starts
+de: Vibrato ab
+fr: Début du vibrato
+it: Inizio vibrato
+es: Inicio del vibrato
+
+en: POKEY channels 1+2 with a changing pulse width. An interrupt for every half wave: about 6 lines at C-4, 13 at C-5, 26 at C-6. From D-6 on it is a plain square. If no pattern uses such an instrument, the player is the short one.
+de: POKEY-Kanäle 1+2 mit wechselnder Pulsbreite. Ein Interrupt für jede Halbwelle: etwa 6 Zeilen bei C-4, 13 bei C-5, 26 bei C-6. Ab D-6 ist es ein einfaches Rechteck. Benutzt kein Pattern so ein Instrument, wird der kurze Player genommen.
+fr: Canaux POKEY 1+2 avec une largeur d'impulsion variable. Une interruption par demi-onde : environ 6 lignes à C-4, 13 à C-5, 26 à C-6. À partir de D-6, c'est un carré simple. Si aucun pattern n'utilise un tel instrument, c'est le player court qui est pris.
+it: Canali POKEY 1+2 con ampiezza dell'impulso variabile. Un interrupt per ogni semionda: circa 6 linee a C-4, 13 a C-5, 26 a C-6. Da D-6 in su è una semplice onda quadra. Se nessun pattern usa uno strumento così, si usa il player breve.
+es: Canales POKEY 1+2 con ancho de pulso variable. Una interrupción por cada media onda: unas 6 líneas en C-4, 13 en C-5, 26 en C-6. A partir de D-6 es una cuadrada simple. Si ningún pattern usa un instrumento así, se usa el player corto.
+
+en: Buzz has no glide and no vibrato: POKEY can only play it in tune at certain pitches.
+de: Buzz hat kein Glide und kein Vibrato: POKEY trifft damit nur bestimmte Tonhöhen sauber.
+fr: Buzz n'a ni glissando ni vibrato : POKEY ne le joue juste qu'à certaines hauteurs.
+it: Buzz non ha glide né vibrato: POKEY lo suona intonato solo a certe altezze.
+es: Buzz no tiene glide ni vibrato: POKEY solo lo afina en ciertas alturas.
+
+en: Shape
+de: Form
+fr: Forme
+it: Forma
+es: Forma
+
+en: Drawn curve
+de: Gezeichnete Kurve
+fr: Courbe dessinée
+it: Curva disegnata
+es: Curva dibujada
+
+en: ADSR: holds until OFF
+de: ADSR: hält bis OFF
+fr: ADSR : tient jusqu'à OFF
+it: ADSR: tiene fino a OFF
+es: ADSR: se mantiene hasta OFF
+
+en: Attack
+de: Attack
+fr: Attaque
+it: Attack
+es: Ataque
+
+en: Decay
+de: Decay
+fr: Decay
+it: Decay
+es: Decay
+
+en: Sustain
+de: Sustain
+fr: Sustain
+it: Sustain
+es: Sustain
+
+en: Release
+de: Release
+fr: Release
+it: Release
+es: Release
+
+en: Highest level
+de: Höchster Pegel
+fr: Niveau maximal
+it: Livello massimo
+es: Nivel máximo
+
+en: 50 frames are one second
+de: 50 Frames sind eine Sekunde
+fr: 50 trames font une seconde
+it: 50 frame sono un secondo
+es: 50 cuadros son un segundo
+
+en: The note stays at the sustain level until the next note or OFF. OFF starts the release. The picture shows a hold of 24 frames.
+de: Die Note bleibt auf dem Sustain-Pegel bis zur nächsten Note oder OFF. OFF startet das Release. Das Bild zeigt 24 gehaltene Frames.
+fr: La note reste au niveau de sustain jusqu'à la note suivante ou OFF. OFF lance le release. L'image montre une tenue de 24 trames.
+it: La nota resta al livello di sustain fino alla nota successiva o a OFF. OFF avvia il release. L'immagine mostra una tenuta di 24 frame.
+es: La nota se queda en el nivel de sustain hasta la nota siguiente o OFF. OFF inicia el release. La imagen muestra 24 cuadros sostenidos.
+
+en: Volume curve
+de: Lautstärkekurve
+fr: Courbe de volume
+it: Curva del volume
+es: Curva de volumen
+
+en: One column for each frame, lines are steps. The first empty column ends the note.
+de: Eine Spalte pro Frame, die Linien sind Schritte. Die erste leere Spalte beendet die Note.
+fr: Une colonne par trame, les lignes sont les pas. La première colonne vide termine la note.
+it: Una colonna per ogni frame, le linee sono i passi. La prima colonna vuota termina la nota.
+es: Una columna por cuadro; las líneas son los pasos. La primera columna vacía termina la nota.
+
+en: Vibrato shape, the same for all
+de: Vibratoform, für alle gleich
+fr: Forme du vibrato, commune à tous
+it: Forma del vibrato, uguale per tutti
+es: Forma del vibrato, igual para todos
+
+en: In every empty step: the note of three steps before, with this instrument
+de: In jeden leeren Schritt: die Note von drei Schritten davor, mit diesem Instrument
+fr: Dans chaque pas vide : la note de trois pas avant, avec cet instrument
+it: In ogni passo vuoto: la nota di tre passi prima, con questo strumento
+es: En cada paso vacío: la nota de tres pasos antes, con este instrumento
+
+en: Add echoes with {0}
+de: Echos mit {0} hinzufügen
+fr: Ajouter des échos avec {0}
+it: Aggiungi echi con {0}
+es: Añadir ecos con {0}
+
+en: Half tone down
+de: Halbton tiefer
+fr: Demi-ton plus bas
+it: Semitono giù
+es: Semitono abajo
+
+en: Half tone up
+de: Halbton höher
+fr: Demi-ton plus haut
+it: Semitono su
+es: Semitono arriba
+
+en: Octave of the keys
+de: Oktave der Tasten
+fr: Octave des touches
+it: Ottava dei tasti
+es: Octava de las teclas
+
+en: Steps to move on
+de: Schritte weiter
+fr: Pas d'avance
+it: Passi di avanzamento
+es: Pasos de avance
+
+en: Roots
+de: Grundtöne
+fr: Fondamentales
+it: Fondamentali
+es: Fundamentales
+
+en: Every bar has one. It is the note of the bass steps marked R, and the notes of the pad.
+de: Jeder Takt hat einen. Er ist die Note der mit R markierten Bass-Schritte und bestimmt die Noten des Pads.
+fr: Chaque mesure en a une. C'est la note des pas de basse marqués R, avec les notes de la nappe.
+it: Ogni battuta ne ha una. È la nota dei passi di basso segnati con R, con le note del pad.
+es: Cada compás tiene una. Es la nota de los pasos de bajo marcados con R, junto con las notas del pad.
+
+en: Root {0}, bass note
+de: Grundton {0}, Bassnote
+fr: Fondamentale {0}, note de basse
+it: Fondamentale {0}, nota di basso
+es: Fundamental {0}, nota de bajo
+
+en: Root {0}, pad notes
+de: Grundton {0}, Pad-Noten
+fr: Fondamentale {0}, notes de la nappe
+it: Fondamentale {0}, note del pad
+es: Fundamental {0}, notas del pad
+
+en: pad notes: G3 B3 E4
+de: Pad-Noten: G3 B3 E4
+fr: nappe : G3 B3 E4
+it: note del pad: G3 B3 E4
+es: notas del pad: G3 B3 E4
+
+en: Write a note like E2 or F#2.
+de: Schreibe eine Note wie E2 oder F#2.
+fr: Écrivez une note comme E2 ou F#2.
+it: Scrivi una nota come E2 o F#2.
+es: Escribe una nota como E2 o F#2.
+
+en: Write up to five notes like G3 B3 E4.
+de: Schreibe bis zu fünf Noten wie G3 B3 E4.
+fr: Écrivez jusqu'à cinq notes comme G3 B3 E4.
+it: Scrivi fino a cinque note come G3 B3 E4.
+es: Escribe hasta cinco notas como G3 B3 E4.
+
+en: Only roots that no bar uses can go
+de: Nur Grundtöne, die kein Takt benutzt, lassen sich löschen
+fr: Seules les fondamentales qu'aucune mesure n'utilise peuvent être supprimées
+it: Si possono eliminare solo le fondamentali che nessuna battuta usa
+es: Solo se pueden borrar las fundamentales que ningún compás usa
+
+en: New root
+de: Neuer Grundton
+fr: Nouvelle fondamentale
+it: Nuova fondamentale
+es: Fundamental nueva
+
+en: Chords for the lead
+de: Akkorde für den Lead
+fr: Accords pour le lead
+it: Accordi per il lead
+es: Acordes para el lead
+
+en: Set an instrument to Chords from the list first: open the Lead tab.
+de: Stelle zuerst ein Instrument auf „Akkorde aus der Liste“: Öffne den Reiter „Lead“.
+fr: Réglez d'abord un instrument sur « Accords de la liste » : ouvrez l'onglet « Lead ».
+it: Imposta prima uno strumento su "Accordi dalla lista": apri la scheda "Lead".
+es: Pon primero un instrumento en «Acordes de la lista»: abre la pestaña «Lead».
+
+en: Use
+de: Nehmen
+fr: Utiliser
+it: Usa
+es: Usar
+
+en: Chord {0}, name
+de: Akkord {0}, Name
+fr: Accord {0}, nom
+it: Accordo {0}, nome
+es: Acorde {0}, nombre
+
+en: Chord {0}, four notes
+de: Akkord {0}, vier Noten
+fr: Accord {0}, quatre notes
+it: Accordo {0}, quattro note
+es: Acorde {0}, cuatro notas
+
+en: A chord has four notes, like A3 E4 A4 C5.
+de: Ein Akkord hat vier Noten, zum Beispiel A3 E4 A4 C5.
+fr: Un accord a quatre notes, par exemple A3 E4 A4 C5.
+it: Un accordo ha quattro note, per esempio A3 E4 A4 C5.
+es: Un acorde tiene cuatro notas, por ejemplo A3 E4 A4 C5.
+
+en: Only chords that no pattern uses can go
+de: Nur Akkorde, die kein Pattern benutzt, lassen sich löschen
+fr: Seuls les accords qu'aucun pattern n'utilise peuvent être supprimés
+it: Si possono eliminare solo gli accordi che nessun pattern usa
+es: Solo se pueden borrar los acordes que ningún pattern usa
+
+en: New chord
+de: Neuer Akkord
+fr: Nouvel accord
+it: Nuovo accordo
+es: Acorde nuevo
+
+en: Only sounds that no pattern uses can go
+de: Nur Klänge, die kein Pattern benutzt, lassen sich löschen
+fr: Seuls les sons qu'aucun pattern n'utilise peuvent être supprimés
+it: Si possono eliminare solo i suoni che nessun pattern usa
+es: Solo se pueden borrar los sonidos que ningún pattern usa
+
+en: Sound
+de: Klang
+fr: Son
+it: Suono
+es: Sonido
+
+en: Tone with its own pitch
+de: Ton mit eigener Tonhöhe
+fr: Son à hauteur fixe
+it: Tono con altezza propria
+es: Tono con altura propia
+
+en: Tone that plays notes
+de: Ton, der Noten spielt
+fr: Son qui joue des notes
+it: Tono che suona note
+es: Tono que toca notas
+
+en: Length
+de: Länge
+fr: Durée
+it: Durata
+es: Duración
+
+en: As drawn
+de: Wie gezeichnet
+fr: Comme dessiné
+it: Come disegnato
+es: Como está dibujado
+
+en: Holds the last volume until the next sound or OFF
+de: Hält die letzte Lautstärke bis zum nächsten Klang oder OFF
+fr: Garde le dernier volume jusqu'au son suivant ou OFF
+it: Mantiene l'ultimo volume fino al suono successivo o a OFF
+es: Mantiene el último volumen hasta el sonido siguiente o OFF
+
+en: Drum volume
+de: Drum-Lautstärke
+fr: Volume de la percussion
+it: Volume della percussione
+es: Volumen de la percusión
+
+en: Pitch of the noise
+de: Tonhöhe des Rauschens
+fr: Hauteur du bruit
+it: Altezza del rumore
+es: Tono del ruido
+
+en: Drum pitch
+de: Drum-Tonhöhe
+fr: Hauteur de la percussion
+it: Altezza della percussione
+es: Tono de la percusión
+
+en: One column for each frame. Higher columns sound brighter. The lines are steps.
+de: Eine Spalte pro Frame. Höhere Spalten klingen heller. Die Linien sind Schritte.
+fr: Une colonne par trame. Plus la colonne est haute, plus le son est brillant. Les lignes sont les pas.
+it: Una colonna per ogni frame. Le colonne più alte suonano più brillanti. Le linee sono i passi.
+es: Una columna por cuadro. Las columnas más altas suenan más brillantes. Las líneas son los pasos.
+
+en: Pitch of the tone
+de: Tonhöhe des Tons
+fr: Hauteur du son
+it: Altezza del tono
+es: Altura del tono
+
+en: Tone pitch
+de: Tonhöhe
+fr: Hauteur
+it: Altezza
+es: Altura
+
+en: One column for each frame, from C-1 to C-7 in half tones. The lines are steps.
+de: Eine Spalte pro Frame, von C-1 bis C-7 in Halbtönen. Die Linien sind Schritte.
+fr: Une colonne par trame, de C-1 à C-7 en demi-tons. Les lignes sont les pas.
+it: Una colonna per ogni frame, da C-1 a C-7 in semitoni. Le linee sono i passi.
+es: Una columna por cuadro, de C-1 a C-7 en semitonos. Las líneas son los pasos.
+
+en: Put the cursor into the drum column and play notes with the keys or the piano, C-1 to C-6. The pitch gets rough higher up: up to 14 cents off at C-3, 29 at C-4, 58 at C-5. Point at a note to see how far off it is.
+de: Setze den Cursor in die Drum-Spalte und spiele Noten mit den Tasten oder dem Klavier, C-1 bis C-6. Weiter oben wird die Tonhöhe ungenau: bis zu 14 Cent daneben bei C-3, 29 bei C-4, 58 bei C-5. Zeige auf eine Note, um die Abweichung zu sehen.
+fr: Placez le curseur dans la colonne des percussions et jouez des notes avec les touches ou le piano, de C-1 à C-6. La hauteur devient imprécise vers le haut : jusqu'à 14 cents d'écart à C-3, 29 à C-4, 58 à C-5. Pointez une note pour voir son écart.
+it: Metti il cursore nella colonna delle percussioni e suona le note con i tasti o il pianoforte, da C-1 a C-6. Più in alto l'altezza diventa imprecisa: fino a 14 cent di scarto a C-3, 29 a C-4, 58 a C-5. Punta una nota per vedere lo scarto.
+es: Pon el cursor en la columna de percusión y toca notas con las teclas o el piano, de C-1 a C-6. Más arriba el tono pierde precisión: hasta 14 cents de desvío en C-3, 29 en C-4, 58 en C-5. Señala una nota para ver su desvío.
+
+en: Add a tone
+de: Ton hinzufügen
+fr: Ajouter un son
+it: Aggiungi un tono
+es: Añadir un tono
+
+en: There are 9 sounds, more are not possible.
+de: Es gibt 9 Klänge, mehr sind nicht möglich.
+fr: Il y a 9 sons, il n'est pas possible d'en ajouter.
+it: Ci sono 9 suoni, non se ne possono aggiungere altri.
+es: Hay 9 sonidos, no se pueden añadir más.
+
+en: Tones make the player 41 bytes longer, but only in songs that use one. Noise and tone share the channel: the newer one wins.
+de: Töne machen den Player 41 Bytes länger, aber nur in Songs, die einen benutzen. Rauschen und Ton teilen sich den Kanal: Das neuere gewinnt.
+fr: Les notes allongent le player de 41 octets, mais seulement dans les morceaux qui en utilisent. Bruit et note partagent le canal : le plus récent l'emporte.
+it: I toni allungano il player di 41 byte, ma solo nei brani che ne usano uno. Rumore e tono condividono il canale: vince il più recente.
+es: Los tonos alargan el player 41 bytes, pero solo en las canciones que usan alguno. Ruido y tono comparten el canal: gana el más reciente.
+
+en: Atari program
+de: Atari-Programm
+fr: Programme Atari
+it: Programma Atari
+es: Programa Atari
+
+en: Plays the tune with title, author and three stripes that move with it. For XL/XE with 64 KB, PAL. OPTION switches the music off and on.
+de: Spielt das Stück mit Titel, Autor und drei Streifen, die sich dazu bewegen. Für XL/XE mit 64 KB, PAL. OPTION schaltet die Musik aus und an.
+fr: Joue le morceau avec le titre, l'auteur et trois bandes qui bougent en rythme. Pour XL/XE avec 64 Ko, PAL. OPTION coupe et remet la musique.
+it: Suona il brano con titolo, autore e tre strisce che si muovono a tempo. Per XL/XE con 64 KB, PAL. OPTION spegne e riaccende la musica.
+es: Toca la canción con título, autor y tres franjas que se mueven con ella. Para XL/XE con 64 KB, PAL. OPTION apaga y enciende la música.
+
+en: Export {0}
+de: {0} exportieren
+fr: Exporter {0}
+it: Esporta {0}
+es: Exportar {0}
+
+en: MADS source
+de: MADS-Quelltext
+fr: Source MADS
+it: Sorgente MADS
+es: Código fuente MADS
+
+en: The same program as one file to read and change: screen, player and tune. Assemble it with mads {0} -o:{1}
+de: Dasselbe Programm als eine Datei zum Lesen und Ändern: Bildschirm, Player und Stück. Assemblieren mit mads {0} -o:{1}
+fr: Le même programme en un seul fichier à lire et à modifier : écran, player et morceau. À assembler avec mads {0} -o:{1}
+it: Lo stesso programma in un unico file da leggere e modificare: schermo, player e brano. Si assembla con mads {0} -o:{1}
+es: El mismo programa en un solo archivo para leer y modificar: pantalla, player y canción. Se ensambla con mads {0} -o:{1}
+
+en: MADS include files
+de: MADS-Include-Dateien
+fr: Fichiers include MADS
+it: File include MADS
+es: Archivos include MADS
+
+en: Player and tune for your own program. The two files belong together.
+de: Player und Stück für dein eigenes Programm. Die beiden Dateien gehören zusammen.
+fr: Player et morceau pour votre propre programme. Les deux fichiers vont ensemble.
+it: Player e brano per il tuo programma. I due file vanno usati insieme.
+es: Player y canción para tu propio programa. Los dos archivos van juntos.
+
+en: Audio file
+de: Audiodatei
+fr: Fichier audio
+it: File audio
+es: Archivo de audio
+
+en: The song once from start to end, 44.1 kHz.
+de: Der Song einmal von Anfang bis Ende, 44,1 kHz.
+fr: Le morceau une fois du début à la fin, 44,1 kHz.
+it: Il brano una volta dall'inizio alla fine, 44,1 kHz.
+es: La canción una vez de principio a fin, 44,1 kHz.
+
+en: To export single channels, mute the others first.
+de: Für einzelne Kanäle schalte zuerst die anderen stumm.
+fr: Pour exporter des canaux seuls, coupez d'abord les autres.
+it: Per esportare singoli canali, prima disattiva gli altri.
+es: Para exportar canales sueltos, silencia antes los demás.
+
+en: The other exports always have all channels.
+de: Die anderen Exporte haben immer alle Kanäle.
+fr: Les autres exports contiennent toujours tous les canaux.
+it: Le altre esportazioni hanno sempre tutti i canali.
+es: Las demás exportaciones llevan siempre todos los canales.
+
+en: All channels are muted: there is nothing to export.
+de: Alle Kanäle sind stumm: Es gibt nichts zu exportieren.
+fr: Tous les canaux sont coupés : il n'y a rien à exporter.
+it: Tutti i canali sono muti: non c'è niente da esportare.
+es: Todos los canales están silenciados: no hay nada que exportar.
+
+en: Muted, not in this file: {0}
+de: Stumm, nicht in dieser Datei: {0}
+fr: Coupé, absent de ce fichier : {0}
+it: Muto, non in questo file: {0}
+es: Silenciado, no está en este archivo: {0}
+
+en: Calculating
+de: Berechne
+fr: Calcul en cours
+it: Calcolo in corso
+es: Calculando
+
+en: 32 sounds are possible.
+de: Es sind 32 Klänge möglich.
+fr: 32 sons sont possibles.
+it: Sono possibili 32 suoni.
+es: Se permiten 32 sonidos.
+
+en: One sound has to stay.
+de: Ein Klang muss bleiben.
+fr: Il doit rester un son.
+it: Deve restare un suono.
+es: Tiene que quedar un sonido.
+
+en: This sound is used in a pattern. Clear those steps first.
+de: Dieser Klang wird in einem Pattern benutzt. Leere zuerst diese Schritte.
+fr: Ce son est utilisé dans un pattern. Videz d'abord ces pas.
+it: Questo suono è usato in un pattern. Svuota prima quei passi.
+es: Este sonido se usa en un pattern. Vacía primero esos pasos.
+
+en: One instrument has to stay.
+de: Ein Instrument muss bleiben.
+fr: Il doit rester un instrument.
+it: Deve restare uno strumento.
+es: Tiene que quedar un instrumento.
+
+en: This instrument is used in a pattern. Clear those steps first.
+de: Dieses Instrument wird in einem Pattern benutzt. Leere zuerst diese Schritte.
+fr: Cet instrument est utilisé dans un pattern. Videz d'abord ces pas.
+it: Questo strumento è usato in un pattern. Svuota prima quei passi.
+es: Este instrumento se usa en un pattern. Vacía primero esos pasos.
+
+en: Choose an instrument for single notes first.
+de: Wähle zuerst ein Instrument für einzelne Noten.
+fr: Choisissez d'abord un instrument pour notes seules.
+it: Scegli prima uno strumento per note singole.
+es: Elige primero un instrumento para notas sueltas.
+
+en: This module has no notes.
+de: Dieses Modul hat keine Noten.
+fr: Ce module n'a pas de notes.
+it: Questo modulo non ha note.
+es: Este módulo no tiene notas.
+
+en: It keeps the notes, volume curves, arpeggios and noise of RMT; kick, snare and bass become its own samples.
+de: Noten, Lautstärkekurven, Arpeggios und Rauschen aus RMT bleiben; Kick, Snare und Bass werden zu eigenen Samples.
+fr: Il garde les notes, courbes de volume, arpèges et bruits de RMT ; kick, caisse claire et basse deviennent ses propres échantillons.
+it: Mantiene note, curve di volume, arpeggi e rumore di RMT; kick, rullante e basso diventano campioni propri.
+es: Conserva las notas, curvas de volumen, arpegios y ruido de RMT; kick, caja y bajo pasan a ser muestras propias.
+
+en: It keeps the notes and uses its own sounds.
+de: Er behält die Noten und nimmt eigene Klänge.
+fr: Il garde les notes et utilise ses propres sons.
+it: Mantiene le note e usa i propri suoni.
+es: Conserva las notas y usa sus propios sonidos.
+
+en: {0}: {1} channels, {2} bars, {3} samples in use
+de: {0}: {1} Kanäle, {2} Takte, {3} Samples benutzt
+fr: {0} : {1} canaux, {2} mesures, {3} échantillons utilisés
+it: {0}: {1} canali, {2} battute, {3} campioni in uso
+es: {0}: {1} canales, {2} compases, {3} muestras en uso
+
+en: {0}: {1} channels, {2} bars, {3} instruments in use
+de: {0}: {1} Kanäle, {2} Takte, {3} Instrumente benutzt
+fr: {0} : {1} canaux, {2} mesures, {3} instruments utilisés
+it: {0}: {1} canali, {2} battute, {3} strumenti in uso
+es: {0}: {1} canales, {2} compases, {3} instrumentos en uso
+
+en: No.
+de: Nr.
+fr: N°
+it: N.
+es: N.º
+
+en: Instrument in the module
+de: Instrument im Modul
+fr: Instrument du module
+it: Strumento nel modulo
+es: Instrumento del módulo
+
+en: Sample in the module
+de: Sample im Modul
+fr: Échantillon du module
+it: Campione nel modulo
+es: Muestra del módulo
+
+en: Notes
+de: Noten
+fr: Notes
+it: Note
+es: Notas
+
+en: Use as
+de: Verwenden als
+fr: Utiliser comme
+it: Usa come
+es: Usar como
+
+en: Play the sample of the module
+de: Sample des Moduls abspielen
+fr: Jouer l'échantillon du module
+it: Suona il campione del modulo
+es: Tocar la muestra del módulo
+
+en: Listen to sample {0} of the module
+de: Sample {0} des Moduls anhören
+fr: Écouter l'échantillon {0} du module
+it: Ascolta il campione {0} del modulo
+es: Escuchar la muestra {0} del módulo
+
+en: Use sample {0} as
+de: Sample {0} verwenden als
+fr: Utiliser l'échantillon {0} comme
+it: Usa il campione {0} come
+es: Usar la muestra {0} como
+
+en: Octave of sample {0}
+de: Oktave von Sample {0}
+fr: Octave de l'échantillon {0}
+it: Ottava del campione {0}
+es: Octava de la muestra {0}
+
+en: Play the sound of the tracker
+de: Klang des Trackers abspielen
+fr: Jouer le son du tracker
+it: Suona il suono del tracker
+es: Tocar el sonido del tracker
+
+en: Listen to sample {0} as the tracker plays it
+de: Sample {0} so anhören, wie der Tracker es spielt
+fr: Écouter l'échantillon {0} tel que le tracker le joue
+it: Ascolta il campione {0} come lo suona il tracker
+es: Escuchar la muestra {0} como la toca el tracker
+
+en: This sample is left out.
+de: Dieses Sample wird weggelassen.
+fr: Cet échantillon est laissé de côté.
+it: Questo campione è escluso.
+es: Esta muestra se omite.
+
+en: The tracker has no sound for this sample.
+de: Der Tracker hat keinen Klang für dieses Sample.
+fr: Le tracker n'a pas de son pour cet échantillon.
+it: Il tracker non ha un suono per questo campione.
+es: El tracker no tiene un sonido para esta muestra.
+
+en: Kick
+de: Kick
+fr: Kick
+it: Kick
+es: Kick
+
+en: Snare
+de: Snare
+fr: Caisse claire
+it: Rullante
+es: Caja
+
+en: Melody
+de: Melodie
+fr: Mélodie
+it: Melodia
+es: Melodía
+
+en: Chords (background)
+de: Akkorde (Hintergrund)
+fr: Accords (fond)
+it: Accordi (sottofondo)
+es: Acordes (fondo)
+
+en: Closed hat
+de: Hi-Hat geschlossen
+fr: Charley fermé
+it: Charleston chiuso
+es: Charles cerrado
+
+en: Open hat
+de: Hi-Hat offen
+fr: Charley ouvert
+it: Charleston aperto
+es: Charles abierto
+
+en: Clap
+de: Clap
+fr: Clap
+it: Clap
+es: Clap
+
+en: Tom
+de: Tom
+fr: Tom
+it: Tom
+es: Tom
+
+en: Leave out
+de: Weglassen
+fr: Ne pas utiliser
+it: Escludi
+es: Omitir
+
+en: This file is too big. Cut out the word first.
+de: Diese Datei ist zu groß. Schneide das Wort zuerst heraus.
+fr: Ce fichier est trop gros. Découpez d'abord le mot voulu.
+it: Questo file è troppo grande. Ritaglia prima la parola.
+es: Este archivo es demasiado grande. Recorta antes la palabra.
+
+en: {0} is not a sound file that the browser can read.
+de: {0} ist keine Audiodatei, die der Browser lesen kann.
+fr: {0} n'est pas un fichier audio que le navigateur peut lire.
+it: {0} non è un file audio che il browser può leggere.
+es: {0} no es un archivo de audio que el navegador pueda leer.
+
+en: {0} is silent.
+de: {0} ist stumm.
+fr: {0} est silencieux.
+it: {0} è silenzioso.
+es: {0} no tiene sonido.
+
+en: Loaded {0}: {1} frames.
+de: {0} geladen: {1} Frames.
+fr: {0} chargé : {1} trames.
+it: {0} caricato: {1} frame.
+es: {0} cargado: {1} cuadros.
+
+en: Loaded {0}: {1} frames, the rest is cut off.
+de: {0} geladen: {1} Frames, der Rest ist abgeschnitten.
+fr: {0} chargé : {1} trames, le reste est coupé.
+it: {0} caricato: {1} frame, il resto è tagliato.
+es: {0} cargado: {1} cuadros, el resto se ha cortado.
+
+en: This module could not be converted: {0}
+de: Dieses Modul konnte nicht umgewandelt werden: {0}
+fr: Ce module n'a pas pu être converti : {0}
+it: Non è stato possibile convertire questo modulo: {0}
+es: No se ha podido convertir este módulo: {0}
+
+en: This module could not be converted.
+de: Dieses Modul konnte nicht umgewandelt werden.
+fr: Ce module n'a pas pu être converti.
+it: Non è stato possibile convertire questo modulo.
+es: No se ha podido convertir este módulo.
+
+en: Made from {0}. Undo brings back the song from before.
+de: Aus {0} erstellt. „Rückgängig“ holt den vorigen Song zurück.
+fr: Créé à partir de {0}. « Annuler » ramène le morceau précédent.
+it: Creato da {0}. "Annulla" riporta il brano di prima.
+es: Creada a partir de {0}. «Deshacer» recupera la canción anterior.
+
+en: Exported {0}
+de: {0} exportiert
+fr: {0} exporté
+it: {0} esportato
+es: {0} exportado
+
+en: {0}: file of this song. Save file uses this name
+de: {0}: Datei dieses Songs. „Datei speichern“ nimmt diesen Namen
+fr: {0} : fichier de ce morceau. « Enregistrer » utilise ce nom
+it: {0}: file di questo brano. "Salva file" usa questo nome
+es: {0}: archivo de esta canción. «Guardar archivo» usa este nombre
+
+en: {0} bytes
+de: {0} Bytes
+fr: {0} octets
+it: {0} byte
+es: {0} bytes
+
+en: Memory {0}
+de: Speicher {0}
+fr: Mémoire {0}
+it: Memoria {0}
+es: Memoria {0}
+
+en: Player
+de: Player
+fr: Player
+it: Player
+es: Player
+
+en: Player with SID pulse
+de: Player mit SID-Puls
+fr: Player avec impulsion SID
+it: Player con impulso SID
+es: Player con pulso SID
+
+en: Player with tones
+de: Player mit Tönen
+fr: Player avec notes
+it: Player con toni
+es: Player con tonos
+
+en: Player with SID pulse and tones
+de: Player mit SID-Puls und Tönen
+fr: Player avec impulsion SID et notes
+it: Player con impulso SID e toni
+es: Player con pulso SID y tonos
+
+en: Samples
+de: Samples
+fr: Échantillons
+it: Campioni
+es: Muestras
+
+en: {0} of 256 frames
+de: {0} von 256 Frames
+fr: {0} trames sur 256
+it: {0} frame su 256
+es: {0} de 256 cuadros
+
+en: Opened. Undo brings back the song from before.
+de: Geöffnet. „Rückgängig“ holt den vorigen Song zurück.
+fr: Ouvert. « Annuler » ramène le morceau précédent.
+it: Aperto. "Annulla" riporta il brano di prima.
+es: Abierta. «Deshacer» recupera la canción anterior.
+
+en: New song. Undo brings back the song from before.
+de: Neuer Song. „Rückgängig“ holt den vorigen Song zurück.
+fr: Nouveau morceau. « Annuler » ramène le morceau précédent.
+it: Nuovo brano. "Annulla" riporta il brano di prima.
+es: Canción nueva. «Deshacer» recupera la canción anterior.
+
+en: Song cleared, all sounds are still here. Undo brings it back.
+de: Song geleert, alle Klänge sind noch da. „Rückgängig“ holt ihn zurück.
+fr: Morceau vidé, tous les sons sont encore là. « Annuler » le ramène.
+it: Brano svuotato, tutti i suoni ci sono ancora. "Annulla" lo riporta.
+es: Canción vaciada, todos los sonidos siguen aquí. «Deshacer» la recupera.
+
+en: unknown version
+de: unbekannte Version
+fr: version inconnue
+it: versione sconosciuta
+es: versión desconocida
+
+en: {0} was saved with a newer tracker ({1}). This is version {2}.
+de: {0} wurde mit einem neueren Tracker gespeichert ({1}). Dies ist Version {2}.
+fr: {0} a été enregistré avec un tracker plus récent ({1}). Ceci est la version {2}.
+it: {0} è stato salvato con un tracker più recente ({1}). Questa è la versione {2}.
+es: {0} se guardó con un tracker más nuevo ({1}). Esta es la versión {2}.
+
+en: {0} is not a song from this tracker.
+de: {0} ist kein Song aus diesem Tracker.
+fr: {0} n'est pas un morceau de ce tracker.
+it: {0} non è un brano di questo tracker.
+es: {0} no es una canción de este tracker.
+
+en: Opened {0}
+de: {0} geöffnet
+fr: {0} ouvert
+it: {0} aperto
+es: {0} abierto
+
+en: Opened {0}, saved with version {1}
+de: {0} geöffnet, gespeichert mit Version {1}
+fr: {0} ouvert, enregistré avec la version {1}
+it: {0} aperto, salvato con la versione {1}
+es: {0} abierto, guardado con la versión {1}
+
+en: 255 bars are possible.
+de: Es sind 255 Takte möglich.
+fr: 255 mesures sont possibles.
+it: Sono possibili 255 battute.
+es: Se permiten 255 compases.
+
+en: One bar has to stay.
+de: Ein Takt muss bleiben.
+fr: Il doit rester une mesure.
+it: Deve restare una battuta.
+es: Tiene que quedar un compás.
+
+en: After the last bar the song goes on at bar {0}.
+de: Nach dem letzten Takt geht der Song bei Takt {0} weiter.
+fr: Après la dernière mesure, le morceau reprend à la mesure {0}.
+it: Dopo l'ultima battuta il brano riprende dalla battuta {0}.
+es: Tras el último compás la canción sigue en el compás {0}.
+
+en: Copied {0} {1}
+de: {0} {1} kopiert
+fr: {0} {1} copié
+it: {0} {1} copiato
+es: {0} {1} copiado
+
+en: The copied pattern belongs to {0}.
+de: Das kopierte Pattern gehört zu {0}.
+fr: Le pattern copié appartient à {0}.
+it: Il pattern copiato appartiene a {0}.
+es: El pattern copiado pertenece a {0}.
+
+en: Tracksuit blue
+de: Trainingsanzugblau
+fr: Bleu survêtement
+it: Blu tuta
+es: Azul chándal
+
+en: Concrete
+de: Beton
+fr: Béton
+it: Cemento
+es: Hormigón
+
+en: 800XL brown
+de: 800XL-Braun
+fr: Brun 800XL
+it: Marrone 800XL
+es: Marrón 800XL
+
+en: Green screen
+de: Grüner Monitor
+fr: Écran vert
+it: Schermo verde
+es: Pantalla verde
+
+en: Workbench grey
+de: Workbench-Grau
+fr: Gris Workbench
+it: Grigio Workbench
+es: Gris Workbench
+
+en: Daylight
+de: Tageslicht
+fr: Lumière du jour
+it: Luce diurna
+es: Luz de día
+
+en: High contrast
+de: Hoher Kontrast
+fr: Contraste élevé
+it: Alto contrasto
+es: Alto contraste
+
+en: The kick and bass sounds take {0} frames, the player can hold 256. Shorten sounds or use fewer different notes.
+de: Die Kick- und Bassklänge brauchen {0} Frames, der Player fasst 256. Kürze Klänge oder benutze weniger verschiedene Noten.
+fr: Les sons de kick et de basse prennent {0} trames, le player peut en contenir 256. Raccourcissez des sons ou utilisez moins de notes différentes.
+it: I suoni di kick e basso occupano {0} frame, il player ne contiene 256. Accorcia i suoni o usa meno note diverse.
+es: Los sonidos de kick y bajo ocupan {0} cuadros y en el player caben 256. Acorta sonidos o usa menos notas distintas.
+
+en: {0} different patterns, 256 are possible.
+de: {0} verschiedene Patterns, möglich sind 256.
+fr: {0} patterns différents, 256 sont possibles.
+it: {0} pattern diversi, ne sono possibili 256.
+es: {0} patterns distintos, se permiten 256.
+
+en: {0} bars, 255 are possible.
+de: {0} Takte, möglich sind 255.
+fr: {0} mesures, 255 sont possibles.
+it: {0} battute, ne sono possibili 255.
+es: {0} compases, se permiten 255.
+
+en: The lead uses {0} different pairs of instrument and note, 254 are possible.
+de: Der Lead benutzt {0} verschiedene Paare aus Instrument und Note, möglich sind 254.
+fr: Le lead utilise {0} paires différentes d'instrument et de note, 254 sont possibles.
+it: Il lead usa {0} coppie diverse di strumento e nota, ne sono possibili 254.
+es: El lead usa {0} pares distintos de instrumento y nota, se permiten 254.
+
+en: {0} different lead pitches, 256 are possible.
+de: {0} verschiedene Lead-Tonhöhen, möglich sind 256.
+fr: {0} hauteurs différentes pour le lead, 256 sont possibles.
+it: {0} altezze diverse per il lead, ne sono possibili 256.
+es: {0} alturas distintas en el lead, se permiten 256.
+
+en: The arpeggios need {0} different groups of four notes, 64 are possible.
+de: Die Arpeggios brauchen {0} verschiedene Vierergruppen von Noten, möglich sind 64.
+fr: Les arpèges demandent {0} groupes différents de quatre notes, 64 sont possibles.
+it: Gli arpeggi richiedono {0} gruppi diversi di quattro note, ne sono possibili 64.
+es: Los arpegios necesitan {0} grupos distintos de cuatro notas, se permiten 64.
+
+en: More than 16 different vibratos are used.
+de: Es werden mehr als 16 verschiedene Vibratos benutzt.
+fr: Plus de 16 vibratos différents sont utilisés.
+it: Si usano più di 16 vibrati diversi.
+es: Se usan más de 16 vibratos distintos.
+
+en: More than 4 different SID pulse movements (width from and to) are used.
+de: Es werden mehr als 4 verschiedene SID-Puls-Bewegungen (Breite von und bis) benutzt.
+fr: Plus de 4 mouvements différents d'impulsion SID (largeur de et à) sont utilisés.
+it: Si usano più di 4 movimenti diversi dell'impulso SID (ampiezza da e a).
+es: Se usan más de 4 movimientos distintos de pulso SID (ancho desde y hasta).
+
+en: The volume curves take {0} frames, 4096 are possible.
+de: Die Lautstärkekurven brauchen {0} Frames, möglich sind 4096.
+fr: Les courbes de volume prennent {0} trames, 4096 sont possibles.
+it: Le curve di volume occupano {0} frame, ne sono possibili 4096.
+es: Las curvas de volumen ocupan {0} cuadros, se permiten 4096.
+
+en: Channel 3 uses {0} different pairs of sound and note, {1} are possible.
+de: Kanal 3 benutzt {0} verschiedene Paare aus Klang und Note, möglich sind {1}.
+fr: Le canal 3 utilise {0} paires différentes de son et de note, {1} sont possibles.
+it: Il canale 3 usa {0} coppie diverse di suono e nota, ne sono possibili {1}.
+es: El canal 3 usa {0} pares distintos de sonido y nota, se permiten {1}.
+
+en: The drums are too long: 256 frames in all are possible.
+de: Die Drums sind zu lang: Insgesamt sind 256 Frames möglich.
+fr: Les percussions sont trop longues : 256 trames en tout sont possibles.
+it: Le percussioni sono troppo lunghe: in tutto sono possibili 256 frame.
+es: La percusión es demasiado larga: se permiten 256 cuadros en total.
+
+en: The file is too short for a MOD.
+de: Die Datei ist zu kurz für ein MOD.
+fr: Le fichier est trop court pour un MOD.
+it: Il file è troppo corto per un MOD.
+es: El archivo es demasiado corto para un MOD.
+
+en: This is not a MOD with 31 samples. Other formats (S3M, IT, old MODs with 15 samples, packed files) cannot be read.
+de: Das ist kein MOD mit 31 Samples. Andere Formate (S3M, IT, alte MODs mit 15 Samples, gepackte Dateien) können nicht gelesen werden.
+fr: Ce n'est pas un MOD à 31 échantillons. Les autres formats (S3M, IT, anciens MOD à 15 échantillons, fichiers compressés) ne peuvent pas être lus.
+it: Non è un MOD con 31 campioni. Altri formati (S3M, IT, vecchi MOD con 15 campioni, file compressi) non si possono leggere.
+es: No es un MOD con 31 muestras. No se pueden leer otros formatos (S3M, IT, MOD antiguos con 15 muestras, archivos comprimidos).
+
+en: The song list of this MOD is damaged.
+de: Die Songliste dieses MODs ist beschädigt.
+fr: La liste de lecture de ce MOD est endommagée.
+it: La lista del brano di questo MOD è danneggiata.
+es: La lista de la canción de este MOD está dañada.
+
+en: This MOD is not complete: notes are missing at the end.
+de: Dieses MOD ist nicht vollständig: Am Ende fehlen Noten.
+fr: Ce MOD est incomplet : il manque des notes à la fin.
+it: Questo MOD è incompleto: mancano note alla fine.
+es: Este MOD está incompleto: faltan notas al final.
+
+en: This XM is not complete.
+de: Dieses XM ist nicht vollständig.
+fr: Ce XM est incomplet.
+it: Questo XM è incompleto.
+es: Este XM está incompleto.
+
+en: This XM was saved with a very old version of the format and cannot be read.
+de: Dieses XM wurde mit einer sehr alten Version des Formats gespeichert und kann nicht gelesen werden.
+fr: Ce XM a été enregistré avec une très ancienne version du format et ne peut pas être lu.
+it: Questo XM è stato salvato con una versione molto vecchia del formato e non si può leggere.
+es: Este XM se guardó con una versión muy antigua del formato y no se puede leer.
+
+en: The header of this XM is damaged.
+de: Der Kopf dieses XM ist beschädigt.
+fr: L'en-tête de ce XM est endommagé.
+it: L'intestazione di questo XM è danneggiata.
+es: La cabecera de este XM está dañada.
+
+en: The rows are too fast for the tracker: {0} rows of the module are one step.
+de: Die Zeilen sind zu schnell für den Tracker: {0} Zeilen des Moduls sind ein Schritt.
+fr: Les lignes sont trop rapides pour le tracker : {0} lignes du module font un pas.
+it: Le righe sono troppo veloci per il tracker: {0} righe del modulo fanno un passo.
+es: Las filas son demasiado rápidas para el tracker: {0} filas del módulo son un paso.
+
+en: The module needs {0} frames for a step, the tracker takes {1}.
+de: Das Modul braucht {0} Frames pro Schritt, der Tracker nimmt {1}.
+fr: Le module demande {0} trames par pas, le tracker en prend {1}.
+it: Il modulo richiede {0} frame per passo, il tracker ne usa {1}.
+es: El módulo necesita {0} cuadros por paso, el tracker usa {1}.
+
+en: The module changes its speed; the song has one speed.
+de: Das Modul wechselt sein Tempo; der Song hat nur eines.
+fr: Le module change de vitesse ; le morceau n'en a qu'une.
+it: Il modulo cambia velocità; il brano ne ha una sola.
+es: El módulo cambia de velocidad; la canción tiene una sola.
+
+en: Channel 3 has no room for {0} of the chords: they are single notes.
+de: Kanal 3 hat keinen Platz für {0} der Akkorde: Sie sind einzelne Noten.
+fr: Le canal 3 n'a pas de place pour {0} des accords : ce sont des notes seules.
+it: Il canale 3 non ha posto per {0} degli accordi: sono note singole.
+es: El canal 3 no tiene sitio para {0} de los acordes: son notas sueltas.
+
+en: To make it fit, the second voice and the quiet notes were left out.
+de: Damit es passt, wurden die zweite Stimme und die leisen Noten weggelassen.
+fr: Pour que tout tienne, la seconde voix et les notes faibles ont été retirées.
+it: Per farlo stare, la seconda voce e le note deboli sono state escluse.
+es: Para que quepa, se han omitido la segunda voz y las notas suaves.
+
+en: To make it fit, the second voice was left out.
+de: Damit es passt, wurde die zweite Stimme weggelassen.
+fr: Pour que tout tienne, la seconde voix a été retirée.
+it: Per farlo stare, la seconda voce è stata esclusa.
+es: Para que quepa, se ha omitido la segunda voz.
+
+en: Only the first {0} of {1} bars fit.
+de: Nur die ersten {0} von {1} Takten passen hinein.
+fr: Seules les {0} premières mesures sur {1} tiennent.
+it: Ci stanno solo le prime {0} battute su {1}.
+es: Solo caben los primeros {0} de {1} compases.
+
+en: No melody was found: set a sample to Melody.
+de: Keine Melodie gefunden: Stelle ein Sample auf „Melodie“.
+fr: Aucune mélodie trouvée : réglez un échantillon sur « Mélodie ».
+it: Nessuna melodia trovata: imposta un campione su "Melodia".
+es: No se ha encontrado melodía: pon una muestra en «Melodía».
+
+en: This RMT file is not complete.
+de: Diese RMT-Datei ist nicht vollständig.
+fr: Ce fichier RMT est incomplet.
+it: Questo file RMT è incompleto.
+es: Este archivo RMT está incompleto.
+
+en: This is not an RMT song with 4 or 8 channels.
+de: Das ist kein RMT-Song mit 4 oder 8 Kanälen.
+fr: Ce n'est pas un morceau RMT à 4 ou 8 canaux.
+it: Non è un brano RMT a 4 o 8 canali.
+es: No es una canción RMT de 4 u 8 canales.
+
+en: This RMT song has a newer format and cannot be read.
+de: Dieser RMT-Song hat ein neueres Format und kann nicht gelesen werden.
+fr: Ce morceau RMT a un format plus récent et ne peut pas être lu.
+it: Questo brano RMT ha un formato più recente e non si può leggere.
+es: Esta canción RMT tiene un formato más nuevo y no se puede leer.
+
+en: The header of this RMT song is damaged.
+de: Der Kopf dieses RMT-Songs ist beschädigt.
+fr: L'en-tête de ce morceau RMT est endommagé.
+it: L'intestazione di questo brano RMT è danneggiata.
+es: La cabecera de esta canción RMT está dañada.
+
+en: This RMT song has no notes.
+de: Dieser RMT-Song hat keine Noten.
+fr: Ce morceau RMT n'a pas de notes.
+it: Questo brano RMT non ha note.
+es: Esta canción RMT no tiene notas.
+
+en: Less: {0}
+de: Weniger: {0}
+fr: Moins : {0}
+it: Meno: {0}
+es: Menos: {0}
+
+en: More: {0}
+de: Mehr: {0}
+fr: Plus : {0}
+it: Più: {0}
+es: Más: {0}
