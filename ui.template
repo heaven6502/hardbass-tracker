@@ -130,9 +130,9 @@ dialog table td{padding:4px 14px 4px 0;vertical-align:top}
 <header>
  <div class="stripes" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
  <div class="head">
-  <div class="row"><h1>Hardbass tracker <small id="ver"></small></h1><button class="play" id="play" title="Ctrl + Space">Play from start</button><button class="play" id="playhere" title="Space: from the bar and step of the cursor">Play from here</button><button class="play" id="playbar" title="Shift + Space">Loop this bar</button><button id="follow" aria-pressed="true">Follow</button>
+  <div class="row"><h1>Hardbass tracker <small id="ver"></small></h1><button class="play" id="play" title="Ctrl + Space">Play from start</button><button class="play" id="playhere" title="Space: from the bar and step of the cursor">Play from here</button><button class="play" id="playbar" title="Shift + Space">Loop this bar</button><button class="play" id="playall" title="Plays every demo song once, one after another, and then starts over">Play all demo songs</button><button id="playnext" hidden>Next song</button><button id="follow" aria-pressed="true">Follow</button>
    <label class="f" title="Frames per step, 2 to 12. A smaller number is faster">Speed <button id="spdn" aria-label="Speed number down, faster">-</button><input class="n" type="number" id="step" min="2" max="12"><button id="spup" aria-label="Speed number up, slower">+</button> <span id="bpm" style="color:var(--white);white-space:nowrap"></span></label><span class="f" id="time" title="Position in the song / length of the song"><b id="pos">0:00</b> / <span id="len"></span></span><span id="fn"></span></div>
-  <div class="row"><button id="new">New song</button><select id="preset" aria-label="Open demo songs"></select><button id="open">Open file</button><button id="mod" title="Make a song out of a module, .mod, .xm or .rmt. Experimental">Import MOD/XM/RMT (experimental)</button><button id="save">Save file</button><button id="export">Export</button><span class="sp"></span><select id="theme" aria-label="Colours of the page" title="Colours of the page"></select><button id="undo">Undo</button><button id="redo">Redo</button><button id="help" title="Keyboard shortcuts">Help</button></div>
+  <div class="row"><button id="new">New song</button><button id="clear" title="Empties all bars and patterns. Sounds, instruments, drums, roots, chords, speed and volumes stay">Clear song</button><select id="preset" aria-label="Open demo songs"></select><button id="open">Open file</button><button id="mod" title="Make a song out of a module, .mod, .xm or .rmt. Experimental">Import MOD/XM/RMT (experimental)</button><button id="save">Save file</button><button id="export">Export</button><span class="sp"></span><select id="theme" aria-label="Colours of the page" title="Colours of the page"></select><button id="undo">Undo</button><button id="redo">Redo</button><button id="help" title="Keyboard shortcuts">Help</button></div>
   <p class="credits">Vibe coded by Heaven based on HARD's hard bass routine</p>
  </div>
 </header>
@@ -168,7 +168,7 @@ addEventListener("error",e=>{if(e.message)fault(e.message+" (line "+e.lineno+")"
 <tr><td><kbd>-</kbd> <kbd>=</kbd></td><td>Octave down, up (the two keys left of Backspace)</td></tr>
 <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd></td><td>Copy and paste the pattern of this channel</td></tr>
 <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd></td><td>Undo, redo</td></tr></table>
-<div class="row" style="margin-top:14px"><button id="keysclose">Close</button></div></dialog>
+<div class="row" style="margin-top:14px"><button id="keysclose">Close</button><span class="note">Every function is explained in <a href="manual.html" target="_blank" style="color:var(--cyan)">manual.html</a>, in the folder of the tracker.</span></div></dialog>
 <script>
 const PRESETS=/*PRESETS*/,TEMPLATE=/*TEMPLATE*/,PLAYER_INC=/*PLAYER*/,HOST_ASM=/*HOST*/;
 /*CORE*/
@@ -191,7 +191,7 @@ function edit(fn,tag=''){const now=performance.now();if(!tag||tag!==lastTag||now
 function changed(){fix();D=compile(S);if(player)player.next=D;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}status();drawBar()}
 function fix(){bar=clamp(bar,0,S.order.length-1);S.loop=clamp(S.loop|0,0,S.order.length-1);sel=clamp(sel,0,S.sounds.length-1);li=clamp(li,0,S.inst.length-1);drum=clamp(drum,1,S.drums.length);chord=clamp(chord,0,Math.max(0,S.chords.length-1))}
 function load(s,msg,file){stop();S=clone(migrate(s));S.title=String(S.title||'Untitled').slice(0,38);S.file=String(file||S.file||slug(S.title)).slice(0,80);S.author=String(S.author||'').slice(0,38);bar=row=0;fix();lastTag='';changed();all();if(msg)toast(msg)}
-function jump(a,b){if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());lastTag='';changed();all()}
+function jump(a,b){if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());lastTag='';if(tour>=0&&!ending){tour=-1;how='start';trans()}changed();all()}
 let toastT;function toast(t){const e=$('#toast');($('dialog[open]')||document.body).append(e);e.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').textContent='',3500)}
 const noteDrum=(n=drum)=>!!S.drums[n-1].tone?.note,drumCell=()=>noteDrum()?[drum,lastd]:drum;
 const pi=c=>S.order[bar][c===0?0:c+1],pat=c=>S[CH[c]][pi(c)],uses=(c,i)=>S.order.filter(o=>o[c===0?0:c+1]===i).length,two=n=>String(n).padStart(2,'0'),hx=n=>n.toString(16).toUpperCase().padStart(2,'0'),rn=m=>NN[m%12].padEnd(2,'-')+(Math.floor(m/12)-1);
@@ -201,13 +201,16 @@ let acT,ac,player=null,pokey,base,at,events=[],timer,mode='',an;
 function audio(){if(!ac){ac=new AudioContext();an=ac.createGain();an.gain.value=.9;an.connect(ac.destination);const plain=()=>setInterval(feed,40);try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),40)'])));w.onmessage=feed;w.onerror=e=>{e.preventDefault();plain()}}catch{plain()}}ac.resume().catch(e=>fault(e.message));clearTimeout(acT);acT=setTimeout(()=>{if(ac.state!=='running')fault('Chrome has not started the sound output ('+ac.state+'). Check the sound device and the sound setting of this page.')},1500)}
 function piece(parts,t){const n=parts.reduce((a,p)=>a+p.length,0),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let p=0;for(const q of parts){d.set(q,p);p+=q.length}const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.start(t);live.add(s);s.onended=()=>live.delete(s);return n}
 const live=new Set();
-function feed(){if(!player)return;const ahead=document.hidden?1.6:.14;if(base+at/ac.sampleRate<ac.currentTime){base=ac.currentTime+.03;at=0}
- while(base+at/ac.sampleRate<ac.currentTime+ahead){const t=base+at/ac.sampleRate,ps=[];let n=0;for(let i=0;i<2;i++){const r=player.frame();events.push({t:t+n/ac.sampleRate,r});const o=pokey.frame(r,mute);n+=o.length;ps.push(o)}at+=piece(ps,t)}}
+function feed(){if(!player)return;if(ending){if(ac.currentTime>=ending)playAll(tour+1);return}const ahead=document.hidden?1.6:.14;if(base+at/ac.sampleRate<ac.currentTime){base=ac.currentTime+.03;at=0}
+ while(base+at/ac.sampleRate<ac.currentTime+ahead){const t=base+at/ac.sampleRate,ps=[];let n=0;for(let i=0;i<2;i++){const r=player.frame();if(tour>=0&&r.step===0&&before&&before.step===15&&before.bar===player.D.order.length-1){ending=t+n/ac.sampleRate+.7;break}before=r;events.push({t:t+n/ac.sampleRate,r});const o=pokey.frame(r,mute);n+=o.length;ps.push(o)}if(ps.length)at+=piece(ps,t);if(ending)return}}
+/* all demo songs in a row: tour = number of the song, -1 = off; ending = when the next one starts. Checked in feed(), so it also works in a hidden tab */
+let tour=-1,ending=0,before=null,asLoaded='';
+function playAll(i){const l=[...$('#preset').options].map(o=>o.value).filter(Boolean),k=l[i%=l.length];if(tour<0||JSON.stringify(S)!==asLoaded){undo.push(JSON.stringify(S));redo=[]}load(PRESETS[k],`Song ${i+1} of ${l.length}: ${PRESETS[k].title}`,slug(PRESETS[k].title));asLoaded=JSON.stringify(S);start('start');tour=i;how='all';trans()}
 let how='';
 const clock=n=>`${Math.floor(n/60)}:${two(Math.floor(n%60))}`,showTime=(b,st)=>{const t=clock((b*16+st)*S.step/(CLK/FCYC));if($('#pos').textContent!==t)$('#pos').textContent=t};
 function start(w){stop();audio();how=w;mode=w==='bar'?'bar':'song';player=new Player(D,w==='start'?0:bar,w==='bar');if(w==='here'&&row){player.bar=bar;player.step=row-1}pokey=new Pokey(ac.sampleRate);base=ac.currentTime+.06;at=0;events=[];feed();trans()}
-function stop(){player=null;mode=how='';events=[];for(const s of live)try{s.stop()}catch{}live.clear();if(S)trans();marks(-1,-1);meters([0,0,0])}
-function trans(){for(const [id,w,t] of [['#play','start','Play from start'],['#playhere','here','Play from here'],['#playbar','bar','Loop this bar']]){const b=$(id);b.textContent=how===w?'Stop':t;b.classList.toggle('on',how===w)}if(!player)showTime(bar,0)}
+function stop(){tour=-1;ending=0;before=null;player=null;mode=how='';events=[];for(const s of live)try{s.stop()}catch{}live.clear();if(S)trans();marks(-1,-1);meters([0,0,0])}
+function trans(){for(const [id,w,t] of [['#play','start','Play from start'],['#playhere','here','Play from here'],['#playbar','bar','Loop this bar'],['#playall','all','Play all demo songs']]){const b=$(id);b.textContent=how===w?'Stop':t;b.classList.toggle('on',how===w)}$('#playnext').hidden=how!=='all';if(!player)showTime(bar,0)}
 let au=null;
 function hear(c,cell,src=S){if(player)return;audio();if(au)try{au.stop()}catch{}const s=clone(src);s.order=[[0,src===S?S.order[bar][1]:0,0,0]];s.bass=[Array(16).fill(0)];s.lead=[Array(16).fill(0)];s.drum=[Array(16).fill(0)];s[CH[c]][0][0]=cell;if(c!==1)s.lead[0][0]='x';
  const d=compile(s),p=new Player(d),k=new Pokey(ac.sampleRate),o=[];p.cnt=1;const q0=c===1&&src.inst[cell[0]]?.adsr,off=q0?q0.a+q0.d+16:c===2&&src.drums[drumNo(cell)-1]?.tone?.hold?30:0;for(let i=0;i<(q0?off+110:110);i++){if(off&&i===off){if(c===2)break;p.lead(1)}const r=p.frame(i===0);if(i>2&&!r.v&&!r.a&&!p.left)break;o.push(k.frame(r))}
@@ -343,6 +346,7 @@ $('#mod').onclick=()=>MOD?$('#modw').showModal():$('#modfile').click();$('#modot
 $('#wavfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3e7)return toast('This file is too big. Cut out the word first.');let b;try{b=await new OfflineAudioContext(1,1,44100).decodeAudioData(await f.arrayBuffer())}catch{return toast(`${f.name} is not a sound file that the browser can read.`)}
  const a=new Float32Array(b.length);for(let c=0;c<b.numberOfChannels;c++)b.getChannelData(c).forEach((v,i)=>a[i]+=v/b.numberOfChannels);const data=toSample(a,b.sampleRate);if(!data)return toast(`${f.name} is silent.`);
  const n=clamp(Math.ceil(atob(data).length/FRAME),1,SMAX);addSound({name:f.name.replace(/\.[^.]*$/,'').slice(0,16)||'Voice',type:'sample',data,start:0,frames:n,speed:1,bright:.5,gain:2,kick:0});toast(`Loaded ${f.name}: ${n} frames`+(n===SMAX?', the rest is cut off.':'.'))};
+$('#playall').onclick=()=>tour<0?playAll(0):stop();$('#playnext').onclick=()=>playAll(tour+1);
 $('#modfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openMod(f)};
 $('#modgo').onclick=()=>{let q;try{q=fromMod(MOD.m,MOD.roles,modOpt())}catch(x){return toast('This module could not be converted: '+x.message)}if(!valid(q.song))return toast('This module could not be converted.');
  $('#modw').close();undo.push(JSON.stringify(S));redo=[];load(q.song,['Made from '+MOD.name+'. Undo brings back the song from before.',...q.notes].join(' '),slug(MOD.name));if(q.notes.length){clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').textContent='',12000)}};
@@ -366,6 +370,7 @@ $('#stitle').onchange=e=>{if(!e.target.value.trim())edit(()=>{const own=S.file==
 $('#sauthor').oninput=e=>edit(()=>S.author=e.target.value,'author');
 for(const q of ['#stitle','#sauthor'])$(q).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('#new').onclick=()=>{undo.push(JSON.stringify(S));redo=[];load(EMPTY(),'New song. Undo brings back the song from before.','noname')};
+$('#clear').onclick=()=>{undo.push(JSON.stringify(S));redo=[];const s=clone(S),e=()=>[Array(16).fill(0)];s.title='Untitled';s.loop=0;s.order=[[0,0,0,0]];s.bass=e();s.lead=e();s.drum=e();load(s,'Song cleared, all sounds are still here. Undo brings it back.','noname')};
 $('#save').onclick=()=>down(fname(EXT),songFile());$('#open').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(/\.(mod|xm|rmt)$/i.test(f.name))return openMod(f);let s=null;try{s=JSON.parse(await f.text())}catch{}const head=s&&s.header||{},nr=+(/^hardbass-(\d+)$/.exec(s&&s.format||head.format)||[])[1];if(nr>5)return toast(`${f.name} was saved with a newer tracker (${head.tracker||'unknown version'}). This is version ${VERSION}.`);if(s)delete s.header;s=migrate(s);if(!valid(s))return toast(`${f.name} is not a song from this tracker.`);undo.push(JSON.stringify(S));redo=[];load(s,`Opened ${f.name}`+(head.tracker?`, saved with version ${head.tracker}`:''),baseName(f.name))};
 const ord=fn=>()=>{edit(fn);drawOrder();drawMid()};

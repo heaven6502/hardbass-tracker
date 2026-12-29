@@ -4,6 +4,8 @@ A music tracker for the Atari XL/XE (PAL, 64 KB) in one HTML file. It plays 4 bi
 
 Vibe coded by Heaven based on HARD's hard bass routine.
 
+**[The manual](MANUAL.md) explains every button and setting**, with pictures and a first song step by step. `manual.html` is the same as a web page.
+
 Open `hardbass_tracker.html` in a browser. There is nothing to install. The other files are only needed to change the tracker.
 
 Version 1.3. The version, with a build number (`1.3.0001`), is shown under the name.
@@ -19,7 +21,7 @@ Version 1.3. The version, with a build number (`1.3.0001`), is shown under the n
 ## Quick start
 
 1. Choose a song under **Open demo songs**, or click **New song**.
-2. Click **Play from start**, or press Space to play from the cursor.
+2. Click **Play from start**, or press Space to play from the cursor. **Play all demo songs** plays them all in a row and starts over.
 3. Click a step in the pattern and play notes with the keyboard or the piano.
 4. Write **Title** and **Author** above the song list.
 5. **Save file** keeps the song. **Export** makes a program for the Atari.
@@ -40,9 +42,11 @@ Why there is no fourth voice: the lead needs two channels for exact pitches, and
 
 ## Window
 
+- **Clear song**, next to New song: removes all bars and patterns, keeps sounds, instruments, drums, roots, chords, speed and volumes.
 - **Song**: one line for each bar, with the numbers of its three patterns and its root. The same pattern can be used in many bars. **Insert bar** adds an empty bar, **Repeat bar** a second one with the same patterns. **Loop from here** sets the bar where the song goes on after the end.
 - **Bar**: the patterns of the selected bar, 16 steps. Changing a pattern changes it in every bar that uses it; the text above says how many. **New** gives the bar an empty pattern, **Copy** its own copy.
 - **Speed**: frames for each step, 2 to 12. A smaller number is faster. BPM = 748 / speed, shown behind it.
+- **Play all demo songs**: every demo song once, then from the beginning again, also in a background tab. **Next song** skips one. Stop and Undo bring back your own song; a demo song that you changed meanwhile is in Undo too.
 - **Time**: position / length. The file name is next to it.
 - **Colours**, left of Undo: Tracksuit blue, Concrete, 800XL brown, Green screen, Workbench grey, Daylight, High contrast. The choice is kept in the browser, not in the song.
 - **Memory**, at the bottom: player, song and samples.
@@ -348,6 +352,27 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | Ferry to Rimini (italo disco) | 125 | galloping octave bass, brass, toms; an own tune |
 | Sunset grid 1986 (synthwave) | 107 | bass in 16ths, big gated snare, wide SID lead; an own tune |
 | Rain on the phone box (80s ballad) | 93 | soft bass, strings as samples, bells (200 frames); an own tune |
+| Strobe heart (eurodance anthem) | 150 | jumping SID hook, running bass, fog pads, pumping chords in the last chorus (206 frames of samples); an own tune |
+| Taxi to the disco (eurodance) | 125 | talking verse, Hey and Oh, chord stabs as samples; an own tune |
+| Candy floss pier (happy eurodance) | 150 | F major, a hook of bells; the last chorus goes up a whole tone; an own tune |
+| Red lamp turning (dark eurodance) | 150 | buzz riff in 16ths, two-tone horn, toms; an own tune |
+| Last kiss on platform nine (eurodance) | 125 | bell motif with echo, soft chords, slow lead (196 frames of samples); an own tune |
+| Velvet cellar (deep house) | 107 | chords of four notes with a ninth, drawbar organ, rim and snap, a deep "Ah"; an own tune |
+| Mirror ball loop (French house) | 125 | chords as samples that duck under every kick, strings in octaves, talk box (SID) (157 frames of samples); an own tune |
+| Sunday piano (piano house) | 125 | piano chords three against four, a singer on "Ah"; an own tune |
+| Jack the silver box (acid house) | 125 | acid line on the SID pulse, box drums, rims and toms, very deep voices; an own tune |
+| Top deck, back seat (2-step garage) | 150 | broken beat without a kick on every beat, wobbling sub bass, chopped voices; an own tune |
+| Fire on the corner (salsa) | 93 | claves, congas and timbales, a bass that comes early, piano in octaves, trumpet, "Olé"; two bars in a pattern, so it feels like 187; an own tune |
+| First float at sunrise (samba) | 107 | surdo as samples, sticks, cuica, whistle, cavaquinho, flute; an own tune |
+| Balcony with sea view (bossa nova) | 68 | no kick: nylon guitar as samples, rim, flute, vibraphone; two bars in a pattern, so it feels like 136; an own tune |
+| Old wood, red dress (tango) | 107 | no drum kit: marching bass and piano, 3-3-2 rhythm, bandoneon, violin, second voice on channel 3; an own tune |
+| Hot asphalt (reggaeton) | 93 | dembow beat, sub bass, steel drum, a guitar with tremolo, marimba, congas; an own tune |
+| Iron foundry (thrash metal) | 187 | muted guitar chords with the kick in the same sample, twin lead, a solo in 16ths (189 frames of samples); an own tune |
+| Procession of rust (doom metal) | 68 | guitar chords that ring for half a second, church bell, organ, one fast part (207 frames of samples); an own tune |
+| Big hat, busy thumb (slap funk) | 107 | slap bass with thumb and pop, clavinet, horn chords, saxophone; an own tune |
+| Silver boots landing (synth funk) | 93 | rubber synth bass, wide claps, a high wobbling lead, "Oh" and "Yeah" (184 frames of samples); an own tune |
+| Lamps in the alley (oriental dance) | 125 | scale with a flat second (hijaz), maqsum rhythm on a goblet drum, oud, ney, zurna, finger cymbals; an own tune |
+| Hundred dancers (Indian film dance) | 107 | sitar over a drone, tabla, dhol, bamboo flute, santoor, "Hey"; an own tune |
 | Hardbass | 150 | the first song of the tracker |
 | Gated trance | 125 | chopped pads |
 | Calm trance | 125 | long pads |
@@ -369,10 +394,12 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
-| `songs.js`, `songs.json` | 52 of the 56 demo songs: text patterns, and the result |
-| `voices.js` | calculates the shouts hey, oh and yeah for the demo song (formant synthesis, no recordings) |
+| `songs.js`, `songs.json` | 73 of the 77 demo songs: text patterns, and the result |
+| `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
 | `build.py` | puts everything together |
+| `MANUAL.md`, `img/` | the manual and its pictures |
+| `manual.py`, `manual.html` | makes one web page out of the manual; do not edit the page |
 
 ## Building
 
@@ -383,6 +410,7 @@ node songs.js        only after a change in songs.js: writes songs.json
 node songs.js moon   the same, but plays and reports only this song (all songs take 40 s)
 python presets.py    not needed again: wrote presets.json from ../leaf3d
 python build.py      always: writes hardbass_tracker.html
+python manual.py     only after a change in MANUAL.md or img: writes manual.html, checks the links
 ```
 
 `build.py` assembles `host.asm` four times (without and with `MSID` and `MTONE`) and puts the four programs into the page. The `.xex` export takes the right one and fills in the tune, so the browser needs no assembler.
@@ -554,12 +582,18 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | Speed 2, the fastest: two demo songs and a converted XM | 1,000 each |
 | Tones test tune, `.xex` and `.asm`, also with SID pulse | 1,000 each |
 | Arcade rumble, two parts | 1,000 each |
+| The five eurodance songs, `.xex` | full length, 3,940 to 4,708 each |
+| The same as `.asm`, with pulse widths | 2,000 each |
+| The five house and five Latin songs, `.xex` | full length, 3,620 to 5,028 each |
+| The same as `.asm`, with pulse widths | 1,200 each |
+| The six metal, funk and oriental songs, `.xex` | full length |
+| The same as `.asm`, with pulse widths | 1,200 each |
 
 Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones give the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs). The program without the SID pulse is the same as before the SID pulse was added.
-- All 56 songs assemble as `.asm`.
+- All 77 songs assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
 - Saving and opening gives the same song again (22 songs, version 1.1).
@@ -570,7 +604,7 @@ Also checked:
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, MOD, XM and RMT import (experimental), voice samples, guitars; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |
