@@ -1,12 +1,12 @@
 """languages.py - reads languages.txt for build.py and checks it: no text of the page without a translation, no translation without a text, the same {0} and tags in all languages.   python languages.py"""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
-CODES = ['en', 'de', 'fr', 'it', 'es', 'hu', 'sr']; STR = r"'((?:[^'\\]|\\.)*)'"
+CODES = ['en', 'de', 'fr', 'it', 'es', 'hu', 'sr', 'pl', 'cs']; STR = r"'((?:[^'\\]|\\.)*)'"
 plain = lambda t: t.replace("\\'", "'")
 def read():
     out = {}
     for block in re.split(r'\n\s*\n', re.sub(r'(?m)^#.*\n?', '', rd('languages.txt')).strip()):
-        L = block.split('\n'); assert [l[:4] for l in L] == [c + ': ' for c in CODES], 'languages.txt, seven lines en de fr it es hu sr expected:\n' + block
+        L = block.split('\n'); assert [l[:4] for l in L] == [c + ': ' for c in CODES], 'languages.txt, nine lines en de fr it es hu sr pl cs expected:\n' + block
         en, *rest = [l[4:].strip() for l in L]; assert en not in out, 'twice in languages.txt: ' + en; out[en] = rest
         for c, t in zip(CODES[1:], rest):
             assert t, f'{c} is empty: {en}'
@@ -21,7 +21,7 @@ def used():
     for tag in ('td', 'p'): found |= {q.strip() for q in re.findall(rf'(?s)<{tag}(?: [^>]*)?>(.*?)</{tag}>', page) if word(q)}; page = re.sub(rf'(?s)<{tag}(?: [^>]*)?>.*?</{tag}>', '', page)
     found |= {q.strip() for q in re.findall(r'>([^<>]+)<', page) if word(q)}
     found |= {plain(q) for q in re.findall(r'\b_t\(' + STR, code)} | {plain(q) for m in re.findall(r'\b_t\([\w.]+(?:===\w+)?\?' + STR + ':' + STR, code) for q in m} | {plain(q) for q in re.findall(r"_t\(D\.sid\?[^)]*\)", code) for q in re.findall(STR, q)}
-    for name in ('SCHEMA', 'TABS', 'THEMES', 'CN', 'PK'):
+    for name in ('SCHEMA', 'TABS', 'THEMES', 'CN', 'PK', 'TIPS'):
         m = re.search(rf'(?s)\b{name}=([\[{{].*?[\]}}])(?:;|,[A-Z]+=)', ui); found |= {q for q in re.findall(STR, m[1]) if re.match(r'[A-Z0-9]', q)}
     found |= set(re.findall(STR, re.search(r"const ROLES = \{(.*?)\}", rd('mod.js'))[1])) | {'Play from start', 'Play from here', 'Loop this bar', 'Play all demo songs'} | set(re.findall(r'_t\("([^"]*)"', ui))
     for f in ('core.js', 'mod.js', 'rmt.js'):

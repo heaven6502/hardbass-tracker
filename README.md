@@ -20,7 +20,7 @@ Version 1.3. The version, with a build number (`1.3.0001`), is shown under the n
 
 ## Quick start
 
-1. Choose a song under **Open demo songs**, or click **New song**.
+1. On the first start the demo song Breadbin heroes is open, ready to play. Choose another one under **Open demo songs**, or click **New song**.
 2. Click **Play from start**, or press Space to play from the cursor. **Play all demo songs** plays them all in a row and starts over.
 3. Click a step in the pattern and play notes with the keyboard or the piano.
 4. Write **Title** and **Author** above the song list.
@@ -51,7 +51,8 @@ On phones and other touch screens the volumes and **Mute** stand in their own bl
 - **Play all demo songs**: every demo song once, then from the beginning again, also in a background tab. **Next song** skips one. Stop and Undo bring back your own song; a demo song that you changed meanwhile is in Undo too.
 - **Time**: position / length. The file name is next to it.
 - **Colours**, left of Undo: Tracksuit blue, Concrete, 800XL brown, Green screen, Workbench grey, Daylight, High contrast. The choice is kept in the browser, not in the song.
-- **Language**, next to the colours: EN, DE, FR, IT, ES, HU, SR (Serbian in Latin script). Buttons, tips, messages and the help window change at once; song, undo and playing stay as they are. The page starts in English and keeps the choice in the browser. Names of songs, sounds and instruments, note names, exported sources and the manual are always English.
+- **Tooltips:** hold the mouse over a button or a setting, and a short text explains it, in the language of the page.
+- **Language**, next to the colours: EN, DE, FR, IT, ES, HU, SR (Serbian in Latin script), PL, CS (Czech). Buttons, tips, messages and the help window change at once; song, undo and playing stay as they are. The page starts in English and keeps the choice in the browser. Names of songs, sounds and instruments, note names, exported sources and the manual are always English.
 - **Memory**, at the bottom: player, song and samples.
 - Bars, steps, patterns and sounds are hexadecimal, as in RMT. The Atari screen of the exports counts bars in decimal from 001.
 
@@ -411,7 +412,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `songs.js`, `songs.json` | 78 of the 82 demo songs: text patterns, and the result |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
-| `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian and Serbian |
+| `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian, Serbian, Polish and Czech |
 | `languages.py` | reads and checks them for `build.py` |
 | `build.py` | puts everything together |
 | `MANUAL.md`, `img/` | the manual and its pictures |
@@ -441,7 +442,7 @@ Rules for changes:
 - Raise the song format only if older trackers cannot read the data any more.
 - `../euflag/build.py` takes its tune and player from this folder. Run it after changes to `ode` or the player.
 
-**Languages.** English texts stand in the source, inside `_t('...')`; values go in as `{0}`, `{1}`: `_t('Bar {0} of {1}', a, b)`. Messages of `core.js`, `mod.js` and `rmt.js` stay plain English there and are translated by `_m(message)`. `languages.txt` has seven lines for every text: `en` is the key, then `de`, `fr`, `it`, `es`, `hu`, `sr`. The build stops if a text has no translation, a translation is not used any more, or a `{0}` or a tag is missing; `python languages.py` does only this check. For another language: one more line in every block, its code in `CODES` (`languages.py`), and an entry in `LANGS` and `LOCALE` (`ui.template`).
+**Languages.** English texts stand in the source, inside `_t('...')`; values go in as `{0}`, `{1}`: `_t('Bar {0} of {1}', a, b)`. Messages of `core.js`, `mod.js` and `rmt.js` stay plain English there and are translated by `_m(message)`. `languages.txt` has nine lines for every text: `en` is the key, then `de`, `fr`, `it`, `es`, `hu`, `sr`, `pl`, `cs`. The build stops if a text has no translation, a translation is not used any more, or a `{0}` or a tag is missing; `python languages.py` does only this check. For another language: one more line in every block, its code in `CODES` (`languages.py`), and an entry in `LANGS` and `LOCALE` (`ui.template`).
 
 **Touch screens.** The rules are in one block of the style sheet, for `max-width:760px` or `pointer:coarse`. `drawMixer()` makes the volume block; `setVol` and `muteButton` keep it and the columns the same. Every slider of the panel (`.sl`) gets its **-** and **+** at the end of `drawPanel()`; with a mouse they are hidden.
 
@@ -593,7 +594,7 @@ Also checked:
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in seven languages; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

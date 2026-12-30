@@ -1,4 +1,4 @@
-# The texts of the page in seven languages (hu Hungarian, sr Serbian in Latin script): used by build.py. English is the key: it must be exactly the text in ui.template, core.js, mod.js or rmt.js.
+# The texts of the page in nine languages (hu Hungarian, sr Serbian in Latin script, pl Polish, cs Czech): used by build.py. English is the key: it must be exactly the text in ui.template, core.js, mod.js or rmt.js.
 # {0}, {1} ... are filled in by the program; they may change places, but none may be missing. Build again after a change: python build.py
 
 en: Play from start
@@ -8,6 +8,8 @@ it: Suona dall'inizio
 es: Tocar desde el inicio
 hu: Lejátszás az elejétől
 sr: Pusti od početka
+pl: Graj od początku
+cs: Hrát od začátku
 
 en: Play from here
 de: Ab hier spielen
@@ -16,6 +18,8 @@ it: Suona da qui
 es: Tocar desde aquí
 hu: Lejátszás innen
 sr: Pusti odavde
+pl: Graj stąd
+cs: Hrát odtud
 
 en: Loop this bar
 de: Takt wiederholen
@@ -24,6 +28,8 @@ it: Ripeti la battuta
 es: Repetir el compás
 hu: Ütem ismétlése
 sr: Ponavljaj ovaj takt
+pl: Zapętl ten takt
+cs: Opakovat tento takt
 
 en: Play all demo songs
 de: Alle Demosongs spielen
@@ -32,6 +38,8 @@ it: Suona tutte le demo
 es: Tocar todas las demos
 hu: Összes demódal lejátszása
 sr: Pusti sve demo pesme
+pl: Graj wszystkie utwory demo
+cs: Hrát všechny demo skladby
 
 en: Stop
 de: Stopp
@@ -40,6 +48,8 @@ it: Ferma
 es: Parar
 hu: Stop
 sr: Stop
+pl: Stop
+cs: Stop
 
 en: Next song
 de: Nächster Song
@@ -48,6 +58,8 @@ it: Brano successivo
 es: Canción siguiente
 hu: Következő dal
 sr: Sledeća pesma
+pl: Następny utwór
+cs: Další skladba
 
 en: Follow
 de: Mitlaufen
@@ -56,22 +68,8 @@ it: Segui
 es: Seguir
 hu: Követés
 sr: Prati
-
-en: Ctrl + Space
-de: Strg + Leertaste
-fr: Ctrl + Espace
-it: Ctrl + Spazio
-es: Ctrl + Espacio
-hu: Ctrl + Szóköz
-sr: Ctrl + Razmak
-
-en: Shift + Space
-de: Umschalt + Leertaste
-fr: Maj + Espace
-it: Maiusc + Spazio
-es: Mayús + Espacio
-hu: Shift + Szóköz
-sr: Shift + Razmak
+pl: Śledź
+cs: Sledovat
 
 en: Space: from the bar and step of the cursor
 de: Leertaste: ab Takt und Schritt des Cursors
@@ -80,6 +78,8 @@ it: Spazio: dalla battuta e dal passo del cursore
 es: Espacio: desde el compás y el paso del cursor
 hu: Szóköz: a kurzor ütemétől és lépésétől
 sr: Razmak: od takta i koraka na kojem je kursor
+pl: Spacja: od taktu i kroku, w którym jest kursor
+cs: Mezerník: od taktu a kroku, kde je kurzor
 
 en: Plays every demo song once, one after another, and then starts over
 de: Spielt jeden Demosong einmal, einen nach dem anderen, und fängt dann von vorn an
@@ -88,6 +88,8 @@ it: Suona ogni brano demo una volta, uno dopo l'altro, poi ricomincia
 es: Toca cada canción de demostración una vez, una tras otra, y vuelve a empezar
 hu: Minden demódalt egyszer lejátszik, egymás után, majd elölről kezdi
 sr: Pušta svaku demo pesmu jednom, jednu za drugom, pa kreće ispočetka
+pl: Gra każdy utwór demo raz, jeden po drugim, a potem zaczyna od nowa
+cs: Zahraje každou demo skladbu jednou, jednu po druhé, a pak začne znovu
 
 en: Frames per step, 2 to 12. A smaller number is faster
 de: Frames pro Schritt, 2 bis 12. Eine kleinere Zahl ist schneller
@@ -96,6 +98,8 @@ it: Frame per passo, da 2 a 12. Un numero più piccolo è più veloce
 es: Cuadros por paso, de 2 a 12. Un número menor es más rápido
 hu: Képkocka lépésenként, 2-től 12-ig. A kisebb szám gyorsabb
 sr: Frejmova po koraku, od 2 do 12. Manji broj je brži
+pl: Ramek na krok, od 2 do 12. Mniejsza liczba oznacza szybsze tempo
+cs: Snímků na krok, 2 až 12. Menší číslo je rychlejší
 
 en: Speed
 de: Tempo
@@ -104,6 +108,8 @@ it: Velocità
 es: Velocidad
 hu: Tempó
 sr: Tempo
+pl: Tempo
+cs: Tempo
 
 en: Speed number down, faster
 de: Zahl kleiner, schneller
@@ -112,6 +118,8 @@ it: Numero più basso, più veloce
 es: Bajar el número, más rápido
 hu: Kisebb tempószám, gyorsabb
 sr: Manji broj, brže
+pl: Mniejsza liczba, szybciej
+cs: Menší číslo, rychleji
 
 en: Speed number up, slower
 de: Zahl größer, langsamer
@@ -120,6 +128,8 @@ it: Numero più alto, più lento
 es: Subir el número, más lento
 hu: Nagyobb tempószám, lassabb
 sr: Veći broj, sporije
+pl: Większa liczba, wolniej
+cs: Větší číslo, pomaleji
 
 en: Position in the song / length of the song
 de: Position im Song / Länge des Songs
@@ -128,6 +138,8 @@ it: Posizione nel brano / durata del brano
 es: Posición en la canción / duración de la canción
 hu: Hely a dalban / a dal hossza
 sr: Mesto u pesmi / dužina pesme
+pl: Pozycja w utworze / długość utworu
+cs: Pozice ve skladbě / délka skladby
 
 en: New song
 de: Neuer Song
@@ -136,6 +148,8 @@ it: Nuovo brano
 es: Canción nueva
 hu: Új dal
 sr: Nova pesma
+pl: Nowy utwór
+cs: Nová skladba
 
 en: Clear song
 de: Song leeren
@@ -144,6 +158,8 @@ it: Svuota brano
 es: Vaciar canción
 hu: Dal ürítése
 sr: Isprazni pesmu
+pl: Wyczyść utwór
+cs: Vymazat skladbu
 
 en: Empties all bars and patterns. Sounds, instruments, drums, roots, chords, speed and volumes stay
 de: Leert alle Takte und Patterns. Klänge, Instrumente, Drums, Grundtöne, Akkorde, Tempo und Lautstärken bleiben
@@ -152,6 +168,8 @@ it: Svuota tutte le battute e i pattern. Restano suoni, strumenti, percussioni, 
 es: Vacía todos los compases y patterns. Se conservan sonidos, instrumentos, percusión, fundamentales, acordes, velocidad y volúmenes
 hu: Kiüríti az összes ütemet és patternt. A hangok, hangszerek, dobok, alaphangok, akkordok, a tempó és a hangerők megmaradnak
 sr: Prazni sve taktove i paterne. Zvuci, instrumenti, bubnjevi, osnovni tonovi, akordi, tempo i jačine ostaju
+pl: Opróżnia wszystkie takty i patterny. Dźwięki, instrumenty, perkusja, prymy, akordy, tempo i głośności zostają
+cs: Vyprázdní všechny takty a patterny. Zvuky, nástroje, bicí, základní tóny, akordy, tempo a hlasitosti zůstanou
 
 en: Open demo songs
 de: Demosongs öffnen
@@ -160,6 +178,8 @@ it: Apri brani demo
 es: Abrir demos
 hu: Demódalok megnyitása
 sr: Otvori demo pesme
+pl: Otwórz utwór demo
+cs: Otevřít demo skladbu
 
 en: Open file
 de: Datei öffnen
@@ -168,6 +188,8 @@ it: Apri file
 es: Abrir archivo
 hu: Fájl megnyitása
 sr: Otvori fajl
+pl: Otwórz plik
+cs: Otevřít soubor
 
 en: Import MOD/XM/RMT (experimental)
 de: MOD/XM/RMT importieren (experimentell)
@@ -176,6 +198,8 @@ it: Importa MOD/XM/RMT (sperimentale)
 es: Importar MOD/XM/RMT (experimental)
 hu: MOD/XM/RMT importálása (kísérleti)
 sr: Uvezi MOD/XM/RMT (eksperimentalno)
+pl: Importuj MOD/XM/RMT (eksperymentalne)
+cs: Importovat MOD/XM/RMT (experimentální)
 
 en: Make a song out of a module, .mod, .xm or .rmt. Experimental
 de: Macht aus einem Modul (.mod, .xm oder .rmt) einen Song. Experimentell
@@ -184,6 +208,8 @@ it: Crea un brano da un modulo .mod, .xm o .rmt. Sperimentale
 es: Crea una canción a partir de un módulo .mod, .xm o .rmt. Experimental
 hu: Dal készítése .mod, .xm vagy .rmt modulból. Kísérleti
 sr: Pravi pesmu od modula, .mod, .xm ili .rmt. Eksperimentalno
+pl: Tworzy utwór z modułu .mod, .xm lub .rmt. Eksperymentalne
+cs: Vytvoří skladbu z modulu .mod, .xm nebo .rmt. Experimentální
 
 en: Save file
 de: Datei speichern
@@ -192,6 +218,8 @@ it: Salva file
 es: Guardar archivo
 hu: Fájl mentése
 sr: Sačuvaj fajl
+pl: Zapisz plik
+cs: Uložit soubor
 
 en: Export
 de: Exportieren
@@ -200,6 +228,8 @@ it: Esporta
 es: Exportar
 hu: Exportálás
 sr: Izvezi
+pl: Eksport
+cs: Export
 
 en: Undo
 de: Rückgängig
@@ -208,6 +238,8 @@ it: Annulla
 es: Deshacer
 hu: Visszavonás
 sr: Poništi
+pl: Cofnij
+cs: Zpět
 
 en: Redo
 de: Wiederholen
@@ -216,6 +248,8 @@ it: Ripristina
 es: Rehacer
 hu: Újra
 sr: Ponovi
+pl: Ponów
+cs: Znovu
 
 en: Help
 de: Hilfe
@@ -224,6 +258,8 @@ it: Aiuto
 es: Ayuda
 hu: Súgó
 sr: Pomoć
+pl: Pomoc
+cs: Nápověda
 
 en: Keyboard shortcuts
 de: Tastenkürzel
@@ -232,6 +268,8 @@ it: Scorciatoie da tastiera
 es: Atajos de teclado
 hu: Billentyűparancsok
 sr: Prečice na tastaturi
+pl: Skróty klawiszowe
+cs: Klávesové zkratky
 
 en: Colours of the page
 de: Farben der Seite
@@ -240,6 +278,8 @@ it: Colori della pagina
 es: Colores de la página
 hu: Az oldal színei
 sr: Boje stranice
+pl: Kolory strony
+cs: Barvy stránky
 
 en: Language
 de: Sprache
@@ -248,6 +288,8 @@ it: Lingua
 es: Idioma
 hu: Nyelv
 sr: Jezik
+pl: Język
+cs: Jazyk
 
 en: Song
 de: Song
@@ -256,6 +298,8 @@ it: Brano
 es: Canción
 hu: Dal
 sr: Pesma
+pl: Utwór
+cs: Skladba
 
 en: Title
 de: Titel
@@ -264,6 +308,8 @@ it: Titolo
 es: Título
 hu: Cím
 sr: Naslov
+pl: Tytuł
+cs: Název
 
 en: Author
 de: Autor/in
@@ -272,6 +318,8 @@ it: Autore
 es: Autor
 hu: Szerző
 sr: Autor
+pl: Autor
+cs: Autor
 
 en: Insert bar
 de: Takt einfügen
@@ -280,6 +328,8 @@ it: Inserisci battuta
 es: Insertar compás
 hu: Ütem beszúrása
 sr: Umetni takt
+pl: Wstaw takt
+cs: Vložit takt
 
 en: Repeat bar
 de: Takt verdoppeln
@@ -288,6 +338,8 @@ it: Duplica battuta
 es: Duplicar compás
 hu: Ütem duplázása
 sr: Dupliraj takt
+pl: Powtórz takt
+cs: Zopakovat takt
 
 en: Delete bar
 de: Takt löschen
@@ -296,6 +348,8 @@ it: Elimina battuta
 es: Borrar compás
 hu: Ütem törlése
 sr: Obriši takt
+pl: Usuń takt
+cs: Smazat takt
 
 en: Up
 de: Hoch
@@ -304,6 +358,8 @@ it: Su
 es: Subir
 hu: Fel
 sr: Gore
+pl: W górę
+cs: Nahoru
 
 en: Down
 de: Runter
@@ -312,6 +368,8 @@ it: Giù
 es: Bajar
 hu: Le
 sr: Dole
+pl: W dół
+cs: Dolů
 
 en: Move bar up
 de: Takt nach oben schieben
@@ -320,6 +378,8 @@ it: Sposta la battuta in su
 es: Mover el compás hacia arriba
 hu: Ütem mozgatása felfelé
 sr: Pomeri takt nagore
+pl: Przesuń takt w górę
+cs: Posunout takt nahoru
 
 en: Move bar down
 de: Takt nach unten schieben
@@ -328,6 +388,8 @@ it: Sposta la battuta in giù
 es: Mover el compás hacia abajo
 hu: Ütem mozgatása lefelé
 sr: Pomeri takt nadole
+pl: Przesuń takt w dół
+cs: Posunout takt dolů
 
 en: Loop from here
 de: Schleife ab hier
@@ -336,6 +398,8 @@ it: Ripeti da qui
 es: Bucle desde aquí
 hu: Ismétlés innen
 sr: Petlja odavde
+pl: Pętla stąd
+cs: Smyčka odtud
 
 en: Pattern
 de: Pattern
@@ -344,6 +408,8 @@ it: Pattern
 es: Pattern
 hu: Pattern
 sr: Patern
+pl: Pattern
+cs: Pattern
 
 en: Kick and bass samples of this bar
 de: Kick- und Bass-Samples dieses Takts
@@ -352,6 +418,8 @@ it: Campioni di kick e basso di questa battuta
 es: Muestras de kick y bajo de este compás
 hu: Az ütem kick- és basszus-hangmintái
 sr: Semplovi za kick i bas u ovom taktu
+pl: Sample stopy i basu w tym takcie
+cs: Samply kopáku a basu v tomto taktu
 
 en: Close
 de: Schließen
@@ -360,6 +428,8 @@ it: Chiudi
 es: Cerrar
 hu: Bezárás
 sr: Zatvori
+pl: Zamknij
+cs: Zavřít
 
 en: Import MOD, XM or RMT (experimental)
 de: MOD, XM oder RMT importieren (experimentell)
@@ -368,6 +438,8 @@ it: Importa MOD, XM o RMT (sperimentale)
 es: Importar MOD, XM o RMT (experimental)
 hu: MOD, XM vagy RMT importálása (kísérleti)
 sr: Uvoz MOD, XM ili RMT (eksperimentalno)
+pl: Import MOD, XM lub RMT (eksperymentalny)
+cs: Import MOD, XM nebo RMT (experimentální)
 
 en: Other file
 de: Andere Datei
@@ -376,6 +448,8 @@ it: Altro file
 es: Otro archivo
 hu: Másik fájl
 sr: Drugi fajl
+pl: Inny plik
+cs: Jiný soubor
 
 en: The tracker has fewer voices than a module: one for kick, snare and bass, one for the melody, one for hats and a second voice. <span id="modkeep"></span> Check <b>Use as</b>; the first choice is a guess.
 de: Der Tracker hat weniger Stimmen als ein Modul: eine für Kick, Snare und Bass, eine für die Melodie, eine für Hi-Hats und eine zweite Stimme. <span id="modkeep"></span> Prüfe <b>Verwenden als</b>; die erste Auswahl ist nur geraten.
@@ -384,6 +458,8 @@ it: Il tracker ha meno voci di un modulo: una per kick, rullante e basso, una pe
 es: El tracker tiene menos voces que un módulo: una para kick, caja y bajo, una para la melodía, una para los charles y una segunda voz. <span id="modkeep"></span> Revisa <b>Usar como</b>; la primera elección es una suposición.
 hu: A trackernek kevesebb szólama van, mint egy modulnak: egy a kicknek, a pergőnek és a basszusnak, egy a dallamnak, egy a cineknek és egy második szólamnak. <span id="modkeep"></span> Ellenőrizd a <b>Szerep</b> oszlopot; az első választás csak becslés.
 sr: Treker ima manje glasova od modula: jedan za kick, doboš i bas, jedan za melodiju, jedan za hi-hat i drugi glas. <span id="modkeep"></span> Proveri kolonu <b>Koristi kao</b>; prvi izbor je samo procena.
+pl: Tracker ma mniej głosów niż moduł: jeden na stopę, werbel i bas, jeden na melodię, jeden na hi-haty i drugi głos. <span id="modkeep"></span> Sprawdź kolumnę <b>Użyj jako</b>; pierwszy wybór to tylko przypuszczenie.
+cs: Tracker má méně hlasů než modul: jeden pro kopák, virbl a bas, jeden pro melodii, jeden pro hi-haty a druhý hlas. <span id="modkeep"></span> Zkontrolujte sloupec <b>Použít jako</b>; první volba je jen odhad.
 
 en: Second voice on channel 3
 de: Zweite Stimme auf Kanal 3
@@ -392,6 +468,8 @@ it: Seconda voce sul canale 3
 es: Segunda voz en el canal 3
 hu: Második szólam a 3. csatornán
 sr: Drugi glas na kanalu 3
+pl: Drugi głos na kanale 3
+cs: Druhý hlas na kanálu 3
 
 en: Melody with SID pulse (more raster time)
 de: Melodie mit SID-Puls (mehr Rasterzeit)
@@ -400,6 +478,8 @@ it: Melodia con impulso SID (più tempo raster)
 es: Melodía con pulso SID (más tiempo de ráster)
 hu: Dallam SID-pulzussal (több rasteridő)
 sr: Melodija sa SID pulsom (više rasterskog vremena)
+pl: Melodia z pulsem SID (więcej czasu rastra)
+cs: Melodie s pulzem SID (více rastrového času)
 
 en: Make a song
 de: Song erstellen
@@ -408,6 +488,8 @@ it: Crea il brano
 es: Crear canción
 hu: Dal készítése
 sr: Napravi pesmu
+pl: Utwórz utwór
+cs: Vytvořit skladbu
 
 en: Help: keyboard shortcuts
 de: Hilfe: Tastenkürzel
@@ -416,6 +498,8 @@ it: Aiuto: scorciatoie da tastiera
 es: Ayuda: atajos de teclado
 hu: Súgó: billentyűparancsok
 sr: Pomoć: prečice na tastaturi
+pl: Pomoc: skróty klawiszowe
+cs: Nápověda: klávesové zkratky
 
 en: <kbd>Space</kbd>
 de: <kbd>Leertaste</kbd>
@@ -424,6 +508,8 @@ it: <kbd>Spazio</kbd>
 es: <kbd>Espacio</kbd>
 hu: <kbd>Szóköz</kbd>
 sr: <kbd>Razmak</kbd>
+pl: <kbd>Spacja</kbd>
+cs: <kbd>Mezerník</kbd>
 
 en: Play from the bar and step of the cursor, stop
 de: Ab Takt und Schritt des Cursors spielen, stoppen
@@ -432,6 +518,8 @@ it: Suona dalla battuta e dal passo del cursore, ferma
 es: Tocar desde el compás y el paso del cursor, parar
 hu: Lejátszás a kurzor ütemétől és lépésétől, megállítás
 sr: Puštanje od takta i koraka na kojem je kursor, zaustavljanje
+pl: Graj od taktu i kroku, w którym jest kursor, albo zatrzymaj
+cs: Hrát od taktu a kroku, kde je kurzor, nebo zastavit
 
 en: <kbd>Ctrl</kbd> <kbd>Space</kbd>
 de: <kbd>Strg</kbd> <kbd>Leertaste</kbd>
@@ -440,6 +528,8 @@ it: <kbd>Ctrl</kbd> <kbd>Spazio</kbd>
 es: <kbd>Ctrl</kbd> <kbd>Espacio</kbd>
 hu: <kbd>Ctrl</kbd> <kbd>Szóköz</kbd>
 sr: <kbd>Ctrl</kbd> <kbd>Razmak</kbd>
+pl: <kbd>Ctrl</kbd> <kbd>Spacja</kbd>
+cs: <kbd>Ctrl</kbd> <kbd>Mezerník</kbd>
 
 en: Play from the start
 de: Von Anfang an spielen
@@ -448,6 +538,8 @@ it: Suona dall'inizio
 es: Tocar desde el inicio
 hu: Lejátszás az elejétől
 sr: Puštanje od početka
+pl: Graj od początku
+cs: Hrát od začátku
 
 en: <kbd>Shift</kbd> <kbd>Space</kbd>
 de: <kbd>Umschalt</kbd> <kbd>Leertaste</kbd>
@@ -456,6 +548,8 @@ it: <kbd>Maiusc</kbd> <kbd>Spazio</kbd>
 es: <kbd>Mayús</kbd> <kbd>Espacio</kbd>
 hu: <kbd>Shift</kbd> <kbd>Szóköz</kbd>
 sr: <kbd>Shift</kbd> <kbd>Razmak</kbd>
+pl: <kbd>Shift</kbd> <kbd>Spacja</kbd>
+cs: <kbd>Shift</kbd> <kbd>Mezerník</kbd>
 
 en: <kbd>Z</kbd> to <kbd>M</kbd>, <kbd>Q</kbd> to <kbd>P</kbd>
 de: <kbd>Y</kbd> bis <kbd>M</kbd>, <kbd>Q</kbd> bis <kbd>P</kbd>
@@ -464,6 +558,8 @@ it: da <kbd>Z</kbd> a <kbd>M</kbd>, da <kbd>Q</kbd> a <kbd>P</kbd>
 es: de <kbd>Z</kbd> a <kbd>M</kbd>, de <kbd>Q</kbd> a <kbd>P</kbd>
 hu: <kbd>Y</kbd> – <kbd>M</kbd>, <kbd>Q</kbd> – <kbd>P</kbd>
 sr: <kbd>Y</kbd> do <kbd>M</kbd>, <kbd>Q</kbd> do <kbd>P</kbd>
+pl: <kbd>Z</kbd> do <kbd>M</kbd>, <kbd>Q</kbd> do <kbd>P</kbd>
+cs: <kbd>Z</kbd> až <kbd>M</kbd>, <kbd>Q</kbd> až <kbd>P</kbd>
 
 en: Two rows of piano keys (by position, so any keyboard layout works). With Shift: only listen
 de: Zwei Reihen Klaviertasten (nach ihrer Lage, also mit jeder Tastaturbelegung). Mit Umschalt: nur anhören
@@ -472,6 +568,8 @@ it: Due file di tasti del pianoforte (in base alla posizione, quindi con qualsia
 es: Dos filas de teclas de piano (por su posición, así que sirve cualquier teclado). Con Mayús: solo escuchar
 hu: Két sor zongorabillentyű (a helyük számít, ezért bármilyen kiosztással működik). Shifttel: csak meghallgatás
 sr: Dva reda klavirskih dirki (po položaju, pa radi sa svakim rasporedom tastature). Uz Shift: samo slušanje
+pl: Dwa rzędy klawiszy pianina (liczy się położenie, więc działa każdy układ klawiatury). Z klawiszem Shift: tylko odsłuch
+cs: Dvě řady kláves piana (podle polohy, takže funguje každé rozložení klávesnice). Se Shiftem: jen poslech
 
 en: A step
 de: Ein Schritt
@@ -480,6 +578,8 @@ it: Un passo
 es: Un paso
 hu: Egy lépés
 sr: Jedan korak
+pl: Krok
+cs: Krok
 
 en: Note, then the number of the sound: <kbd>C-3 01</kbd>. <kbd>R</kbd> behind it: the note is the root of the bar. <kbd>--- --</kbd> the sound goes on, <kbd>OFF</kbd> silence. Bars, steps and patterns are hexadecimal
 de: Note, dann die Nummer des Klangs: <kbd>C-3 01</kbd>. <kbd>R</kbd> dahinter: Die Note ist der Grundton des Takts. <kbd>--- --</kbd> der Klang läuft weiter, <kbd>OFF</kbd> Stille. Takte, Schritte und Patterns sind hexadezimal. B ist das deutsche H, A# das deutsche B
@@ -488,6 +588,8 @@ it: Nota (C = do, D = re … B = si), poi il numero del suono: <kbd>C-3 01</kbd>
 es: Nota (C = do, D = re … B = si) y luego el número del sonido: <kbd>C-3 01</kbd>. <kbd>R</kbd> detrás: la nota es la fundamental del compás. <kbd>--- --</kbd> el sonido sigue, <kbd>OFF</kbd> silencio. Compases, pasos y patterns están en hexadecimal
 hu: Hangjegy, utána a hang száma: <kbd>C-3 01</kbd>. Mögötte <kbd>R</kbd>: a hangjegy az ütem alaphangja. <kbd>--- --</kbd> a hang tovább szól, <kbd>OFF</kbd> csend. Az ütemek, lépések és patternek száma hexadecimális. A hangok neve angol: a B a magyar H
 sr: Nota, zatim broj zvuka: <kbd>C-3 01</kbd>. <kbd>R</kbd> iza nje: nota je osnovni ton takta. <kbd>--- --</kbd> zvuk traje dalje, <kbd>OFF</kbd> tišina. Taktovi, koraci i paterni su heksadecimalni. Imena nota su engleska: B je naše H
+pl: Nuta, potem numer dźwięku: <kbd>C-3 01</kbd>. <kbd>R</kbd> za nią: nuta jest prymą taktu. <kbd>--- --</kbd> dźwięk trwa dalej, <kbd>OFF</kbd> cisza. Takty, kroki i patterny są szesnastkowe
+cs: Nota, pak číslo zvuku: <kbd>C-3 01</kbd>. <kbd>R</kbd> za ní: nota je základní tón taktu. <kbd>--- --</kbd> zvuk pokračuje, <kbd>OFF</kbd> ticho. Takty, kroky a patterny jsou šestnáctkové
 
 en: <kbd>Enter</kbd>
 de: <kbd>Eingabe</kbd>
@@ -496,6 +598,8 @@ it: <kbd>Invio</kbd>
 es: <kbd>Intro</kbd>
 hu: <kbd>Enter</kbd>
 sr: <kbd>Enter</kbd>
+pl: <kbd>Enter</kbd>
+cs: <kbd>Enter</kbd>
 
 en: Bass: the bass note of this bar. Lead: the selected chord, or the last note again
 de: Bass: der Grundton dieses Takts. Lead: der gewählte Akkord oder noch einmal die letzte Note
@@ -504,6 +608,8 @@ it: Basso: la nota di basso di questa battuta. Lead: l'accordo scelto o di nuovo
 es: Bajo: la nota de bajo de este compás. Lead: el acorde elegido o de nuevo la última nota
 hu: Basszus: az ütem basszushangja. Lead: a kiválasztott akkord, vagy újra az utolsó hangjegy
 sr: Bas: bas nota ovog takta. Lead: izabrani akord ili ponovo poslednja nota
+pl: Bas: nuta basowa tego taktu. Lead: wybrany akord albo ponownie ostatnia nuta
+cs: Bas: basová nota tohoto taktu. Lead: vybraný akord, nebo znovu poslední nota
 
 en: Silence. In the drum column 1 to 9 are the sounds and 0 is silence
 de: Stille. In der Drum-Spalte sind 1 bis 9 die Klänge und 0 ist Stille
@@ -512,6 +618,8 @@ it: Silenzio. Nella colonna delle percussioni da 1 a 9 sono i suoni e 0 è il si
 es: Silencio. En la columna de percusión, del 1 al 9 son los sonidos y 0 es silencio
 hu: Csend. A dob oszlopában 1–9 a hangok, 0 a csend
 sr: Tišina. U koloni za bubnjeve 1 do 9 su zvuci, a 0 je tišina
+pl: Cisza. W kolumnie perkusji 1 do 9 to dźwięki, a 0 to cisza
+cs: Ticho. Ve sloupci bicích jsou 1 až 9 zvuky a 0 je ticho
 
 en: <kbd>Delete</kbd>
 de: <kbd>Entf</kbd>
@@ -520,6 +628,8 @@ it: <kbd>Canc</kbd>
 es: <kbd>Supr</kbd>
 hu: <kbd>Delete</kbd>
 sr: <kbd>Delete</kbd>
+pl: <kbd>Delete</kbd>
+cs: <kbd>Delete</kbd>
 
 en: Clear the step: the sound goes on
 de: Schritt leeren: Der Klang läuft weiter
@@ -528,6 +638,8 @@ it: Svuota il passo: il suono continua
 es: Vaciar el paso: el sonido sigue
 hu: Lépés törlése: a hang tovább szól
 sr: Briše korak: zvuk traje dalje
+pl: Czyści krok: dźwięk trwa dalej
+cs: Vymaže krok: zvuk pokračuje
 
 en: Arrows, <kbd>Page up</kbd> <kbd>Page down</kbd>
 de: Pfeile, <kbd>Bild auf</kbd> <kbd>Bild ab</kbd>
@@ -536,6 +648,8 @@ it: Frecce, <kbd>Pag su</kbd> <kbd>Pag giù</kbd>
 es: Flechas, <kbd>Re Pág</kbd> <kbd>Av Pág</kbd>
 hu: Nyilak, <kbd>Page Up</kbd> <kbd>Page Down</kbd>
 sr: Strelice, <kbd>Page Up</kbd> <kbd>Page Down</kbd>
+pl: Strzałki, <kbd>Page up</kbd> <kbd>Page down</kbd>
+cs: Šipky, <kbd>Page up</kbd> <kbd>Page down</kbd>
 
 en: Move in the pattern, change the bar
 de: Im Pattern bewegen, Takt wechseln
@@ -544,6 +658,8 @@ it: Muoversi nel pattern, cambiare battuta
 es: Moverse por el pattern, cambiar de compás
 hu: Mozgás a patternben, ütemváltás
 sr: Kretanje kroz patern, promena takta
+pl: Ruch w patternie, zmiana taktu
+cs: Pohyb v patternu, změna taktu
 
 en: <kbd>-</kbd> <kbd>=</kbd>
 de: <kbd>ß</kbd> <kbd>´</kbd>
@@ -552,6 +668,8 @@ it: <kbd>'</kbd> <kbd>ì</kbd>
 es: <kbd>'</kbd> <kbd>¡</kbd>
 hu: <kbd>Ü</kbd> <kbd>Ó</kbd>
 sr: <kbd>'</kbd> <kbd>+</kbd>
+pl: <kbd>-</kbd> <kbd>=</kbd>
+cs: <kbd>-</kbd> <kbd>=</kbd>
 
 en: Octave down, up (the two keys left of Backspace)
 de: Oktave tiefer, höher (die zwei Tasten links neben der Rücktaste)
@@ -560,6 +678,8 @@ it: Ottava giù, su (i due tasti a sinistra di Backspace)
 es: Octava abajo, arriba (las dos teclas a la izquierda de Retroceso)
 hu: Oktáv le, fel (a Backspace bal oldalán lévő két billentyű)
 sr: Oktava niže, više (dva tastera levo od Backspace)
+pl: Oktawa w dół, w górę (dwa klawisze na lewo od Backspace)
+cs: Oktáva dolů, nahoru (dvě klávesy vlevo od Backspace)
 
 en: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
 de: <kbd>Strg</kbd> <kbd>C</kbd>, <kbd>Strg</kbd> <kbd>V</kbd>
@@ -568,6 +688,8 @@ it: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
 es: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
 hu: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
 sr: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+pl: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
+cs: <kbd>Ctrl</kbd> <kbd>C</kbd>, <kbd>Ctrl</kbd> <kbd>V</kbd>
 
 en: Copy and paste the pattern of this channel
 de: Pattern dieses Kanals kopieren und einfügen
@@ -576,6 +698,8 @@ it: Copia e incolla il pattern di questo canale
 es: Copiar y pegar el pattern de este canal
 hu: A csatorna patternjének másolása és beillesztése
 sr: Kopiranje i lepljenje paterna ovog kanala
+pl: Kopiuj i wklej pattern tego kanału
+cs: Kopírovat a vložit pattern tohoto kanálu
 
 en: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
 de: <kbd>Strg</kbd> <kbd>Z</kbd>, <kbd>Strg</kbd> <kbd>Y</kbd>
@@ -584,6 +708,8 @@ it: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
 es: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
 hu: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
 sr: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+pl: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
+cs: <kbd>Ctrl</kbd> <kbd>Z</kbd>, <kbd>Ctrl</kbd> <kbd>Y</kbd>
 
 en: Undo, redo
 de: Rückgängig, wiederholen
@@ -592,6 +718,8 @@ it: Annulla, ripristina
 es: Deshacer, rehacer
 hu: Visszavonás, újra
 sr: Poništi, ponovi
+pl: Cofnij, ponów
+cs: Zpět, znovu
 
 en: Every function is explained in <a href="manual.html" target="_blank">manual.html</a>, in the folder of the tracker.
 de: Jede Funktion ist in <a href="manual.html" target="_blank">manual.html</a> erklärt (auf Englisch), im Ordner des Trackers.
@@ -600,6 +728,8 @@ it: Ogni funzione è spiegata in <a href="manual.html" target="_blank">manual.ht
 es: Cada función se explica en <a href="manual.html" target="_blank">manual.html</a> (en inglés), en la carpeta del tracker.
 hu: Minden funkció leírása (angolul) itt van: <a href="manual.html" target="_blank">manual.html</a>, a tracker mappájában.
 sr: Sve funkcije su objašnjene u <a href="manual.html" target="_blank">manual.html</a> (na engleskom), u folderu trekera.
+pl: Każda funkcja jest opisana po angielsku w <a href="manual.html" target="_blank">manual.html</a>, w folderze trackera.
+cs: Každá funkce je vysvětlena anglicky v <a href="manual.html" target="_blank">manual.html</a>, ve složce trackeru.
 
 en: Something failed: {0}
 de: Etwas ist schiefgegangen: {0}
@@ -608,6 +738,8 @@ it: Qualcosa non ha funzionato: {0}
 es: Algo ha fallado: {0}
 hu: Hiba történt: {0}
 sr: Nešto nije uspelo: {0}
+pl: Coś poszło nie tak: {0}
+cs: Něco se nepovedlo: {0}
 
 en: Kick and bass
 de: Kick und Bass
@@ -616,6 +748,8 @@ it: Kick e basso
 es: Kick y bajo
 hu: Kick és basszus
 sr: Kick i bas
+pl: Stopa i bas
+cs: Kopák a bas
 
 en: Lead
 de: Lead
@@ -624,6 +758,8 @@ it: Lead
 es: Lead
 hu: Lead
 sr: Lead
+pl: Lead
+cs: Lead
 
 en: Drums
 de: Drums
@@ -632,6 +768,8 @@ it: Batteria
 es: Batería
 hu: Dobok
 sr: Bubnjevi
+pl: Perkusja
+cs: Bicí
 
 en: Bar
 de: Takt
@@ -640,6 +778,8 @@ it: Batt.
 es: Comp.
 hu: Ütem
 sr: Takt
+pl: Takt
+cs: Takt
 
 en: Bass
 de: Bass
@@ -648,6 +788,8 @@ it: Basso
 es: Bajo
 hu: Bass
 sr: Bas
+pl: Bas
+cs: Bas
 
 en: Root
 de: Grundton
@@ -656,6 +798,8 @@ it: Fond.
 es: Fund.
 hu: Alap
 sr: Osnova
+pl: Pryma
+cs: Základní tón
 
 en: POKEY 4: digi, 4 bit
 de: POKEY 4: Digi, 4 Bit
@@ -664,6 +808,8 @@ it: POKEY 4: digi, 4 bit
 es: POKEY 4: digi, 4 bits
 hu: POKEY 4: digi, 4 bit
 sr: POKEY 4: digi, 4 bita
+pl: POKEY 4: sample, 4 bity
+cs: POKEY 4: samply, 4 bity
 
 en: POKEY 1+2: one 16 bit voice
 de: POKEY 1+2: eine Stimme, 16 Bit
@@ -672,6 +818,8 @@ it: POKEY 1+2: una voce a 16 bit
 es: POKEY 1+2: una voz de 16 bits
 hu: POKEY 1+2: egy 16 bites szólam
 sr: POKEY 1+2: jedan 16-bitni glas
+pl: POKEY 1+2: głos 16-bitowy
+cs: POKEY 1+2: jeden 16bitový hlas
 
 en: POKEY 3: noise or tone
 de: POKEY 3: Rauschen oder Ton
@@ -680,6 +828,8 @@ it: POKEY 3: rumore o tono
 es: POKEY 3: ruido o tono
 hu: POKEY 3: zaj vagy hang
 sr: POKEY 3: šum ili ton
+pl: POKEY 3: szum lub ton
+cs: POKEY 3: šum nebo tón
 
 en: Chrome has not started the sound output ({0}). Check the sound device and the sound setting of this page.
 de: Chrome hat die Tonausgabe nicht gestartet ({0}). Prüfe das Audiogerät und die Toneinstellung dieser Seite.
@@ -688,6 +838,8 @@ it: Chrome non ha avviato l'uscita audio ({0}). Controlla il dispositivo audio e
 es: Chrome no ha iniciado la salida de sonido ({0}). Revisa el dispositivo de audio y el ajuste de sonido de esta página.
 hu: A Chrome nem indította el a hangkimenetet ({0}). Ellenőrizd a hangeszközt és az oldal hangbeállítását.
 sr: Chrome nije pokrenuo izlaz zvuka ({0}). Proveri zvučni uređaj i podešavanje zvuka za ovu stranicu.
+pl: Chrome nie uruchomił wyjścia dźwięku ({0}). Sprawdź urządzenie dźwiękowe i ustawienie dźwięku tej strony.
+cs: Chrome nespustil zvukový výstup ({0}). Zkontrolujte zvukové zařízení a nastavení zvuku této stránky.
 
 en: Song {0} of {1}: {2}
 de: Song {0} von {1}: {2}
@@ -696,6 +848,8 @@ it: Brano {0} di {1}: {2}
 es: Canción {0} de {1}: {2}
 hu: Dal: {0} / {1}: {2}
 sr: Pesma {0} od {1}: {2}
+pl: Utwór {0} z {1}: {2}
+cs: Skladba {0} z {1}: {2}
 
 en: Bar {0}, {1} pattern, hexadecimal
 de: Takt {0}, Pattern {1}, hexadezimal
@@ -704,6 +858,8 @@ it: Battuta {0}, pattern {1}, esadecimale
 es: Compás {0}, pattern {1}, hexadecimal
 hu: {0}. ütem, {1} patternje, hexadecimális
 sr: Takt {0}, patern: {1}, heksadecimalno
+pl: Takt {0}, pattern {1}, szesnastkowo
+cs: Takt {0}, pattern {1}, šestnáctkově
 
 en: Bar {0}, root
 de: Takt {0}, Grundton
@@ -712,6 +868,8 @@ it: Battuta {0}, fondamentale
 es: Compás {0}, fundamental
 hu: {0}. ütem, alaphang
 sr: Takt {0}, osnovni ton
+pl: Takt {0}, pryma
+cs: Takt {0}, základní tón
 
 en: Bar {0} of {1}
 de: Takt {0} von {1}
@@ -720,6 +878,8 @@ it: Battuta {0} di {1}
 es: Compás {0} de {1}
 hu: {0}. ütem, összesen {1}
 sr: Takt {0} od {1}
+pl: Takt {0} z {1}
+cs: Takt {0} z {1}
 
 en: Write a hexadecimal number like 0A.
 de: Schreibe eine hexadezimale Zahl wie 0A.
@@ -728,6 +888,8 @@ it: Scrivi un numero esadecimale come 0A.
 es: Escribe un número hexadecimal como 0A.
 hu: Írj be egy hexadecimális számot, például 0A.
 sr: Upiši heksadecimalni broj, na primer 0A.
+pl: Wpisz liczbę szesnastkową, np. 0A.
+cs: Napište šestnáctkové číslo, např. 0A.
 
 en: Empty: the sound goes on
 de: Leer: Der Klang läuft weiter
@@ -736,6 +898,8 @@ it: Vuoto: il suono continua
 es: Vacío: el sonido sigue
 hu: Üres: a hang tovább szól
 sr: Prazno: zvuk traje dalje
+pl: Pusto: dźwięk trwa dalej
+cs: Prázdné: zvuk pokračuje
 
 en: Silence
 de: Stille
@@ -744,6 +908,8 @@ it: Silenzio
 es: Silencio
 hu: Csend
 sr: Tišina
+pl: Cisza
+cs: Ticho
 
 en: {0}, 1 cent too low
 de: {0}, 1 Cent zu tief
@@ -752,6 +918,8 @@ it: {0}, 1 cent troppo basso
 es: {0}, 1 cent demasiado bajo
 hu: {0}, 1 centtel mélyebb
 sr: {0}, 1 cent prenisko
+pl: {0}, o 1 cent za nisko
+cs: {0}, o 1 cent níže
 
 en: {0}, 1 cent too high
 de: {0}, 1 Cent zu hoch
@@ -760,6 +928,8 @@ it: {0}, 1 cent troppo alto
 es: {0}, 1 cent demasiado alto
 hu: {0}, 1 centtel magasabb
 sr: {0}, 1 cent previsoko
+pl: {0}, o 1 cent za wysoko
+cs: {0}, o 1 cent výše
 
 en: {0}, {1} cents too low
 de: {0}, {1} Cent zu tief
@@ -768,6 +938,8 @@ it: {0}, {1} cent troppo basso
 es: {0}, {1} cents demasiado bajo
 hu: {0}, {1} centtel mélyebb
 sr: {0}, {1} centi prenisko
+pl: {0}, za nisko, centy: {1}
+cs: {0}, příliš nízko, centy: {1}
 
 en: {0}, {1} cents too high
 de: {0}, {1} Cent zu hoch
@@ -776,6 +948,8 @@ it: {0}, {1} cent troppo alto
 es: {0}, {1} cents demasiado alto
 hu: {0}, {1} centtel magasabb
 sr: {0}, {1} centi previsoko
+pl: {0}, za wysoko, centy: {1}
+cs: {0}, příliš vysoko, centy: {1}
 
 en: {0}, root of the bar
 de: {0}, Grundton des Takts
@@ -784,6 +958,8 @@ it: {0}, fondamentale della battuta
 es: {0}, fundamental del compás
 hu: {0}, az ütem alaphangja
 sr: {0}, osnovni ton takta
+pl: {0}, pryma taktu
+cs: {0}, základní tón taktu
 
 en: {0}, chord {1}
 de: {0}, Akkord {1}
@@ -792,6 +968,8 @@ it: {0}, accordo {1}
 es: {0}, acorde {1}
 hu: {0}, akkord: {1}
 sr: {0}, akord {1}
+pl: {0}, akord {1}
+cs: {0}, akord {1}
 
 en: only in this bar
 de: nur in diesem Takt
@@ -800,6 +978,8 @@ it: solo in questa battuta
 es: solo en este compás
 hu: csak ebben az ütemben
 sr: samo u ovom taktu
+pl: tylko w tym takcie
+cs: jen v tomto taktu
 
 en: in {0} bars
 de: in {0} Takten
@@ -808,6 +988,8 @@ it: in {0} battute
 es: en {0} compases
 hu: {0} ütemben
 sr: broj taktova: {0}
+pl: liczba taktów: {0}
+cs: počet taktů: {0}
 
 en: New
 de: Neu
@@ -816,6 +998,8 @@ it: Nuovo
 es: Nuevo
 hu: Új
 sr: Novi
+pl: Nowy
+cs: Nový
 
 en: Copy
 de: Kopie
@@ -824,6 +1008,8 @@ it: Copia
 es: Copiar
 hu: Másolat
 sr: Kopija
+pl: Kopiuj
+cs: Kopie
 
 en: Mute
 de: Stumm
@@ -832,6 +1018,8 @@ it: Muto
 es: Silenciar
 hu: Néma
 sr: Utišaj
+pl: Wycisz
+cs: Ztlumit
 
 en: Give this bar an empty pattern
 de: Diesem Takt ein leeres Pattern geben
@@ -840,6 +1028,8 @@ it: Assegna a questa battuta un pattern vuoto
 es: Dar a este compás un pattern vacío
 hu: Üres patternt ad ennek az ütemnek
 sr: Daje ovom taktu prazan patern
+pl: Daje temu taktowi pusty pattern
+cs: Dá tomuto taktu prázdný pattern
 
 en: Give this bar its own copy of the pattern
 de: Diesem Takt eine eigene Kopie des Patterns geben
@@ -848,6 +1038,8 @@ it: Assegna a questa battuta una sua copia del pattern
 es: Dar a este compás su propia copia del pattern
 hu: Saját másolatot ad a patternről ennek az ütemnek
 sr: Daje ovom taktu sopstvenu kopiju paterna
+pl: Daje temu taktowi własną kopię patternu
+cs: Dá tomuto taktu vlastní kopii patternu
 
 en: Silent in the tracker and in the .wav export; the other exports always have all channels
 de: Stumm im Tracker und im .wav-Export; die anderen Exporte haben immer alle Kanäle
@@ -856,6 +1048,8 @@ it: Muto nel tracker e nell'esportazione .wav; le altre esportazioni hanno sempr
 es: En silencio en el tracker y en la exportación .wav; las demás exportaciones llevan siempre todos los canales
 hu: Néma a trackerben és a .wav exportban; a többi exportban mindig minden csatorna benne van
 sr: Bez zvuka u trekeru i u .wav izvozu; ostali izvozi uvek imaju sve kanale
+pl: Wyciszony w trackerze i w eksporcie .wav; pozostałe eksporty zawsze mają wszystkie kanały
+cs: Ztlumený v trackeru a v exportu .wav; ostatní exporty mají vždy všechny kanály
 
 en: Master volume of the channel, also in the exports. 15 = as drawn. Lower: every sound is scaled down and never gets louder than this
 de: Gesamtlautstärke des Kanals, auch in den Exporten. 15 = wie gezeichnet. Kleiner: Jeder Klang wird leiser und nie lauter als dieser Wert
@@ -864,6 +1058,8 @@ it: Volume generale del canale, anche nelle esportazioni. 15 = come disegnato. P
 es: Volumen general del canal, también en las exportaciones. 15 = como está dibujado. Más bajo: cada sonido se reduce y nunca supera este valor
 hu: A csatorna fő hangereje, az exportokban is. 15 = ahogy rajzolva van. Kisebb érték: minden hang arányosan halkabb, és soha nem lesz ennél hangosabb
 sr: Glavna jačina kanala, važi i za izvoz. 15 = kako je nacrtano. Manje: svaki zvuk je srazmerno tiši i nikad nije glasniji od ovoga
+pl: Główna głośność kanału, także w eksportach. 15 = jak narysowano. Mniej: każdy dźwięk jest ściszany i nigdy nie jest głośniejszy niż ta wartość
+cs: Hlavní hlasitost kanálu, i v exportech. 15 = jak je nakresleno. Méně: každý zvuk se zeslabí a nikdy není hlasitější než tato hodnota
 
 en: Master volume, {0}
 de: Gesamtlautstärke, {0}
@@ -872,6 +1068,8 @@ it: Volume generale, {0}
 es: Volumen general, {0}
 hu: Fő hangerő, {0}
 sr: Glavna jačina, {0}
+pl: Główna głośność, {0}
+cs: Hlavní hlasitost, {0}
 
 en: There are already 256 patterns.
 de: Es gibt schon 256 Patterns.
@@ -880,6 +1078,8 @@ it: Ci sono già 256 pattern.
 es: Ya hay 256 patterns.
 hu: Már 256 pattern van.
 sr: Već ima 256 paterna.
+pl: Jest już 256 patternów.
+cs: Patternů už je 256.
 
 en: Make a chord first: open the Notes tab.
 de: Lege zuerst einen Akkord an: Öffne den Reiter „Grundtöne und Akkorde“.
@@ -888,6 +1088,8 @@ it: Crea prima un accordo: apri la scheda "Fondamentali e accordi".
 es: Crea primero un acorde: abre la pestaña «Fundamentales y acordes».
 hu: Előbb készíts egy akkordot: nyisd meg a Hangjegyek fület.
 sr: Prvo napravi akord: otvori karticu Note.
+pl: Najpierw utwórz akord: otwórz kartę Prymy i akordy.
+cs: Nejprve vytvořte akord: otevřete kartu Základní tóny a akordy.
 
 en: Low pitch
 de: Tiefe Tonhöhe
@@ -896,6 +1098,8 @@ it: Altezza bassa
 es: Tono grave
 hu: Alsó hangmagasság
 sr: Donja visina tona
+pl: Niski ton
+cs: Nízký tón
 
 en: Pitch drop
 de: Tonhöhenfall
@@ -904,6 +1108,8 @@ it: Caduta di altezza
 es: Caída de tono
 hu: Hangmagasság esése
 sr: Pad visine tona
+pl: Spadek tonu
+cs: Pokles tónu
 
 en: Drop speed
 de: Falltempo
@@ -912,6 +1118,8 @@ it: Velocità caduta
 es: Velocidad de caída
 hu: Esés sebessége
 sr: Brzina pada
+pl: Szybkość spadku
+cs: Rychlost poklesu
 
 en: Fade speed
 de: Ausklingtempo
@@ -920,6 +1128,8 @@ it: Velocità sfumatura
 es: Velocidad de apagado
 hu: Elhalkulás sebessége
 sr: Brzina utišavanja
+pl: Szybkość zanikania
+cs: Rychlost doznívání
 
 en: Noise
 de: Rauschen
@@ -928,6 +1138,8 @@ it: Rumore
 es: Ruido
 hu: Zaj
 sr: Šum
+pl: Szum
+cs: Šum
 
 en: Noise fade
 de: Rauschen ausblenden
@@ -936,6 +1148,8 @@ it: Sfumatura rumore
 es: Apagado del ruido
 hu: Zaj elhalkulása
 sr: Utišavanje šuma
+pl: Zanikanie szumu
+cs: Doznívání šumu
 
 en: Volume
 de: Lautstärke
@@ -944,6 +1158,8 @@ it: Volume
 es: Volumen
 hu: Hangerő
 sr: Jačina
+pl: Głośność
+cs: Hlasitost
 
 en: Drive
 de: Übersteuerung
@@ -952,6 +1168,8 @@ it: Saturazione
 es: Saturación
 hu: Torzítás
 sr: Pobuda
+pl: Przester
+cs: Přebuzení
 
 en: Length in frames
 de: Länge in Frames
@@ -960,6 +1178,8 @@ it: Durata in frame
 es: Duración en cuadros
 hu: Hossz képkockában
 sr: Dužina u frejmovima
+pl: Długość w ramkach
+cs: Délka ve snímcích
 
 en: Saw
 de: Sägezahn
@@ -968,6 +1188,8 @@ it: Dente di sega
 es: Diente de sierra
 hu: Fűrész
 sr: Testera
+pl: Piła
+cs: Pila
 
 en: Square
 de: Rechteck
@@ -976,6 +1198,8 @@ it: Onda quadra
 es: Cuadrada
 hu: Négyszög
 sr: Četvrtka
+pl: Prostokąt
+cs: Obdélník
 
 en: Square width
 de: Rechteckbreite
@@ -984,6 +1208,8 @@ it: Ampiezza quadra
 es: Ancho de cuadrada
 hu: Négyszög szélessége
 sr: Širina četvrtke
+pl: Szerokość prostokąta
+cs: Šířka obdélníku
 
 en: Sine
 de: Sinus
@@ -992,6 +1218,8 @@ it: Sinusoide
 es: Seno
 hu: Szinusz
 sr: Sinus
+pl: Sinus
+cs: Sinus
 
 en: Filter low
 de: Filter unten
@@ -1000,6 +1228,8 @@ it: Filtro basso
 es: Filtro grave
 hu: Szűrő alja
 sr: Donja granica filtera
+pl: Filtr, dolna granica
+cs: Filtr, dolní mez
 
 en: Filter opens by
 de: Filter öffnet um
@@ -1008,6 +1238,8 @@ it: Apertura filtro
 es: Apertura del filtro
 hu: Szűrő nyitása
 sr: Otvaranje filtera
+pl: Otwarcie filtra o
+cs: Otevření filtru o
 
 en: Filter speed
 de: Filtertempo
@@ -1016,6 +1248,8 @@ it: Velocità filtro
 es: Velocidad del filtro
 hu: Szűrő sebessége
 sr: Brzina filtera
+pl: Szybkość filtra
+cs: Rychlost filtru
 
 en: Resonance
 de: Resonanz
@@ -1024,6 +1258,8 @@ it: Risonanza
 es: Resonancia
 hu: Rezonancia
 sr: Rezonanca
+pl: Rezonans
+cs: Rezonance
 
 en: Pitch bend
 de: Tonhöhenbiegung
@@ -1032,6 +1268,8 @@ it: Pitch bend
 es: Pitch bend
 hu: Hajlítás
 sr: Savijanje tona
+pl: Podciągnięcie tonu
+cs: Ohnutí tónu
 
 en: Bend speed
 de: Biegetempo
@@ -1040,6 +1278,8 @@ it: Velocità bend
 es: Velocidad del bend
 hu: Hajlítás sebessége
 sr: Brzina savijanja
+pl: Szybkość podciągnięcia
+cs: Rychlost ohnutí
 
 en: Attack speed
 de: Attack-Tempo
@@ -1048,6 +1288,8 @@ it: Velocità attacco
 es: Velocidad de ataque
 hu: Felfutás sebessége
 sr: Brzina napada
+pl: Szybkość ataku
+cs: Rychlost náběhu
 
 en: Rhythm
 de: Rhythmus
@@ -1056,6 +1298,8 @@ it: Ritmo
 es: Ritmo
 hu: Ritmus
 sr: Ritam
+pl: Rytm
+cs: Rytmus
 
 en: One note
 de: Eine Note
@@ -1064,6 +1308,8 @@ it: Una nota
 es: Una nota
 hu: Egy hang
 sr: Jedna nota
+pl: Jedna nuta
+cs: Jedna nota
 
 en: Between the kicks
 de: Zwischen den Kicks
@@ -1072,6 +1318,8 @@ it: Tra i kick
 es: Entre los kicks
 hu: A kickek között
 sr: Između kickova
+pl: Między stopami
+cs: Mezi kopáky
 
 en: Three notes
 de: Drei Noten
@@ -1080,6 +1328,8 @@ it: Tre note
 es: Tres notas
 hu: Három hang
 sr: Tri note
+pl: Trzy nuty
+cs: Tři noty
 
 en: Pad
 de: Pad
@@ -1088,6 +1338,8 @@ it: Pad
 es: Pad
 hu: Pad
 sr: Pad
+pl: Pad
+cs: Pad
 
 en: None
 de: Keins
@@ -1096,6 +1348,8 @@ it: Nessuno
 es: Ninguno
 hu: Nincs
 sr: Nema
+pl: Brak
+cs: Žádný
 
 en: Chopped
 de: Zerhackt
@@ -1104,6 +1358,8 @@ it: Spezzato
 es: Cortado
 hu: Szaggatott
 sr: Iseckan
+pl: Cięty
+cs: Sekaný
 
 en: Swelling
 de: Anschwellend
@@ -1112,6 +1368,8 @@ it: Crescente
 es: Creciente
 hu: Erősödő
 sr: Rastući
+pl: Narastający
+cs: Narůstající
 
 en: Opens and fades
 de: Öffnet und verklingt
@@ -1120,6 +1378,8 @@ it: Si apre e sfuma
 es: Se abre y se apaga
 hu: Nyílik és elhalkul
 sr: Otvara se i nestaje
+pl: Otwiera się i zanika
+cs: Otevře se a dozní
 
 en: Pad volume
 de: Pad-Lautstärke
@@ -1128,6 +1388,8 @@ it: Volume pad
 es: Volumen del pad
 hu: Pad hangereje
 sr: Jačina pada
+pl: Głośność padu
+cs: Hlasitost padu
 
 en: Pad detune
 de: Pad-Verstimmung
@@ -1136,6 +1398,8 @@ it: Scordatura pad
 es: Desafinación del pad
 hu: Pad elhangolása
 sr: Raštimanost pada
+pl: Rozstrojenie padu
+cs: Rozladění padu
 
 en: Strings
 de: Saiten
@@ -1144,6 +1408,8 @@ it: Corde
 es: Cuerdas
 hu: Húrok
 sr: Žice
+pl: Struny
+cs: Struny
 
 en: Power chord
 de: Powerchord
@@ -1152,6 +1418,8 @@ it: Power chord
 es: Power chord
 hu: Powerakkord
 sr: Power akord
+pl: Power chord
+cs: Power chord
 
 en: Octave
 de: Oktave
@@ -1160,6 +1428,8 @@ it: Ottava
 es: Octava
 hu: Oktáv
 sr: Oktava
+pl: Oktawa
+cs: Oktáva
 
 en: One string
 de: Eine Saite
@@ -1168,6 +1438,8 @@ it: Una corda
 es: Una cuerda
 hu: Egy húr
 sr: Jedna žica
+pl: Jedna struna
+cs: Jedna struna
 
 en: Distortion
 de: Verzerrung
@@ -1176,6 +1448,8 @@ it: Distorsione
 es: Distorsión
 hu: Torzítás
 sr: Distorzija
+pl: Przesterowanie
+cs: Zkreslení
 
 en: Loudspeaker
 de: Lautsprecher
@@ -1184,6 +1458,8 @@ it: Altoparlante
 es: Altavoz
 hu: Hangszóró
 sr: Zvučnik
+pl: Głośnik
+cs: Reproduktor
 
 en: Muted by hand
 de: Mit Hand gedämpft
@@ -1192,6 +1468,8 @@ it: Smorzato a mano
 es: Apagado con la mano
 hu: Kézzel tompítva
 sr: Prigušeno rukom
+pl: Tłumienie dłonią
+cs: Tlumení dlaní
 
 en: Pick noise
 de: Plektrumgeräusch
@@ -1200,6 +1478,8 @@ it: Rumore del plettro
 es: Ruido de la púa
 hu: Pengetés zaja
 sr: Šum trzalice
+pl: Szum kostki
+cs: Šum trsátka
 
 en: Slide in, half tones
 de: Einrutschen, Halbtöne
@@ -1208,6 +1488,8 @@ it: Slide iniziale, semitoni
 es: Slide inicial, semitonos
 hu: Becsúszás, félhang
 sr: Klizanje na početku, polustepeni
+pl: Wślizg, półtony
+cs: Nájezd, půltóny
 
 en: Kick mixed in
 de: Kick beigemischt
@@ -1216,6 +1498,8 @@ it: Kick aggiunto
 es: Kick mezclado
 hu: Belekevert kick
 sr: Umešan kick
+pl: Domieszka stopy
+cs: Přimíchaný kopák
 
 en: Start in frames
 de: Start in Frames
@@ -1224,6 +1508,8 @@ it: Inizio in frame
 es: Inicio en cuadros
 hu: Kezdet képkockában
 sr: Početak u frejmovima
+pl: Początek w ramkach
+cs: Začátek ve snímcích
 
 en: Speed and pitch
 de: Tempo und Tonhöhe
@@ -1232,6 +1518,8 @@ it: Velocità e altezza
 es: Velocidad y tono
 hu: Sebesség és magasság
 sr: Brzina i visina
+pl: Szybkość i wysokość
+cs: Rychlost a výška
 
 en: Brightness
 de: Helligkeit
@@ -1240,6 +1528,8 @@ it: Brillantezza
 es: Brillo
 hu: Fényesség
 sr: Svetlina
+pl: Jasność
+cs: Jas
 
 en: Roots and chords
 de: Grundtöne und Akkorde
@@ -1248,6 +1538,8 @@ it: Fondamentali e accordi
 es: Fundamentales y acordes
 hu: Alaphangok és akkordok
 sr: Osnovni tonovi i akordi
+pl: Prymy i akordy
+cs: Základní tóny a akordy
 
 en: Volume of the note
 de: Lautstärke der Note
@@ -1256,6 +1548,8 @@ it: Volume della nota
 es: Volumen de la nota
 hu: A hangjegy hangereje
 sr: Jačina note
+pl: Głośność nuty
+cs: Hlasitost noty
 
 en: Samples of this sound
 de: Samples dieses Klangs
@@ -1264,6 +1558,8 @@ it: Campioni di questo suono
 es: Muestras de este sonido
 hu: A hang hangmintái
 sr: Semplovi ovog zvuka
+pl: Sample tego dźwięku
+cs: Samply tohoto zvuku
 
 en: Takes {0} of the 256 frames of samples.
 de: Belegt {0} der 256 Sample-Frames.
@@ -1272,6 +1568,8 @@ it: Occupa {0} dei 256 frame di campioni.
 es: Ocupa {0} de los 256 cuadros de muestras.
 hu: {0} képkockát foglal a 256-ból.
 sr: Zauzima {0} od 256 frejmova za semplove.
+pl: Zajmuje {0} z 256 ramek sampli.
+cs: Zabírá {0} z 256 snímků samplů.
 
 en: Not used in the song.
 de: Wird im Song nicht benutzt.
@@ -1280,6 +1578,8 @@ it: Non usato nel brano.
 es: No se usa en la canción.
 hu: A dal nem használja.
 sr: Ne koristi se u pesmi.
+pl: Nieużywany w utworze.
+cs: Ve skladbě se nepoužívá.
 
 en: Name of the sound
 de: Name des Klangs
@@ -1288,6 +1588,8 @@ it: Nome del suono
 es: Nombre del sonido
 hu: A hang neve
 sr: Ime zvuka
+pl: Nazwa dźwięku
+cs: Název zvuku
 
 en: Name of the instrument
 de: Name des Instruments
@@ -1296,6 +1598,8 @@ it: Nome dello strumento
 es: Nombre del instrumento
 hu: A hangszer neve
 sr: Ime instrumenta
+pl: Nazwa instrumentu
+cs: Název nástroje
 
 en: Listen
 de: Anhören
@@ -1304,6 +1608,8 @@ it: Ascolta
 es: Escuchar
 hu: Meghallgatás
 sr: Poslušaj
+pl: Posłuchaj
+cs: Poslech
 
 en: Delete
 de: Löschen
@@ -1312,6 +1618,8 @@ it: Elimina
 es: Borrar
 hu: Törlés
 sr: Obriši
+pl: Usuń
+cs: Smazat
 
 en: New bass
 de: Neuer Bass
@@ -1320,6 +1628,8 @@ it: Nuovo basso
 es: Bajo nuevo
 hu: Új basszus
 sr: Novi bas
+pl: Nowy bas
+cs: Nový bas
 
 en: New kick
 de: Neue Kick
@@ -1328,6 +1638,8 @@ it: Nuovo kick
 es: Kick nuevo
 hu: Új kick
 sr: Novi kick
+pl: Nowa stopa
+cs: Nový kopák
 
 en: New guitar
 de: Neue Gitarre
@@ -1336,6 +1648,8 @@ it: Nuova chitarra
 es: Guitarra nueva
 hu: Új gitár
 sr: Nova gitara
+pl: Nowa gitara
+cs: Nová kytara
 
 en: New muted guitar
 de: Neue gedämpfte Gitarre
@@ -1344,6 +1658,8 @@ it: Nuova chitarra smorzata
 es: Guitarra apagada nueva
 hu: Új tompított gitár
 sr: Nova prigušena gitara
+pl: Nowa tłumiona gitara
+cs: Nová tlumená kytara
 
 en: A palm mute: short and dull
 de: Mit dem Handballen gedämpft: kurz und dumpf
@@ -1352,6 +1668,8 @@ it: Palm mute: breve e sordo
 es: Palm mute: corto y sordo
 hu: Tenyérrel tompítva: rövid és fojtott
 sr: Prigušeno dlanom: kratko i muklo
+pl: Palm mute: krótko i głucho
+cs: Palm mute: krátce a tupě
 
 en: Load WAV
 de: WAV laden
@@ -1360,6 +1678,8 @@ it: Carica WAV
 es: Cargar WAV
 hu: WAV betöltése
 sr: Učitaj WAV
+pl: Wczytaj WAV
+cs: Načíst WAV
 
 en: A voice or another short recording, up to 1.3 seconds are kept
 de: Eine Stimme oder eine andere kurze Aufnahme, bis zu 1,3 Sekunden bleiben erhalten
@@ -1368,6 +1688,8 @@ it: Una voce o un'altra breve registrazione; si conservano al massimo 1,3 second
 es: Una voz u otra grabación corta; se conservan como máximo 1,3 segundos
 hu: Beszéd vagy más rövid felvétel, legfeljebb 1,3 másodperc marad meg
 sr: Glas ili drugi kratak snimak, čuva se najviše 1,3 sekunde
+pl: Głos lub inne krótkie nagranie, zachowane zostanie do 1,3 sekundy
+cs: Hlas nebo jiná krátká nahrávka, zachová se až 1,3 sekundy
 
 en: Voices
 de: Stimmen
@@ -1376,6 +1698,8 @@ it: Voci
 es: Voces
 hu: Beszédhangok
 sr: Glasovi
+pl: Głosy
+cs: Hlasy
 
 en: Samples play at 1,945 values a second: no frequencies above 970 Hz, so vowels are clear and S, T and F are not.
 de: Samples laufen mit 1945 Werten pro Sekunde: keine Frequenzen über 970 Hz. Vokale sind deshalb klar, S, T und F nicht.
@@ -1384,6 +1708,8 @@ it: I campioni suonano a 1945 valori al secondo: nessuna frequenza sopra 970 Hz.
 es: Las muestras suenan a 1945 valores por segundo: sin frecuencias por encima de 970 Hz. Por eso las vocales se entienden bien, pero S, T y F no.
 hu: A hangminták másodpercenként 1945 értékkel szólnak: 970 Hz felett nincs hang, ezért a magánhangzók tiszták, az SZ, a T és az F nem.
 sr: Semplovi se puštaju sa 1.945 vrednosti u sekundi: iznad 970 Hz nema frekvencija, pa su samoglasnici jasni, a S, T i F nisu.
+pl: Sample grają z szybkością 1945 wartości na sekundę: brak częstotliwości powyżej 970 Hz, więc samogłoski są wyraźne, a S, T i F nie.
+cs: Samply hrají rychlostí 1945 hodnot za sekundu: žádné frekvence nad 970 Hz, takže samohlásky jsou jasné, ale S, T a F ne.
 
 en: Add solo guitar
 de: Sologitarre hinzufügen
@@ -1392,6 +1718,8 @@ it: Aggiungi chitarra solista
 es: Añadir guitarra solista
 hu: Szólógitár hozzáadása
 sr: Dodaj solo gitaru
+pl: Dodaj gitarę solową
+cs: Přidat sólovou kytaru
 
 en: Waveform
 de: Wellenform
@@ -1400,6 +1728,8 @@ it: Forma d'onda
 es: Forma de onda
 hu: Hullámforma
 sr: Talasni oblik
+pl: Kształt fali
+cs: Tvar vlny
 
 en: Pure square
 de: Reines Rechteck
@@ -1408,6 +1738,8 @@ it: Onda quadra pura
 es: Cuadrada pura
 hu: Tiszta négyszög
 sr: Čista četvrtka
+pl: Czysty prostokąt
+cs: Čistý obdélník
 
 en: Buzz
 de: Buzz
@@ -1416,6 +1748,8 @@ it: Buzz
 es: Buzz
 hu: Buzz
 sr: Buzz
+pl: Brzęczenie
+cs: Bzučení
 
 en: SID pulse (needs more raster time)
 de: SID-Puls (braucht mehr Rasterzeit)
@@ -1424,6 +1758,8 @@ it: Impulso SID (più tempo raster)
 es: Pulso SID (más tiempo de ráster)
 hu: SID-pulzus (több rasteridő kell)
 sr: SID puls (traži više rasterskog vremena)
+pl: Puls SID (wymaga więcej czasu rastra)
+cs: Pulz SID (potřebuje více rastrového času)
 
 en: Plays
 de: Spielt
@@ -1432,6 +1768,8 @@ it: Suona
 es: Toca
 hu: Mit játszik
 sr: Svira
+pl: Gra
+cs: Hraje
 
 en: Single notes
 de: Einzelne Noten
@@ -1440,6 +1778,8 @@ it: Note singole
 es: Notas sueltas
 hu: Egyes hangok
 sr: Pojedinačne note
+pl: Pojedyncze nuty
+cs: Jednotlivé noty
 
 en: Arpeggio
 de: Arpeggio
@@ -1448,6 +1788,8 @@ it: Arpeggio
 es: Arpegio
 hu: Arpeggio
 sr: Arpeđo
+pl: Arpeggio
+cs: Arpeggio
 
 en: Chords from the list
 de: Akkorde aus der Liste
@@ -1456,6 +1798,8 @@ it: Accordi dalla lista
 es: Acordes de la lista
 hu: Akkordok a listából
 sr: Akordi sa liste
+pl: Akordy z listy
+cs: Akordy ze seznamu
 
 en: Width from
 de: Breite von
@@ -1464,6 +1808,8 @@ it: Ampiezza da
 es: Ancho desde
 hu: Szélesség ettől
 sr: Širina od
+pl: Szerokość od
+cs: Šířka od
 
 en: Width to
 de: Breite bis
@@ -1472,6 +1818,8 @@ it: Ampiezza a
 es: Ancho hasta
 hu: Szélesség eddig
 sr: Širina do
+pl: Szerokość do
+cs: Šířka do
 
 en: Width speed
 de: Breitentempo
@@ -1480,6 +1828,8 @@ it: Velocità ampiezza
 es: Velocidad del ancho
 hu: Szélesség sebessége
 sr: Brzina širine
+pl: Szybkość szerokości
+cs: Rychlost šířky
 
 en: still
 de: fest
@@ -1488,6 +1838,8 @@ it: ferma
 es: fijo
 hu: áll
 sr: miruje
+pl: stoi
+cs: stojí
 
 en: off
 de: aus
@@ -1496,6 +1848,8 @@ it: no
 es: no
 hu: ki
 sr: isklj.
+pl: wył.
+cs: vyp.
 
 en: {0} fr
 de: {0} Fr.
@@ -1504,6 +1858,8 @@ it: {0} fr.
 es: {0} cu.
 hu: {0} kk.
 sr: {0} fr.
+pl: {0} r.
+cs: {0} sn.
 
 en: Noise at start
 de: Rauschen am Anfang
@@ -1512,6 +1868,8 @@ it: Rumore all'inizio
 es: Ruido al inicio
 hu: Zaj az elején
 sr: Šum na početku
+pl: Szum na początku
+cs: Šum na začátku
 
 en: The first frames of each note are noise, as in many C64 tunes
 de: Die ersten Frames jeder Note sind Rauschen, wie in vielen C64-Stücken
@@ -1520,6 +1878,8 @@ it: I primi frame di ogni nota sono rumore, come in molti brani per C64
 es: Los primeros cuadros de cada nota son ruido, como en muchas canciones de C64
 hu: Minden hangjegy első képkockái zajból állnak, mint sok C64-es zenében
 sr: Prvi frejmovi svake note su šum, kao u mnogim C64 melodijama
+pl: Pierwsze ramki każdej nuty to szum, jak w wielu utworach na C64
+cs: První snímky každé noty jsou šum, jako v mnoha skladbách na C64
 
 en: Half tone steps
 de: Halbtonschritte
@@ -1528,6 +1888,8 @@ it: Semitoni
 es: Semitonos
 hu: Félhanglépések
 sr: Koraci u polustepenima
+pl: Kroki w półtonach
+cs: Kroky v půltónech
 
 en: Write four numbers from -36 to 36, like 0 3 7 12.
 de: Schreibe vier Zahlen von -36 bis 36, zum Beispiel 0 3 7 12.
@@ -1536,6 +1898,8 @@ it: Scrivi quattro numeri da -36 a 36, per esempio 0 3 7 12.
 es: Escribe cuatro números de -36 a 36, por ejemplo 0 3 7 12.
 hu: Írj be négy számot -36 és 36 között, például 0 3 7 12.
 sr: Upiši četiri broja od -36 do 36, na primer 0 3 7 12.
+pl: Wpisz cztery liczby od -36 do 36, np. 0 3 7 12.
+cs: Napište čtyři čísla od -36 do 36, např. 0 3 7 12.
 
 en: Change
 de: Wechsel
@@ -1544,6 +1908,8 @@ it: Cambio
 es: Cambio
 hu: Váltás
 sr: Promena
+pl: Zmiana
+cs: Změna
 
 en: Every frame
 de: In jedem Frame
@@ -1552,6 +1918,8 @@ it: A ogni frame
 es: En cada cuadro
 hu: Minden képkocka
 sr: Svaki frejm
+pl: Co ramkę
+cs: Každý snímek
 
 en: Every second frame
 de: In jedem zweiten Frame
@@ -1560,6 +1928,8 @@ it: Ogni due frame
 es: Cada dos cuadros
 hu: Minden második képkocka
 sr: Svaki drugi frejm
+pl: Co drugą ramkę
+cs: Každý druhý snímek
 
 en: Glide
 de: Glide
@@ -1568,6 +1938,8 @@ it: Glide
 es: Glide
 hu: Csúszás
 sr: Klizanje
+pl: Glide
+cs: Glide
 
 en: Vibrato
 de: Vibrato
@@ -1576,6 +1948,8 @@ it: Vibrato
 es: Vibrato
 hu: Vibrato
 sr: Vibrato
+pl: Vibrato
+cs: Vibrato
 
 en: Vibrato starts
 de: Vibrato ab
@@ -1584,6 +1958,8 @@ it: Inizio vibrato
 es: Inicio del vibrato
 hu: Vibrato kezdete
 sr: Početak vibrata
+pl: Początek vibrato
+cs: Začátek vibrata
 
 en: POKEY channels 1+2 with a changing pulse width. An interrupt for every half wave: about 6 lines at C-4, 13 at C-5, 26 at C-6. From D-6 on it is a plain square. If no pattern uses such an instrument, the player is the short one.
 de: POKEY-Kanäle 1+2 mit wechselnder Pulsbreite. Ein Interrupt für jede Halbwelle: etwa 6 Zeilen bei C-4, 13 bei C-5, 26 bei C-6. Ab D-6 ist es ein einfaches Rechteck. Benutzt kein Pattern so ein Instrument, wird der kurze Player genommen.
@@ -1592,6 +1968,8 @@ it: Canali POKEY 1+2 con ampiezza dell'impulso variabile. Un interrupt per ogni 
 es: Canales POKEY 1+2 con ancho de pulso variable. Una interrupción por cada media onda: unas 6 líneas en C-4, 13 en C-5, 26 en C-6. A partir de D-6 es una cuadrada simple. Si ningún pattern usa un instrumento así, se usa el player corto.
 hu: POKEY 1+2. csatorna változó pulzusszélességgel. Félhullámonként egy megszakítás: kb. 6 sor C-4-nél, 13 C-5-nél, 26 C-6-nál. D-6-tól sima négyszög. Ha egyetlen pattern sem használ ilyen hangszert, a rövid lejátszó kerül a dalba.
 sr: POKEY kanali 1+2 sa promenljivom širinom pulsa. Jedan prekid za svaki polutalas: oko 6 linija na C-4, 13 na C-5, 26 na C-6. Od D-6 je obična četvrtka. Ako nijedan patern ne koristi takav instrument, koristi se kratki plejer.
+pl: Kanały POKEY 1+2 ze zmienną szerokością impulsu. Przerwanie na każdą połówkę fali: około 6 linii przy C-4, 13 przy C-5, 26 przy C-6. Od D-6 to zwykły prostokąt. Jeśli żaden pattern nie używa takiego instrumentu, player jest w krótszej wersji.
+cs: Kanály POKEY 1+2 s proměnnou šířkou pulzu. Přerušení pro každou půlvlnu: asi 6 řádků u C-4, 13 u C-5, 26 u C-6. Od D-6 je to obyčejný obdélník. Pokud takový nástroj žádný pattern nepoužívá, přehrávač je v kratší verzi.
 
 en: Buzz has no glide and no vibrato: POKEY can only play it in tune at certain pitches.
 de: Buzz hat kein Glide und kein Vibrato: POKEY trifft damit nur bestimmte Tonhöhen sauber.
@@ -1600,6 +1978,8 @@ it: Buzz non ha glide né vibrato: POKEY lo suona intonato solo a certe altezze.
 es: Buzz no tiene glide ni vibrato: POKEY solo lo afina en ciertas alturas.
 hu: A Buzz nem tud csúszni és vibrálni: a POKEY csak bizonyos magasságokon játssza tisztán.
 sr: Buzz nema klizanje ni vibrato: POKEY ga čisto svira samo na određenim visinama.
+pl: Brzęczenie nie ma glide ani vibrato: POKEY gra je czysto tylko na niektórych wysokościach.
+cs: Bzučení nemá glide ani vibrato: POKEY ho hraje čistě jen v některých výškách.
 
 en: Shape
 de: Form
@@ -1608,6 +1988,8 @@ it: Forma
 es: Forma
 hu: Alak
 sr: Oblik
+pl: Kształt
+cs: Tvar
 
 en: Drawn curve
 de: Gezeichnete Kurve
@@ -1616,6 +1998,8 @@ it: Curva disegnata
 es: Curva dibujada
 hu: Rajzolt görbe
 sr: Nacrtana kriva
+pl: Narysowana krzywa
+cs: Nakreslená křivka
 
 en: ADSR: holds until OFF
 de: ADSR: hält bis OFF
@@ -1624,6 +2008,8 @@ it: ADSR: tiene fino a OFF
 es: ADSR: se mantiene hasta OFF
 hu: ADSR: OFF-ig kitart
 sr: ADSR: drži do OFF
+pl: ADSR: trwa do OFF
+cs: ADSR: drží do OFF
 
 en: Attack
 de: Attack
@@ -1632,6 +2018,8 @@ it: Attack
 es: Ataque
 hu: Felfutás
 sr: Napad (attack)
+pl: Attack
+cs: Attack
 
 en: Decay
 de: Decay
@@ -1640,6 +2028,8 @@ it: Decay
 es: Decay
 hu: Lecsengés
 sr: Opadanje (decay)
+pl: Decay
+cs: Decay
 
 en: Sustain
 de: Sustain
@@ -1648,6 +2038,8 @@ it: Sustain
 es: Sustain
 hu: Kitartás
 sr: Držanje (sustain)
+pl: Sustain
+cs: Sustain
 
 en: Release
 de: Release
@@ -1656,6 +2048,8 @@ it: Release
 es: Release
 hu: Elengedés
 sr: Otpuštanje (release)
+pl: Release
+cs: Release
 
 en: Highest level
 de: Höchster Pegel
@@ -1664,6 +2058,8 @@ it: Livello massimo
 es: Nivel máximo
 hu: Legnagyobb szint
 sr: Najviši nivo
+pl: Najwyższy poziom
+cs: Nejvyšší úroveň
 
 en: 50 frames are one second
 de: 50 Frames sind eine Sekunde
@@ -1672,6 +2068,8 @@ it: 50 frame sono un secondo
 es: 50 cuadros son un segundo
 hu: 50 képkocka egy másodperc
 sr: 50 frejmova je jedna sekunda
+pl: 50 ramek to jedna sekunda
+cs: 50 snímků je jedna sekunda
 
 en: The note stays at the sustain level until the next note or OFF. OFF starts the release. The picture shows a hold of 24 frames.
 de: Die Note bleibt auf dem Sustain-Pegel bis zur nächsten Note oder OFF. OFF startet das Release. Das Bild zeigt 24 gehaltene Frames.
@@ -1680,6 +2078,8 @@ it: La nota resta al livello di sustain fino alla nota successiva o a OFF. OFF a
 es: La nota se queda en el nivel de sustain hasta la nota siguiente o OFF. OFF inicia el release. La imagen muestra 24 cuadros sostenidos.
 hu: A hang a kitartási szinten marad a következő hangjegyig vagy OFF-ig. Az OFF indítja az elengedést. A kép 24 képkockás kitartást mutat.
 sr: Nota ostaje na nivou držanja do sledeće note ili OFF. OFF pokreće otpuštanje. Slika prikazuje držanje od 24 frejma.
+pl: Nuta trzyma poziom sustain do następnej nuty lub OFF. OFF rozpoczyna release. Rysunek pokazuje przytrzymanie przez 24 ramki.
+cs: Nota drží na úrovni sustain do další noty nebo OFF. OFF spustí release. Obrázek ukazuje držení po dobu 24 snímků.
 
 en: Volume curve
 de: Lautstärkekurve
@@ -1688,6 +2088,8 @@ it: Curva del volume
 es: Curva de volumen
 hu: Hangerőgörbe
 sr: Kriva jačine
+pl: Krzywa głośności
+cs: Křivka hlasitosti
 
 en: One column for each frame, lines are steps. The first empty column ends the note.
 de: Eine Spalte pro Frame, die Linien sind Schritte. Die erste leere Spalte beendet die Note.
@@ -1696,6 +2098,8 @@ it: Una colonna per ogni frame, le linee sono i passi. La prima colonna vuota te
 es: Una columna por cuadro; las líneas son los pasos. La primera columna vacía termina la nota.
 hu: Minden oszlop egy képkocka, a vonalak lépések. Az első üres oszlop zárja le a hangot.
 sr: Jedna kolona za svaki frejm, linije su koraci. Prva prazna kolona završava notu.
+pl: Jedna kolumna na ramkę, linie to kroki. Pierwsza pusta kolumna kończy nutę.
+cs: Jeden sloupec pro každý snímek, čáry jsou kroky. První prázdný sloupec notu ukončí.
 
 en: Vibrato shape, the same for all
 de: Vibratoform, für alle gleich
@@ -1704,6 +2108,8 @@ it: Forma del vibrato, uguale per tutti
 es: Forma del vibrato, igual para todos
 hu: A vibrato alakja, mindegyiknél azonos
 sr: Oblik vibrata, isti za sve
+pl: Kształt vibrato, ten sam dla wszystkich
+cs: Tvar vibrata, stejný pro všechny
 
 en: In every empty step: the note of three steps before, with this instrument
 de: In jeden leeren Schritt: die Note von drei Schritten davor, mit diesem Instrument
@@ -1712,6 +2118,8 @@ it: In ogni passo vuoto: la nota di tre passi prima, con questo strumento
 es: En cada paso vacío: la nota de tres pasos antes, con este instrumento
 hu: Minden üres lépésbe: a három lépéssel korábbi hangjegy, ezzel a hangszerrel
 sr: U svaki prazan korak: nota od pre tri koraka, sa ovim instrumentom
+pl: W każdym pustym kroku: nuta sprzed trzech kroków, z tym instrumentem
+cs: V každém prázdném kroku: nota o tři kroky dříve, s tímto nástrojem
 
 en: Add echoes with {0}
 de: Echos mit {0} hinzufügen
@@ -1720,6 +2128,8 @@ it: Aggiungi echi con {0}
 es: Añadir ecos con {0}
 hu: Visszhang hozzáadása: {0}
 sr: Dodaj eho: {0}
+pl: Dodaj echa z {0}
+cs: Přidat ozvěny s {0}
 
 en: Half tone down
 de: Halbton tiefer
@@ -1728,6 +2138,8 @@ it: Semitono giù
 es: Semitono abajo
 hu: Félhanggal le
 sr: Polustepen niže
+pl: Półton w dół
+cs: O půltón dolů
 
 en: Half tone up
 de: Halbton höher
@@ -1736,6 +2148,8 @@ it: Semitono su
 es: Semitono arriba
 hu: Félhanggal fel
 sr: Polustepen više
+pl: Półton w górę
+cs: O půltón nahoru
 
 en: Octave of the keys
 de: Oktave der Tasten
@@ -1744,6 +2158,8 @@ it: Ottava dei tasti
 es: Octava de las teclas
 hu: A billentyűk oktávja
 sr: Oktava tastera
+pl: Oktawa klawiszy
+cs: Oktáva kláves
 
 en: Steps to move on
 de: Schritte weiter
@@ -1752,6 +2168,8 @@ it: Passi di avanzamento
 es: Pasos de avance
 hu: Léptetés jegyenként
 sr: Pomeraj u koracima
+pl: Przesunięcie kursora w krokach
+cs: Posun kurzoru v krocích
 
 en: Roots
 de: Grundtöne
@@ -1760,6 +2178,8 @@ it: Fondamentali
 es: Fundamentales
 hu: Alaphangok
 sr: Osnovni tonovi
+pl: Prymy
+cs: Základní tóny
 
 en: Every bar has one. It is the note of the bass steps marked R, and the notes of the pad.
 de: Jeder Takt hat einen. Er ist die Note der mit R markierten Bass-Schritte und bestimmt die Noten des Pads.
@@ -1768,6 +2188,8 @@ it: Ogni battuta ne ha una. È la nota dei passi di basso segnati con R, con le 
 es: Cada compás tiene una. Es la nota de los pasos de bajo marcados con R, junto con las notas del pad.
 hu: Minden ütemnek van egy. Ez az R jelű basszuslépések hangja, és ez adja a pad hangjait.
 sr: Svaki takt ima jedan. To je nota bas koraka sa oznakom R i note za pad.
+pl: Każdy takt ma jedną. To nuta kroków basu oznaczonych R oraz nuty padu.
+cs: Každý takt má jeden. Je to nota kroků basu označených R a noty padu.
 
 en: Root {0}, bass note
 de: Grundton {0}, Bassnote
@@ -1776,6 +2198,8 @@ it: Fondamentale {0}, nota di basso
 es: Fundamental {0}, nota de bajo
 hu: {0}. alaphang, basszushang
 sr: Osnovni ton {0}, bas nota
+pl: Pryma {0}, nuta basowa
+cs: Základní tón {0}, basová nota
 
 en: Root {0}, pad notes
 de: Grundton {0}, Pad-Noten
@@ -1784,6 +2208,8 @@ it: Fondamentale {0}, note del pad
 es: Fundamental {0}, notas del pad
 hu: {0}. alaphang, a pad hangjai
 sr: Osnovni ton {0}, note za pad
+pl: Pryma {0}, nuty padu
+cs: Základní tón {0}, noty padu
 
 en: pad notes: G3 B3 E4
 de: Pad-Noten: G3 B3 E4
@@ -1792,6 +2218,8 @@ it: note del pad: G3 B3 E4
 es: notas del pad: G3 B3 E4
 hu: a pad hangjai: G3 B3 E4
 sr: note za pad: G3 B3 E4
+pl: nuty padu: G3 B3 E4
+cs: noty padu: G3 B3 E4
 
 en: Write a note like E2 or F#2.
 de: Schreibe eine Note wie E2 oder F#2.
@@ -1800,6 +2228,8 @@ it: Scrivi una nota come E2 o F#2.
 es: Escribe una nota como E2 o F#2.
 hu: Írj be egy hangjegyet, például E2 vagy F#2.
 sr: Upiši notu, na primer E2 ili F#2.
+pl: Wpisz nutę, np. E2 lub F#2.
+cs: Napište notu, např. E2 nebo F#2.
 
 en: Write up to five notes like G3 B3 E4.
 de: Schreibe bis zu fünf Noten wie G3 B3 E4.
@@ -1808,6 +2238,8 @@ it: Scrivi fino a cinque note come G3 B3 E4.
 es: Escribe hasta cinco notas como G3 B3 E4.
 hu: Írj be legfeljebb öt hangjegyet, például G3 B3 E4.
 sr: Upiši najviše pet nota, na primer G3 B3 E4.
+pl: Wpisz do pięciu nut, np. G3 B3 E4.
+cs: Napište až pět not, např. G3 B3 E4.
 
 en: Only roots that no bar uses can go
 de: Nur Grundtöne, die kein Takt benutzt, lassen sich löschen
@@ -1816,6 +2248,8 @@ it: Si possono eliminare solo le fondamentali che nessuna battuta usa
 es: Solo se pueden borrar las fundamentales que ningún compás usa
 hu: Csak olyan alaphang törölhető, amelyet egy ütem sem használ
 sr: Mogu se obrisati samo osnovni tonovi koje nijedan takt ne koristi
+pl: Można usunąć tylko prymy, których nie używa żaden takt
+cs: Smazat lze jen základní tóny, které nepoužívá žádný takt
 
 en: New root
 de: Neuer Grundton
@@ -1824,6 +2258,8 @@ it: Nuova fondamentale
 es: Fundamental nueva
 hu: Új alaphang
 sr: Novi osnovni ton
+pl: Nowa pryma
+cs: Nový základní tón
 
 en: Chords for the lead
 de: Akkorde für den Lead
@@ -1832,6 +2268,8 @@ it: Accordi per il lead
 es: Acordes para el lead
 hu: Akkordok a leadhez
 sr: Akordi za lead
+pl: Akordy dla leadu
+cs: Akordy pro lead
 
 en: Set an instrument to Chords from the list first: open the Lead tab.
 de: Stelle zuerst ein Instrument auf „Akkorde aus der Liste“: Öffne den Reiter „Lead“.
@@ -1840,6 +2278,8 @@ it: Imposta prima uno strumento su "Accordi dalla lista": apri la scheda "Lead".
 es: Pon primero un instrumento en «Acordes de la lista»: abre la pestaña «Lead».
 hu: Előbb állíts be egy hangszert erre: Akkordok a listából (Lead fül).
 sr: Prvo podesi neki instrument na Akordi sa liste: otvori karticu Lead.
+pl: Najpierw ustaw w instrumencie Akordy z listy: otwórz kartę Lead.
+cs: Nejprve nastavte u nástroje Akordy ze seznamu: otevřete kartu Lead.
 
 en: Use
 de: Nehmen
@@ -1848,6 +2288,8 @@ it: Usa
 es: Usar
 hu: Használat
 sr: Koristi
+pl: Użyj
+cs: Použít
 
 en: Chord {0}, name
 de: Akkord {0}, Name
@@ -1856,6 +2298,8 @@ it: Accordo {0}, nome
 es: Acorde {0}, nombre
 hu: {0}. akkord, név
 sr: Akord {0}, ime
+pl: Akord {0}, nazwa
+cs: Akord {0}, název
 
 en: Chord {0}, four notes
 de: Akkord {0}, vier Noten
@@ -1864,6 +2308,8 @@ it: Accordo {0}, quattro note
 es: Acorde {0}, cuatro notas
 hu: {0}. akkord, négy hang
 sr: Akord {0}, četiri note
+pl: Akord {0}, cztery nuty
+cs: Akord {0}, čtyři noty
 
 en: A chord has four notes, like A3 E4 A4 C5.
 de: Ein Akkord hat vier Noten, zum Beispiel A3 E4 A4 C5.
@@ -1872,6 +2318,8 @@ it: Un accordo ha quattro note, per esempio A3 E4 A4 C5.
 es: Un acorde tiene cuatro notas, por ejemplo A3 E4 A4 C5.
 hu: Egy akkord négy hangból áll, például A3 E4 A4 C5.
 sr: Akord ima četiri note, na primer A3 E4 A4 C5.
+pl: Akord ma cztery nuty, np. A3 E4 A4 C5.
+cs: Akord má čtyři noty, např. A3 E4 A4 C5.
 
 en: Only chords that no pattern uses can go
 de: Nur Akkorde, die kein Pattern benutzt, lassen sich löschen
@@ -1880,6 +2328,8 @@ it: Si possono eliminare solo gli accordi che nessun pattern usa
 es: Solo se pueden borrar los acordes que ningún pattern usa
 hu: Csak olyan akkord törölhető, amelyet egy pattern sem használ
 sr: Mogu se obrisati samo akordi koje nijedan patern ne koristi
+pl: Można usunąć tylko akordy, których nie używa żaden pattern
+cs: Smazat lze jen akordy, které nepoužívá žádný pattern
 
 en: New chord
 de: Neuer Akkord
@@ -1888,6 +2338,8 @@ it: Nuovo accordo
 es: Acorde nuevo
 hu: Új akkord
 sr: Novi akord
+pl: Nowy akord
+cs: Nový akord
 
 en: Only sounds that no pattern uses can go
 de: Nur Klänge, die kein Pattern benutzt, lassen sich löschen
@@ -1896,6 +2348,8 @@ it: Si possono eliminare solo i suoni che nessun pattern usa
 es: Solo se pueden borrar los sonidos que ningún pattern usa
 hu: Csak olyan hang törölhető, amelyet egy pattern sem használ
 sr: Mogu se obrisati samo zvuci koje nijedan patern ne koristi
+pl: Można usunąć tylko dźwięki, których nie używa żaden pattern
+cs: Smazat lze jen zvuky, které nepoužívá žádný pattern
 
 en: Sound
 de: Klang
@@ -1904,6 +2358,8 @@ it: Suono
 es: Sonido
 hu: Hang
 sr: Zvuk
+pl: Dźwięk
+cs: Zvuk
 
 en: Tone with its own pitch
 de: Ton mit eigener Tonhöhe
@@ -1912,6 +2368,8 @@ it: Tono con altezza propria
 es: Tono con altura propia
 hu: Hang saját magassággal
 sr: Ton sa sopstvenom visinom
+pl: Ton o stałej wysokości
+cs: Tón s vlastní výškou
 
 en: Tone that plays notes
 de: Ton, der Noten spielt
@@ -1920,6 +2378,8 @@ it: Tono che suona note
 es: Tono que toca notas
 hu: Hangjegyeket játszó hang
 sr: Ton koji svira note
+pl: Ton, który gra nuty
+cs: Tón, který hraje noty
 
 en: Length
 de: Länge
@@ -1928,6 +2388,8 @@ it: Durata
 es: Duración
 hu: Hossz
 sr: Dužina
+pl: Długość
+cs: Délka
 
 en: As drawn
 de: Wie gezeichnet
@@ -1936,6 +2398,8 @@ it: Come disegnato
 es: Como está dibujado
 hu: Ahogy rajzolva van
 sr: Kako je nacrtano
+pl: Jak narysowano
+cs: Jak je nakresleno
 
 en: Holds the last volume until the next sound or OFF
 de: Hält die letzte Lautstärke bis zum nächsten Klang oder OFF
@@ -1944,6 +2408,8 @@ it: Mantiene l'ultimo volume fino al suono successivo o a OFF
 es: Mantiene el último volumen hasta el sonido siguiente o OFF
 hu: Az utolsó hangerő megmarad a következő hangig vagy OFF-ig
 sr: Drži poslednju jačinu do sledećeg zvuka ili OFF
+pl: Trzyma ostatnią głośność do następnego dźwięku lub OFF
+cs: Drží poslední hlasitost do dalšího zvuku nebo OFF
 
 en: Drum volume
 de: Drum-Lautstärke
@@ -1952,6 +2418,8 @@ it: Volume della percussione
 es: Volumen de la percusión
 hu: Dob hangereje
 sr: Jačina bubnja
+pl: Głośność perkusji
+cs: Hlasitost bicích
 
 en: Pitch of the noise
 de: Tonhöhe des Rauschens
@@ -1960,6 +2428,8 @@ it: Altezza del rumore
 es: Tono del ruido
 hu: A zaj magassága
 sr: Visina šuma
+pl: Wysokość szumu
+cs: Výška šumu
 
 en: Drum pitch
 de: Drum-Tonhöhe
@@ -1968,6 +2438,8 @@ it: Altezza della percussione
 es: Tono de la percusión
 hu: Dob magassága
 sr: Visina bubnja
+pl: Wysokość perkusji
+cs: Výška bicích
 
 en: One column for each frame. Higher columns sound brighter. The lines are steps.
 de: Eine Spalte pro Frame. Höhere Spalten klingen heller. Die Linien sind Schritte.
@@ -1976,6 +2448,8 @@ it: Una colonna per ogni frame. Le colonne più alte suonano più brillanti. Le 
 es: Una columna por cuadro. Las columnas más altas suenan más brillantes. Las líneas son los pasos.
 hu: Minden oszlop egy képkocka. A magasabb oszlop fényesebben szól. A vonalak lépések.
 sr: Jedna kolona za svaki frejm. Više kolone zvuče svetlije. Linije su koraci.
+pl: Jedna kolumna na ramkę. Wyższe kolumny brzmią jaśniej. Linie to kroki.
+cs: Jeden sloupec pro každý snímek. Vyšší sloupce znějí jasněji. Čáry jsou kroky.
 
 en: Pitch of the tone
 de: Tonhöhe des Tons
@@ -1984,6 +2458,8 @@ it: Altezza del tono
 es: Altura del tono
 hu: A hang magassága
 sr: Visina tona
+pl: Wysokość tonu
+cs: Výška tónu
 
 en: Tone pitch
 de: Tonhöhe
@@ -1992,6 +2468,8 @@ it: Altezza
 es: Altura
 hu: Hangmagasság
 sr: Visina tona bubnja
+pl: Wysokość tonu
+cs: Výška tónu
 
 en: One column for each frame, from C-1 to C-7 in half tones. The lines are steps.
 de: Eine Spalte pro Frame, von C-1 bis C-7 in Halbtönen. Die Linien sind Schritte.
@@ -2000,6 +2478,8 @@ it: Una colonna per ogni frame, da C-1 a C-7 in semitoni. Le linee sono i passi.
 es: Una columna por cuadro, de C-1 a C-7 en semitonos. Las líneas son los pasos.
 hu: Minden oszlop egy képkocka, C-1-től C-7-ig félhangokban. A vonalak lépések.
 sr: Jedna kolona za svaki frejm, od C-1 do C-7 u polustepenima. Linije su koraci.
+pl: Jedna kolumna na ramkę, od C-1 do C-7 w półtonach. Linie to kroki.
+cs: Jeden sloupec pro každý snímek, od C-1 do C-7 v půltónech. Čáry jsou kroky.
 
 en: Put the cursor into the drum column and play notes with the keys or the piano, C-1 to C-6. The pitch gets rough higher up: up to 14 cents off at C-3, 29 at C-4, 58 at C-5. Point at a note to see how far off it is.
 de: Setze den Cursor in die Drum-Spalte und spiele Noten mit den Tasten oder dem Klavier, C-1 bis C-6. Weiter oben wird die Tonhöhe ungenau: bis zu 14 Cent daneben bei C-3, 29 bei C-4, 58 bei C-5. Zeige auf eine Note, um die Abweichung zu sehen.
@@ -2008,6 +2488,8 @@ it: Metti il cursore nella colonna delle percussioni e suona le note con i tasti
 es: Pon el cursor en la columna de percusión y toca notas con las teclas o el piano, de C-1 a C-6. Más arriba el tono pierde precisión: hasta 14 cents de desvío en C-3, 29 en C-4, 58 en C-5. Señala una nota para ver su desvío.
 hu: Vidd a kurzort a dob oszlopába, és játssz hangokat a billentyűkkel vagy a zongorán, C-1-től C-6-ig. Feljebb a hangmagasság pontatlanabb: legfeljebb 14 cent eltérés C-3-nál, 29 C-4-nél, 58 C-5-nél. Mutass egy hangjegyre, és látod az eltérést.
 sr: Postavi kursor u kolonu za bubnjeve i sviraj note tastaturom ili klavirom, od C-1 do C-6. Naviše je visina sve netačnija: do 14 centi na C-3, 29 na C-4, 58 na C-5. Pokaži na notu da vidiš koliko odstupa.
+pl: Ustaw kursor w kolumnie perkusji i graj nuty klawiszami lub na pianinie, od C-1 do C-6. Im wyżej, tym mniej dokładny strój: do 14 centów różnicy przy C-3, 29 przy C-4, 58 przy C-5. Wskaż nutę, aby zobaczyć jej odchyłkę.
+cs: Umístěte kurzor do sloupce bicích a hrajte noty klávesami nebo na pianu, C-1 až C-6. Směrem nahoru je ladění hrubší: odchylka až 14 centů u C-3, 29 u C-4, 58 u C-5. Ukažte na notu a uvidíte její odchylku.
 
 en: Add a tone
 de: Ton hinzufügen
@@ -2016,6 +2498,8 @@ it: Aggiungi un tono
 es: Añadir un tono
 hu: Hang hozzáadása
 sr: Dodaj ton
+pl: Dodaj ton
+cs: Přidat tón
 
 en: There are 9 sounds, more are not possible.
 de: Es gibt 9 Klänge, mehr sind nicht möglich.
@@ -2024,6 +2508,8 @@ it: Ci sono 9 suoni, non se ne possono aggiungere altri.
 es: Hay 9 sonidos, no se pueden añadir más.
 hu: 9 hang van, több nem lehet.
 sr: Ima 9 zvukova, više nije moguće.
+pl: Jest 9 dźwięków, więcej się nie da.
+cs: Zvuků je 9, víc jich být nemůže.
 
 en: Tones make the player 41 bytes longer, but only in songs that use one. Noise and tone share the channel: the newer one wins.
 de: Töne machen den Player 41 Bytes länger, aber nur in Songs, die einen benutzen. Rauschen und Ton teilen sich den Kanal: Das neuere gewinnt.
@@ -2032,6 +2518,8 @@ it: I toni allungano il player di 41 byte, ma solo nei brani che ne usano uno. R
 es: Los tonos alargan el player 41 bytes, pero solo en las canciones que usan alguno. Ruido y tono comparten el canal: gana el más reciente.
 hu: A hangok 41 bájttal hosszabbá teszik a lejátszót, de csak azokban a dalokban, amelyek használják. A zaj és a hang közös csatornán szól: az újabb nyer.
 sr: Tonovi produžavaju plejer za 41 bajt, ali samo u pesmama koje ih koriste. Šum i ton dele kanal: noviji pobeđuje.
+pl: Tony wydłużają player o 41 bajtów, ale tylko w utworach, które ich używają. Szum i ton dzielą kanał: wygrywa nowszy.
+cs: Tóny prodlouží přehrávač o 41 bajtů, ale jen ve skladbách, které je používají. Šum a tón sdílejí kanál: vyhrává novější.
 
 en: Atari program
 de: Atari-Programm
@@ -2040,6 +2528,8 @@ it: Programma Atari
 es: Programa Atari
 hu: Atari-program
 sr: Atari program
+pl: Program na Atari
+cs: Program pro Atari
 
 en: Plays the tune with title, author and three stripes that move with it. For XL/XE with 64 KB, PAL. OPTION switches the music off and on.
 de: Spielt das Stück mit Titel, Autor und drei Streifen, die sich dazu bewegen. Für XL/XE mit 64 KB, PAL. OPTION schaltet die Musik aus und an.
@@ -2048,6 +2538,8 @@ it: Suona il brano con titolo, autore e tre strisce che si muovono a tempo. Per 
 es: Toca la canción con título, autor y tres franjas que se mueven con ella. Para XL/XE con 64 KB, PAL. OPTION apaga y enciende la música.
 hu: Lejátssza a zenét címmel, szerzővel és három együtt mozgó csíkkal. 64 KB-os XL/XE-re, PAL. Az OPTION ki- és bekapcsolja a zenét.
 sr: Svira melodiju sa naslovom, autorom i tri pruge koje se pomeraju uz nju. Za XL/XE sa 64 KB, PAL. OPTION isključuje i uključuje muziku.
+pl: Gra utwór z tytułem, autorem i trzema paskami, które poruszają się w jego rytm. Dla XL/XE z 64 KB, PAL. OPTION wyłącza i włącza muzykę.
+cs: Hraje skladbu s názvem, autorem a třemi pruhy, které se s ní pohybují. Pro XL/XE s 64 KB, PAL. OPTION hudbu vypíná a zapíná.
 
 en: Export {0}
 de: {0} exportieren
@@ -2056,6 +2548,8 @@ it: Esporta {0}
 es: Exportar {0}
 hu: Exportálás: {0}
 sr: Izvezi {0}
+pl: Eksportuj {0}
+cs: Exportovat {0}
 
 en: MADS source
 de: MADS-Quelltext
@@ -2064,6 +2558,8 @@ it: Sorgente MADS
 es: Código fuente MADS
 hu: MADS-forrás
 sr: MADS izvorni kod
+pl: Źródło MADS
+cs: Zdrojový kód MADS
 
 en: The same program as one file to read and change: screen, player and tune. Assemble it with mads {0} -o:{1}
 de: Dasselbe Programm als eine Datei zum Lesen und Ändern: Bildschirm, Player und Stück. Assemblieren mit mads {0} -o:{1}
@@ -2072,6 +2568,8 @@ it: Lo stesso programma in un unico file da leggere e modificare: schermo, playe
 es: El mismo programa en un solo archivo para leer y modificar: pantalla, player y canción. Se ensambla con mads {0} -o:{1}
 hu: Ugyanaz a program egyetlen olvasható és módosítható fájlban: képernyő, lejátszó és zene. Fordítás: mads {0} -o:{1}
 sr: Isti program kao jedan fajl za čitanje i menjanje: ekran, plejer i melodija. Prevodi se sa mads {0} -o:{1}
+pl: Ten sam program jako jeden plik do czytania i zmian: ekran, player i muzyka. Asemblacja: mads {0} -o:{1}
+cs: Stejný program jako jeden soubor ke čtení a úpravám: obrazovka, přehrávač a hudba. Přeložte ho pomocí mads {0} -o:{1}
 
 en: MADS include files
 de: MADS-Include-Dateien
@@ -2080,6 +2578,8 @@ it: File include MADS
 es: Archivos include MADS
 hu: MADS include fájlok
 sr: MADS include fajlovi
+pl: Pliki include MADS
+cs: Soubory include pro MADS
 
 en: Player and tune for your own program. The two files belong together.
 de: Player und Stück für dein eigenes Programm. Die beiden Dateien gehören zusammen.
@@ -2088,6 +2588,8 @@ it: Player e brano per il tuo programma. I due file vanno usati insieme.
 es: Player y canción para tu propio programa. Los dos archivos van juntos.
 hu: Lejátszó és zene a saját programodhoz. A két fájl összetartozik.
 sr: Plejer i melodija za tvoj program. Ta dva fajla idu zajedno.
+pl: Player i muzyka do własnego programu. Te dwa pliki należą do siebie.
+cs: Přehrávač a hudba pro vlastní program. Oba soubory patří k sobě.
 
 en: Audio file
 de: Audiodatei
@@ -2096,6 +2598,8 @@ it: File audio
 es: Archivo de audio
 hu: Hangfájl
 sr: Zvučni fajl
+pl: Plik dźwiękowy
+cs: Zvukový soubor
 
 en: The song once from start to end, 44.1 kHz.
 de: Der Song einmal von Anfang bis Ende, 44,1 kHz.
@@ -2104,6 +2608,8 @@ it: Il brano una volta dall'inizio alla fine, 44,1 kHz.
 es: La canción una vez de principio a fin, 44,1 kHz.
 hu: A dal egyszer az elejétől a végéig, 44,1 kHz.
 sr: Pesma jednom od početka do kraja, 44,1 kHz.
+pl: Utwór raz od początku do końca, 44,1 kHz.
+cs: Skladba jednou od začátku do konce, 44,1 kHz.
 
 en: To export single channels, mute the others first.
 de: Für einzelne Kanäle schalte zuerst die anderen stumm.
@@ -2112,6 +2618,8 @@ it: Per esportare singoli canali, prima disattiva gli altri.
 es: Para exportar canales sueltos, silencia antes los demás.
 hu: Egyes csatornák exportálásához előbb némítsd el a többit.
 sr: Za izvoz pojedinih kanala prvo utišaj ostale.
+pl: Aby wyeksportować pojedyncze kanały, najpierw wycisz pozostałe.
+cs: Chcete-li exportovat jednotlivé kanály, nejprve ztlumte ostatní.
 
 en: The other exports always have all channels.
 de: Die anderen Exporte haben immer alle Kanäle.
@@ -2120,6 +2628,8 @@ it: Le altre esportazioni hanno sempre tutti i canali.
 es: Las demás exportaciones llevan siempre todos los canales.
 hu: A többi exportban mindig minden csatorna benne van.
 sr: Ostali izvozi uvek imaju sve kanale.
+pl: Pozostałe eksporty zawsze mają wszystkie kanały.
+cs: Ostatní exporty mají vždy všechny kanály.
 
 en: All channels are muted: there is nothing to export.
 de: Alle Kanäle sind stumm: Es gibt nichts zu exportieren.
@@ -2128,6 +2638,8 @@ it: Tutti i canali sono muti: non c'è niente da esportare.
 es: Todos los canales están silenciados: no hay nada que exportar.
 hu: Minden csatorna néma: nincs mit exportálni.
 sr: Svi kanali su utišani: nema šta da se izveze.
+pl: Wszystkie kanały są wyciszone: nie ma czego eksportować.
+cs: Všechny kanály jsou ztlumené: není co exportovat.
 
 en: Muted, not in this file: {0}
 de: Stumm, nicht in dieser Datei: {0}
@@ -2136,6 +2648,8 @@ it: Muto, non in questo file: {0}
 es: Silenciado, no está en este archivo: {0}
 hu: Néma, nincs ebben a fájlban: {0}
 sr: Utišano, nije u ovom fajlu: {0}
+pl: Wyciszone, nie ma ich w tym pliku: {0}
+cs: Ztlumené, nejsou v tomto souboru: {0}
 
 en: Calculating
 de: Berechne
@@ -2144,6 +2658,8 @@ it: Calcolo in corso
 es: Calculando
 hu: Számolás
 sr: Računam
+pl: Obliczanie
+cs: Počítám
 
 en: 32 sounds are possible.
 de: Es sind 32 Klänge möglich.
@@ -2152,6 +2668,8 @@ it: Sono possibili 32 suoni.
 es: Se permiten 32 sonidos.
 hu: 32 hang lehetséges.
 sr: Moguća su 32 zvuka.
+pl: Możliwe są 32 dźwięki.
+cs: Možných je 32 zvuků.
 
 en: One sound has to stay.
 de: Ein Klang muss bleiben.
@@ -2160,6 +2678,8 @@ it: Deve restare un suono.
 es: Tiene que quedar un sonido.
 hu: Egy hangnak maradnia kell.
 sr: Jedan zvuk mora da ostane.
+pl: Jeden dźwięk musi zostać.
+cs: Jeden zvuk musí zůstat.
 
 en: This sound is used in a pattern. Clear those steps first.
 de: Dieser Klang wird in einem Pattern benutzt. Leere zuerst diese Schritte.
@@ -2168,6 +2688,8 @@ it: Questo suono è usato in un pattern. Svuota prima quei passi.
 es: Este sonido se usa en un pattern. Vacía primero esos pasos.
 hu: Ezt a hangot egy pattern használja. Előbb töröld azokat a lépéseket.
 sr: Ovaj zvuk se koristi u nekom paternu. Prvo obriši te korake.
+pl: Ten dźwięk jest używany w patternie. Najpierw wyczyść te kroki.
+cs: Tento zvuk se používá v patternu. Nejprve tyto kroky vymažte.
 
 en: One instrument has to stay.
 de: Ein Instrument muss bleiben.
@@ -2176,6 +2698,8 @@ it: Deve restare uno strumento.
 es: Tiene que quedar un instrumento.
 hu: Egy hangszernek maradnia kell.
 sr: Jedan instrument mora da ostane.
+pl: Jeden instrument musi zostać.
+cs: Jeden nástroj musí zůstat.
 
 en: This instrument is used in a pattern. Clear those steps first.
 de: Dieses Instrument wird in einem Pattern benutzt. Leere zuerst diese Schritte.
@@ -2184,6 +2708,8 @@ it: Questo strumento è usato in un pattern. Svuota prima quei passi.
 es: Este instrumento se usa en un pattern. Vacía primero esos pasos.
 hu: Ezt a hangszert egy pattern használja. Előbb töröld azokat a lépéseket.
 sr: Ovaj instrument se koristi u nekom paternu. Prvo obriši te korake.
+pl: Ten instrument jest używany w patternie. Najpierw wyczyść te kroki.
+cs: Tento nástroj se používá v patternu. Nejprve tyto kroky vymažte.
 
 en: Choose an instrument for single notes first.
 de: Wähle zuerst ein Instrument für einzelne Noten.
@@ -2192,6 +2718,8 @@ it: Scegli prima uno strumento per note singole.
 es: Elige primero un instrumento para notas sueltas.
 hu: Előbb válassz egyes hangokat játszó hangszert.
 sr: Prvo izaberi instrument za pojedinačne note.
+pl: Najpierw wybierz instrument grający pojedyncze nuty.
+cs: Nejprve vyberte nástroj pro jednotlivé noty.
 
 en: This module has no notes.
 de: Dieses Modul hat keine Noten.
@@ -2200,6 +2728,8 @@ it: Questo modulo non ha note.
 es: Este módulo no tiene notas.
 hu: Ebben a modulban nincsenek hangjegyek.
 sr: Ovaj modul nema note.
+pl: Ten moduł nie ma nut.
+cs: Tento modul nemá žádné noty.
 
 en: It keeps the notes, volume curves, arpeggios and noise of RMT; kick, snare and bass become its own samples.
 de: Noten, Lautstärkekurven, Arpeggios und Rauschen aus RMT bleiben; Kick, Snare und Bass werden zu eigenen Samples.
@@ -2208,6 +2738,8 @@ it: Mantiene note, curve di volume, arpeggi e rumore di RMT; kick, rullante e ba
 es: Conserva las notas, curvas de volumen, arpegios y ruido de RMT; kick, caja y bajo pasan a ser muestras propias.
 hu: Megtartja az RMT hangjegyeit, hangerőgörbéit, arpeggióit és zaját; a kick, a pergő és a basszus saját hangminta lesz.
 sr: Zadržava note, krive jačine, arpeđa i šum iz RMT-a; kick, doboš i bas postaju sopstveni semplovi.
+pl: Zachowuje nuty, krzywe głośności, arpeggia i szum z RMT; stopa, werbel i bas stają się własnymi samplami.
+cs: Zachová noty, křivky hlasitosti, arpeggia a šum z RMT; z kopáku, virblu a basu se stanou vlastní samply.
 
 en: It keeps the notes and uses its own sounds.
 de: Er behält die Noten und nimmt eigene Klänge.
@@ -2216,6 +2748,8 @@ it: Mantiene le note e usa i propri suoni.
 es: Conserva las notas y usa sus propios sonidos.
 hu: Megtartja a hangjegyeket, és a saját hangjait használja.
 sr: Zadržava note i koristi svoje zvuke.
+pl: Zachowuje nuty i używa własnych dźwięków.
+cs: Zachová noty a použije vlastní zvuky.
 
 en: {0}: {1} channels, {2} bars, {3} samples in use
 de: {0}: {1} Kanäle, {2} Takte, {3} Samples benutzt
@@ -2224,6 +2758,8 @@ it: {0}: {1} canali, {2} battute, {3} campioni in uso
 es: {0}: {1} canales, {2} compases, {3} muestras en uso
 hu: {0}: {1} csatorna, {2} ütem, {3} használt hangminta
 sr: {0}: kanala {1}, taktova {2}, korišćenih semplova {3}
+pl: {0}: kanały: {1}, takty: {2}, używane sample: {3}
+cs: {0}: kanály: {1}, takty: {2}, použité samply: {3}
 
 en: {0}: {1} channels, {2} bars, {3} instruments in use
 de: {0}: {1} Kanäle, {2} Takte, {3} Instrumente benutzt
@@ -2232,6 +2768,8 @@ it: {0}: {1} canali, {2} battute, {3} strumenti in uso
 es: {0}: {1} canales, {2} compases, {3} instrumentos en uso
 hu: {0}: {1} csatorna, {2} ütem, {3} használt hangszer
 sr: {0}: kanala {1}, taktova {2}, korišćenih instrumenata {3}
+pl: {0}: kanały: {1}, takty: {2}, używane instrumenty: {3}
+cs: {0}: kanály: {1}, takty: {2}, použité nástroje: {3}
 
 en: No.
 de: Nr.
@@ -2240,6 +2778,8 @@ it: N.
 es: N.º
 hu: Szám
 sr: Br.
+pl: Nr
+cs: Č.
 
 en: Instrument in the module
 de: Instrument im Modul
@@ -2248,6 +2788,8 @@ it: Strumento nel modulo
 es: Instrumento del módulo
 hu: Hangszer a modulban
 sr: Instrument u modulu
+pl: Instrument w module
+cs: Nástroj v modulu
 
 en: Sample in the module
 de: Sample im Modul
@@ -2256,6 +2798,8 @@ it: Campione nel modulo
 es: Muestra del módulo
 hu: Hangminta a modulban
 sr: Sempl u modulu
+pl: Sample w module
+cs: Sampl v modulu
 
 en: Notes
 de: Noten
@@ -2264,6 +2808,8 @@ it: Note
 es: Notas
 hu: Hangjegyek
 sr: Note
+pl: Nuty
+cs: Noty
 
 en: Use as
 de: Verwenden als
@@ -2272,6 +2818,8 @@ it: Usa come
 es: Usar como
 hu: Szerep
 sr: Koristi kao
+pl: Użyj jako
+cs: Použít jako
 
 en: Play the sample of the module
 de: Sample des Moduls abspielen
@@ -2280,6 +2828,8 @@ it: Suona il campione del modulo
 es: Tocar la muestra del módulo
 hu: A modul hangmintájának lejátszása
 sr: Pusti sempl iz modula
+pl: Odtwórz sampel z modułu
+cs: Přehrát sampl modulu
 
 en: Listen to sample {0} of the module
 de: Sample {0} des Moduls anhören
@@ -2288,6 +2838,8 @@ it: Ascolta il campione {0} del modulo
 es: Escuchar la muestra {0} del módulo
 hu: A modul {0}. hangmintájának meghallgatása
 sr: Poslušaj sempl {0} iz modula
+pl: Posłuchaj sampla {0} z modułu
+cs: Poslech samplu {0} z modulu
 
 en: Use sample {0} as
 de: Sample {0} verwenden als
@@ -2296,6 +2848,8 @@ it: Usa il campione {0} come
 es: Usar la muestra {0} como
 hu: {0}. hangminta szerepe
 sr: Koristi sempl {0} kao
+pl: Użyj sampla {0} jako
+cs: Použít sampl {0} jako
 
 en: Octave of sample {0}
 de: Oktave von Sample {0}
@@ -2304,6 +2858,8 @@ it: Ottava del campione {0}
 es: Octava de la muestra {0}
 hu: {0}. hangminta oktávja
 sr: Oktava sempla {0}
+pl: Oktawa sampla {0}
+cs: Oktáva samplu {0}
 
 en: Play the sound of the tracker
 de: Klang des Trackers abspielen
@@ -2312,6 +2868,8 @@ it: Suona il suono del tracker
 es: Tocar el sonido del tracker
 hu: A tracker hangjának lejátszása
 sr: Pusti zvuk trekera
+pl: Odtwórz dźwięk trackera
+cs: Přehrát zvuk trackeru
 
 en: Listen to sample {0} as the tracker plays it
 de: Sample {0} so anhören, wie der Tracker es spielt
@@ -2320,6 +2878,8 @@ it: Ascolta il campione {0} come lo suona il tracker
 es: Escuchar la muestra {0} como la toca el tracker
 hu: {0}. hangminta meghallgatása, ahogy a tracker játssza
 sr: Poslušaj sempl {0} kako ga svira treker
+pl: Posłuchaj sampla {0} tak, jak gra go tracker
+cs: Poslech samplu {0} tak, jak ho hraje tracker
 
 en: This sample is left out.
 de: Dieses Sample wird weggelassen.
@@ -2328,6 +2888,8 @@ it: Questo campione è escluso.
 es: Esta muestra se omite.
 hu: Ez a hangminta kimarad.
 sr: Ovaj sempl se izostavlja.
+pl: Ten sampel jest pominięty.
+cs: Tento sampl je vynechán.
 
 en: The tracker has no sound for this sample.
 de: Der Tracker hat keinen Klang für dieses Sample.
@@ -2336,6 +2898,8 @@ it: Il tracker non ha un suono per questo campione.
 es: El tracker no tiene un sonido para esta muestra.
 hu: A trackernek nincs hangja ehhez a hangmintához.
 sr: Treker nema zvuk za ovaj sempl.
+pl: Tracker nie ma dźwięku dla tego sampla.
+cs: Tracker nemá pro tento sampl žádný zvuk.
 
 en: Kick
 de: Kick
@@ -2344,6 +2908,8 @@ it: Kick
 es: Kick
 hu: Kick
 sr: Kick
+pl: Stopa
+cs: Kopák
 
 en: Snare
 de: Snare
@@ -2352,6 +2918,8 @@ it: Rullante
 es: Caja
 hu: Pergő
 sr: Doboš
+pl: Werbel
+cs: Virbl
 
 en: Melody
 de: Melodie
@@ -2360,6 +2928,8 @@ it: Melodia
 es: Melodía
 hu: Dallam
 sr: Melodija
+pl: Melodia
+cs: Melodie
 
 en: Chords (background)
 de: Akkorde (Hintergrund)
@@ -2368,6 +2938,8 @@ it: Accordi (sottofondo)
 es: Acordes (fondo)
 hu: Akkordok (háttér)
 sr: Akordi (pozadina)
+pl: Akordy (tło)
+cs: Akordy (pozadí)
 
 en: Closed hat
 de: Hi-Hat geschlossen
@@ -2376,6 +2948,8 @@ it: Charleston chiuso
 es: Charles cerrado
 hu: Zárt cin
 sr: Zatvoreni hi-hat
+pl: Zamknięty hi-hat
+cs: Zavřený hi-hat
 
 en: Open hat
 de: Hi-Hat offen
@@ -2384,6 +2958,8 @@ it: Charleston aperto
 es: Charles abierto
 hu: Nyitott cin
 sr: Otvoreni hi-hat
+pl: Otwarty hi-hat
+cs: Otevřený hi-hat
 
 en: Clap
 de: Clap
@@ -2392,6 +2968,8 @@ it: Clap
 es: Clap
 hu: Taps
 sr: Pljesak
+pl: Clap
+cs: Clap
 
 en: Tom
 de: Tom
@@ -2400,6 +2978,8 @@ it: Tom
 es: Tom
 hu: Tam
 sr: Tom
+pl: Tom
+cs: Tom
 
 en: Leave out
 de: Weglassen
@@ -2408,6 +2988,8 @@ it: Escludi
 es: Omitir
 hu: Kihagyás
 sr: Izostavi
+pl: Pomiń
+cs: Vynechat
 
 en: This file is too big. Cut out the word first.
 de: Diese Datei ist zu groß. Schneide das Wort zuerst heraus.
@@ -2416,6 +2998,8 @@ it: Questo file è troppo grande. Ritaglia prima la parola.
 es: Este archivo es demasiado grande. Recorta antes la palabra.
 hu: Ez a fájl túl nagy. Előbb vágd ki belőle a szót.
 sr: Ovaj fajl je prevelik. Prvo iseci reč.
+pl: Ten plik jest za duży. Najpierw wytnij potrzebne słowo.
+cs: Tento soubor je příliš velký. Nejprve vystřihněte potřebné slovo.
 
 en: {0} is not a sound file that the browser can read.
 de: {0} ist keine Audiodatei, die der Browser lesen kann.
@@ -2424,6 +3008,8 @@ it: {0} non è un file audio che il browser può leggere.
 es: {0} no es un archivo de audio que el navegador pueda leer.
 hu: {0}: a böngésző nem tudja hangfájlként beolvasni.
 sr: {0} nije zvučni fajl koji pregledač može da pročita.
+pl: {0} nie jest plikiem dźwiękowym, który przeglądarka potrafi odczytać.
+cs: {0} není zvukový soubor, který prohlížeč umí přečíst.
 
 en: {0} is silent.
 de: {0} ist stumm.
@@ -2432,6 +3018,8 @@ it: {0} è silenzioso.
 es: {0} no tiene sonido.
 hu: {0}: nincs benne hang.
 sr: {0} nema zvuka.
+pl: {0} zawiera tylko ciszę.
+cs: {0} obsahuje jen ticho.
 
 en: Loaded {0}: {1} frames.
 de: {0} geladen: {1} Frames.
@@ -2440,6 +3028,8 @@ it: {0} caricato: {1} frame.
 es: {0} cargado: {1} cuadros.
 hu: Betöltve: {0}: {1} képkocka.
 sr: Učitano {0}: frejmova {1}.
+pl: Wczytano {0}, ramki: {1}.
+cs: Načteno {0}, snímky: {1}.
 
 en: Loaded {0}: {1} frames, the rest is cut off.
 de: {0} geladen: {1} Frames, der Rest ist abgeschnitten.
@@ -2448,6 +3038,8 @@ it: {0} caricato: {1} frame, il resto è tagliato.
 es: {0} cargado: {1} cuadros, el resto se ha cortado.
 hu: Betöltve: {0}: {1} képkocka, a többi levágva.
 sr: Učitano {0}: frejmova {1}, ostatak je odsečen.
+pl: Wczytano {0}, ramki: {1}, reszta została obcięta.
+cs: Načteno {0}, snímky: {1}, zbytek je odříznut.
 
 en: This module could not be converted: {0}
 de: Dieses Modul konnte nicht umgewandelt werden: {0}
@@ -2456,6 +3048,8 @@ it: Non è stato possibile convertire questo modulo: {0}
 es: No se ha podido convertir este módulo: {0}
 hu: Ezt a modult nem sikerült átalakítani: {0}
 sr: Ovaj modul nije mogao da se pretvori: {0}
+pl: Nie udało się przekonwertować modułu: {0}
+cs: Tento modul se nepodařilo převést: {0}
 
 en: This module could not be converted.
 de: Dieses Modul konnte nicht umgewandelt werden.
@@ -2464,6 +3058,8 @@ it: Non è stato possibile convertire questo modulo.
 es: No se ha podido convertir este módulo.
 hu: Ezt a modult nem sikerült átalakítani.
 sr: Ovaj modul nije mogao da se pretvori.
+pl: Nie udało się przekonwertować modułu.
+cs: Tento modul se nepodařilo převést.
 
 en: Made from {0}. Undo brings back the song from before.
 de: Aus {0} erstellt. „Rückgängig“ holt den vorigen Song zurück.
@@ -2472,6 +3068,8 @@ it: Creato da {0}. "Annulla" riporta il brano di prima.
 es: Creada a partir de {0}. «Deshacer» recupera la canción anterior.
 hu: Elkészült ebből: {0}. A Visszavonás visszahozza az előző dalt.
 sr: Napravljeno od {0}. Poništi vraća prethodnu pesmu.
+pl: Utworzono z {0}. Cofnij przywraca poprzedni utwór.
+cs: Vytvořeno z {0}. Zpět vrátí předchozí skladbu.
 
 en: Exported {0}
 de: {0} exportiert
@@ -2480,6 +3078,8 @@ it: {0} esportato
 es: {0} exportado
 hu: Exportálva: {0}
 sr: Izvezeno: {0}
+pl: Wyeksportowano {0}
+cs: Exportováno {0}
 
 en: {0}: file of this song. Save file uses this name
 de: {0}: Datei dieses Songs. „Datei speichern“ nimmt diesen Namen
@@ -2488,6 +3088,8 @@ it: {0}: file di questo brano. "Salva file" usa questo nome
 es: {0}: archivo de esta canción. «Guardar archivo» usa este nombre
 hu: {0}: a dal fájlja. A Fájl mentése ezt a nevet használja
 sr: {0}: fajl ove pesme. Sačuvaj fajl koristi ovo ime
+pl: {0}: plik tego utworu. Zapisz plik używa tej nazwy
+cs: {0}: soubor této skladby. Uložit soubor použije tento název
 
 en: {0} bytes
 de: {0} Bytes
@@ -2496,6 +3098,8 @@ it: {0} byte
 es: {0} bytes
 hu: {0} bájt
 sr: {0} B
+pl: Bajty: {0}
+cs: Bajty: {0}
 
 en: Memory {0}
 de: Speicher {0}
@@ -2504,6 +3108,8 @@ it: Memoria {0}
 es: Memoria {0}
 hu: Memória: {0}
 sr: Memorija {0}
+pl: Pamięć {0}
+cs: Paměť {0}
 
 en: Player
 de: Player
@@ -2512,6 +3118,8 @@ it: Player
 es: Player
 hu: Lejátszó
 sr: Plejer
+pl: Player
+cs: Přehrávač
 
 en: Player with SID pulse
 de: Player mit SID-Puls
@@ -2520,6 +3128,8 @@ it: Player con impulso SID
 es: Player con pulso SID
 hu: Lejátszó SID-pulzussal
 sr: Plejer sa SID pulsom
+pl: Player z pulsem SID
+cs: Přehrávač s pulzem SID
 
 en: Player with tones
 de: Player mit Tönen
@@ -2528,6 +3138,8 @@ it: Player con toni
 es: Player con tonos
 hu: Lejátszó hangokkal
 sr: Plejer sa tonovima
+pl: Player z tonami
+cs: Přehrávač s tóny
 
 en: Player with SID pulse and tones
 de: Player mit SID-Puls und Tönen
@@ -2536,6 +3148,8 @@ it: Player con impulso SID e toni
 es: Player con pulso SID y tonos
 hu: Lejátszó SID-pulzussal és hangokkal
 sr: Plejer sa SID pulsom i tonovima
+pl: Player z pulsem SID i tonami
+cs: Přehrávač s pulzem SID a tóny
 
 en: Samples
 de: Samples
@@ -2544,6 +3158,8 @@ it: Campioni
 es: Muestras
 hu: Hangminták
 sr: Semplovi
+pl: Sample
+cs: Samply
 
 en: {0} of 256 frames
 de: {0} von 256 Frames
@@ -2552,6 +3168,8 @@ it: {0} frame su 256
 es: {0} de 256 cuadros
 hu: {0} / 256 képkocka
 sr: {0} od 256 frejmova
+pl: {0} z 256 ramek
+cs: {0} z 256 snímků
 
 en: Opened. Undo brings back the song from before.
 de: Geöffnet. „Rückgängig“ holt den vorigen Song zurück.
@@ -2560,6 +3178,8 @@ it: Aperto. "Annulla" riporta il brano di prima.
 es: Abierta. «Deshacer» recupera la canción anterior.
 hu: Megnyitva. A Visszavonás visszahozza az előző dalt.
 sr: Otvoreno. Poništi vraća prethodnu pesmu.
+pl: Otwarto. Cofnij przywraca poprzedni utwór.
+cs: Otevřeno. Zpět vrátí předchozí skladbu.
 
 en: New song. Undo brings back the song from before.
 de: Neuer Song. „Rückgängig“ holt den vorigen Song zurück.
@@ -2568,6 +3188,8 @@ it: Nuovo brano. "Annulla" riporta il brano di prima.
 es: Canción nueva. «Deshacer» recupera la canción anterior.
 hu: Új dal. A Visszavonás visszahozza az előző dalt.
 sr: Nova pesma. Poništi vraća prethodnu pesmu.
+pl: Nowy utwór. Cofnij przywraca poprzedni utwór.
+cs: Nová skladba. Zpět vrátí předchozí skladbu.
 
 en: Song cleared, all sounds are still here. Undo brings it back.
 de: Song geleert, alle Klänge sind noch da. „Rückgängig“ holt ihn zurück.
@@ -2576,6 +3198,8 @@ it: Brano svuotato, tutti i suoni ci sono ancora. "Annulla" lo riporta.
 es: Canción vaciada, todos los sonidos siguen aquí. «Deshacer» la recupera.
 hu: A dal kiürítve, minden hang megmaradt. A Visszavonás visszahozza.
 sr: Pesma je ispražnjena, svi zvuci su još tu. Poništi je vraća.
+pl: Utwór wyczyszczony, wszystkie dźwięki zostały. Cofnij go przywraca.
+cs: Skladba vymazána, všechny zvuky zůstaly. Zpět ji vrátí.
 
 en: unknown version
 de: unbekannte Version
@@ -2584,6 +3208,8 @@ it: versione sconosciuta
 es: versión desconocida
 hu: ismeretlen verzió
 sr: nepoznata verzija
+pl: nieznana wersja
+cs: neznámá verze
 
 en: {0} was saved with a newer tracker ({1}). This is version {2}.
 de: {0} wurde mit einem neueren Tracker gespeichert ({1}). Dies ist Version {2}.
@@ -2592,6 +3218,8 @@ it: {0} è stato salvato con un tracker più recente ({1}). Questa è la version
 es: {0} se guardó con un tracker más nuevo ({1}). Esta es la versión {2}.
 hu: {0}: újabb trackerrel mentve ({1}). Ez a {2} verzió.
 sr: {0} je sačuvan novijim trekerom ({1}). Ovo je verzija {2}.
+pl: {0} zapisano w nowszym trackerze ({1}). To jest wersja {2}.
+cs: {0} byl uložen v novějším trackeru ({1}). Toto je verze {2}.
 
 en: {0} is not a song from this tracker.
 de: {0} ist kein Song aus diesem Tracker.
@@ -2600,6 +3228,8 @@ it: {0} non è un brano di questo tracker.
 es: {0} no es una canción de este tracker.
 hu: {0}: nem ennek a trackernek a dala.
 sr: {0} nije pesma iz ovog trekera.
+pl: {0} nie jest utworem z tego trackera.
+cs: {0} není skladba z tohoto trackeru.
 
 en: Opened {0}
 de: {0} geöffnet
@@ -2608,6 +3238,8 @@ it: {0} aperto
 es: {0} abierto
 hu: Megnyitva: {0}
 sr: Otvoreno: {0}
+pl: Otwarto {0}
+cs: Otevřeno {0}
 
 en: Opened {0}, saved with version {1}
 de: {0} geöffnet, gespeichert mit Version {1}
@@ -2616,6 +3248,8 @@ it: {0} aperto, salvato con la versione {1}
 es: {0} abierto, guardado con la versión {1}
 hu: Megnyitva: {0}, mentve ezzel a verzióval: {1}
 sr: Otvoreno: {0}, sačuvano verzijom {1}
+pl: Otwarto {0}, zapisano w wersji {1}
+cs: Otevřeno {0}, uloženo ve verzi {1}
 
 en: 255 bars are possible.
 de: Es sind 255 Takte möglich.
@@ -2624,6 +3258,8 @@ it: Sono possibili 255 battute.
 es: Se permiten 255 compases.
 hu: 255 ütem lehetséges.
 sr: Moguće je 255 taktova.
+pl: Możliwe jest 255 taktów.
+cs: Možných je 255 taktů.
 
 en: One bar has to stay.
 de: Ein Takt muss bleiben.
@@ -2632,6 +3268,8 @@ it: Deve restare una battuta.
 es: Tiene que quedar un compás.
 hu: Egy ütemnek maradnia kell.
 sr: Jedan takt mora da ostane.
+pl: Jeden takt musi zostać.
+cs: Jeden takt musí zůstat.
 
 en: After the last bar the song goes on at bar {0}.
 de: Nach dem letzten Takt geht der Song bei Takt {0} weiter.
@@ -2640,6 +3278,8 @@ it: Dopo l'ultima battuta il brano riprende dalla battuta {0}.
 es: Tras el último compás la canción sigue en el compás {0}.
 hu: Az utolsó ütem után a dal itt folytatódik: {0}. ütem.
 sr: Posle poslednjeg takta pesma se nastavlja od takta {0}.
+pl: Po ostatnim takcie utwór wraca do taktu {0}.
+cs: Po posledním taktu skladba pokračuje taktem {0}.
 
 en: Copied {0} {1}
 de: {0} {1} kopiert
@@ -2648,6 +3288,8 @@ it: {0} {1} copiato
 es: {0} {1} copiado
 hu: Másolva: {0} {1}
 sr: Kopirano: {0} {1}
+pl: Skopiowano {0} {1}
+cs: Zkopírováno {0} {1}
 
 en: The copied pattern belongs to {0}.
 de: Das kopierte Pattern gehört zu {0}.
@@ -2656,6 +3298,8 @@ it: Il pattern copiato appartiene a {0}.
 es: El pattern copiado pertenece a {0}.
 hu: A másolt pattern ehhez tartozik: {0}.
 sr: Kopirani patern pripada kanalu: {0}.
+pl: Skopiowany pattern należy do kanału {0}.
+cs: Zkopírovaný pattern patří ke kanálu {0}.
 
 en: Tracksuit blue
 de: Trainingsanzugblau
@@ -2664,6 +3308,8 @@ it: Blu tuta
 es: Azul chándal
 hu: Melegítőkék
 sr: Plava trenerka
+pl: Dresowy niebieski
+cs: Teplákově modrá
 
 en: Concrete
 de: Beton
@@ -2672,6 +3318,8 @@ it: Cemento
 es: Hormigón
 hu: Beton
 sr: Beton
+pl: Beton
+cs: Beton
 
 en: 800XL brown
 de: 800XL-Braun
@@ -2680,6 +3328,8 @@ it: Marrone 800XL
 es: Marrón 800XL
 hu: 800XL-barna
 sr: 800XL braon
+pl: Brąz 800XL
+cs: Hnědá 800XL
 
 en: Green screen
 de: Grüner Monitor
@@ -2688,6 +3338,8 @@ it: Schermo verde
 es: Pantalla verde
 hu: Zöld monitor
 sr: Zeleni ekran
+pl: Zielony monitor
+cs: Zelený monitor
 
 en: Workbench grey
 de: Workbench-Grau
@@ -2696,6 +3348,8 @@ it: Grigio Workbench
 es: Gris Workbench
 hu: Workbench-szürke
 sr: Workbench siva
+pl: Szary Workbench
+cs: Šedý Workbench
 
 en: Daylight
 de: Tageslicht
@@ -2704,6 +3358,8 @@ it: Luce diurna
 es: Luz de día
 hu: Nappali fény
 sr: Dnevno svetlo
+pl: Światło dzienne
+cs: Denní světlo
 
 en: High contrast
 de: Hoher Kontrast
@@ -2712,6 +3368,8 @@ it: Alto contrasto
 es: Alto contraste
 hu: Nagy kontraszt
 sr: Visok kontrast
+pl: Wysoki kontrast
+cs: Vysoký kontrast
 
 en: The kick and bass sounds take {0} frames, the player can hold 256. Shorten sounds or use fewer different notes.
 de: Die Kick- und Bassklänge brauchen {0} Frames, der Player fasst 256. Kürze Klänge oder benutze weniger verschiedene Noten.
@@ -2720,6 +3378,8 @@ it: I suoni di kick e basso occupano {0} frame, il player ne contiene 256. Accor
 es: Los sonidos de kick y bajo ocupan {0} cuadros y en el player caben 256. Acorta sonidos o usa menos notas distintas.
 hu: A kick- és basszushangok {0} képkockát foglalnak, a lejátszóba 256 fér. Rövidítsd a hangokat, vagy használj kevesebb különböző hangjegyet.
 sr: Kick i bas zvuci zauzimaju frejmova: {0}, a u plejer staje 256. Skrati zvuke ili koristi manje različitih nota.
+pl: Dźwięki stopy i basu zajmują ramek: {0}, a player mieści 256. Skróć dźwięki lub użyj mniej różnych nut.
+cs: Zvuky kopáku a basu zabírají snímků: {0}, přehrávač jich pojme 256. Zkraťte zvuky nebo použijte méně různých not.
 
 en: {0} different patterns, 256 are possible.
 de: {0} verschiedene Patterns, möglich sind 256.
@@ -2728,6 +3388,8 @@ it: {0} pattern diversi, ne sono possibili 256.
 es: {0} patterns distintos, se permiten 256.
 hu: {0} különböző pattern, 256 lehetséges.
 sr: Različitih paterna: {0}, moguće je 256.
+pl: Różne patterny: {0}, możliwe jest 256.
+cs: Různé patterny: {0}, možných je 256.
 
 en: {0} bars, 255 are possible.
 de: {0} Takte, möglich sind 255.
@@ -2736,6 +3398,8 @@ it: {0} battute, ne sono possibili 255.
 es: {0} compases, se permiten 255.
 hu: {0} ütem, 255 lehetséges.
 sr: Taktova: {0}, moguće je 255.
+pl: Takty: {0}, możliwe jest 255.
+cs: Takty: {0}, možných je 255.
 
 en: The lead uses {0} different pairs of instrument and note, 254 are possible.
 de: Der Lead benutzt {0} verschiedene Paare aus Instrument und Note, möglich sind 254.
@@ -2744,6 +3408,8 @@ it: Il lead usa {0} coppie diverse di strumento e nota, ne sono possibili 254.
 es: El lead usa {0} pares distintos de instrumento y nota, se permiten 254.
 hu: A lead {0} különböző hangszer–hangjegy párt használ, 254 lehetséges.
 sr: Lead koristi različitih parova instrumenta i note: {0}, moguća su 254.
+pl: Lead używa różnych par instrumentu i nuty: {0}, możliwe są 254.
+cs: Lead používá různých dvojic nástroje a noty: {0}, možných je 254.
 
 en: {0} different lead pitches, 256 are possible.
 de: {0} verschiedene Lead-Tonhöhen, möglich sind 256.
@@ -2752,6 +3418,8 @@ it: {0} altezze diverse per il lead, ne sono possibili 256.
 es: {0} alturas distintas en el lead, se permiten 256.
 hu: {0} különböző lead-hangmagasság, 256 lehetséges.
 sr: Različitih visina za lead: {0}, moguće je 256.
+pl: Różne wysokości leadu: {0}, możliwe jest 256.
+cs: Různé výšky leadu: {0}, možných je 256.
 
 en: The arpeggios need {0} different groups of four notes, 64 are possible.
 de: Die Arpeggios brauchen {0} verschiedene Vierergruppen von Noten, möglich sind 64.
@@ -2760,6 +3428,8 @@ it: Gli arpeggi richiedono {0} gruppi diversi di quattro note, ne sono possibili
 es: Los arpegios necesitan {0} grupos distintos de cuatro notas, se permiten 64.
 hu: Az arpeggiókhoz {0} különböző négyhangos csoport kell, 64 lehetséges.
 sr: Arpeđima treba različitih grupa od četiri note: {0}, moguće su 64.
+pl: Arpeggia wymagają różnych grup po cztery nuty: {0}, możliwe są 64.
+cs: Arpeggia potřebují různých skupin po čtyřech notách: {0}, možných je 64.
 
 en: More than 16 different vibratos are used.
 de: Es werden mehr als 16 verschiedene Vibratos benutzt.
@@ -2768,6 +3438,8 @@ it: Si usano più di 16 vibrati diversi.
 es: Se usan más de 16 vibratos distintos.
 hu: Több mint 16 különböző vibrato van használatban.
 sr: Koristi se više od 16 različitih vibrata.
+pl: Użyto więcej niż 16 różnych vibrato.
+cs: Používá se více než 16 různých vibrat.
 
 en: More than 4 different SID pulse movements (width from and to) are used.
 de: Es werden mehr als 4 verschiedene SID-Puls-Bewegungen (Breite von und bis) benutzt.
@@ -2776,6 +3448,8 @@ it: Si usano più di 4 movimenti diversi dell'impulso SID (ampiezza da e a).
 es: Se usan más de 4 movimientos distintos de pulso SID (ancho desde y hasta).
 hu: Több mint 4 különböző SID-pulzusmozgás van használatban (szélesség ettől–eddig).
 sr: Koristi se više od 4 različita kretanja SID pulsa (širina od i do).
+pl: Użyto więcej niż 4 różnych ruchów pulsu SID (szerokość od i do).
+cs: Používají se více než 4 různé pohyby pulzu SID (šířka od a do).
 
 en: The volume curves take {0} frames, 4096 are possible.
 de: Die Lautstärkekurven brauchen {0} Frames, möglich sind 4096.
@@ -2784,6 +3458,8 @@ it: Le curve di volume occupano {0} frame, ne sono possibili 4096.
 es: Las curvas de volumen ocupan {0} cuadros, se permiten 4096.
 hu: A hangerőgörbék {0} képkockát foglalnak, 4096 lehetséges.
 sr: Krive jačine zauzimaju frejmova: {0}, moguće je 4096.
+pl: Krzywe głośności zajmują ramek: {0}, możliwe jest 4096.
+cs: Křivky hlasitosti zabírají snímků: {0}, možných je 4096.
 
 en: Channel 3 uses {0} different pairs of sound and note, {1} are possible.
 de: Kanal 3 benutzt {0} verschiedene Paare aus Klang und Note, möglich sind {1}.
@@ -2792,6 +3468,8 @@ it: Il canale 3 usa {0} coppie diverse di suono e nota, ne sono possibili {1}.
 es: El canal 3 usa {0} pares distintos de sonido y nota, se permiten {1}.
 hu: A 3. csatorna {0} különböző hang–hangjegy párt használ, {1} lehetséges.
 sr: Kanal 3 koristi različitih parova zvuka i note: {0}, moguće je {1}.
+pl: Kanał 3 używa różnych par dźwięku i nuty: {0}, możliwych jest {1}.
+cs: Kanál 3 používá různých dvojic zvuku a noty: {0}, možných je {1}.
 
 en: The drums are too long: 256 frames in all are possible.
 de: Die Drums sind zu lang: Insgesamt sind 256 Frames möglich.
@@ -2800,6 +3478,8 @@ it: Le percussioni sono troppo lunghe: in tutto sono possibili 256 frame.
 es: La percusión es demasiado larga: se permiten 256 cuadros en total.
 hu: A dobok túl hosszúak: összesen 256 képkocka lehetséges.
 sr: Bubnjevi su predugi: moguće je ukupno 256 frejmova.
+pl: Perkusja jest za długa: łącznie możliwe jest 256 ramek.
+cs: Bicí jsou příliš dlouhé: celkem je možných 256 snímků.
 
 en: The file is too short for a MOD.
 de: Die Datei ist zu kurz für ein MOD.
@@ -2808,6 +3488,8 @@ it: Il file è troppo corto per un MOD.
 es: El archivo es demasiado corto para un MOD.
 hu: A fájl túl rövid egy MOD-hoz.
 sr: Fajl je prekratak za MOD.
+pl: Plik jest za krótki jak na MOD.
+cs: Soubor je na MOD příliš krátký.
 
 en: This is not a MOD with 31 samples. Other formats (S3M, IT, old MODs with 15 samples, packed files) cannot be read.
 de: Das ist kein MOD mit 31 Samples. Andere Formate (S3M, IT, alte MODs mit 15 Samples, gepackte Dateien) können nicht gelesen werden.
@@ -2816,6 +3498,8 @@ it: Non è un MOD con 31 campioni. Altri formati (S3M, IT, vecchi MOD con 15 cam
 es: No es un MOD con 31 muestras. No se pueden leer otros formatos (S3M, IT, MOD antiguos con 15 muestras, archivos comprimidos).
 hu: Ez nem 31 hangmintás MOD. Más formátum (S3M, IT, régi, 15 hangmintás MOD, tömörített fájl) nem olvasható.
 sr: Ovo nije MOD sa 31 semplom. Drugi formati (S3M, IT, stari MOD sa 15 semplova, pakovani fajlovi) ne mogu da se pročitaju.
+pl: To nie jest MOD z 31 samplami. Innych formatów (S3M, IT, stare MOD-y z 15 samplami, pliki spakowane) nie można odczytać.
+cs: Toto není MOD s 31 samply. Jiné formáty (S3M, IT, staré MODy s 15 samply, zabalené soubory) nelze přečíst.
 
 en: The song list of this MOD is damaged.
 de: Die Songliste dieses MODs ist beschädigt.
@@ -2824,6 +3508,8 @@ it: La lista del brano di questo MOD è danneggiata.
 es: La lista de la canción de este MOD está dañada.
 hu: Ennek a MOD-nak sérült a dallistája.
 sr: Lista pesme u ovom MOD-u je oštećena.
+pl: Lista utworu w tym pliku MOD jest uszkodzona.
+cs: Seznam skladby v tomto souboru MOD je poškozený.
 
 en: This MOD is not complete: notes are missing at the end.
 de: Dieses MOD ist nicht vollständig: Am Ende fehlen Noten.
@@ -2832,6 +3518,8 @@ it: Questo MOD è incompleto: mancano note alla fine.
 es: Este MOD está incompleto: faltan notas al final.
 hu: Ez a MOD nem teljes: a végéről hangjegyek hiányoznak.
 sr: Ovaj MOD nije potpun: na kraju nedostaju note.
+pl: Ten MOD jest niekompletny: na końcu brakuje nut.
+cs: Tento MOD není úplný: na konci chybí noty.
 
 en: This XM is not complete.
 de: Dieses XM ist nicht vollständig.
@@ -2840,6 +3528,8 @@ it: Questo XM è incompleto.
 es: Este XM está incompleto.
 hu: Ez az XM nem teljes.
 sr: Ovaj XM nije potpun.
+pl: Ten XM jest niekompletny.
+cs: Tento XM není úplný.
 
 en: This XM was saved with a very old version of the format and cannot be read.
 de: Dieses XM wurde mit einer sehr alten Version des Formats gespeichert und kann nicht gelesen werden.
@@ -2848,6 +3538,8 @@ it: Questo XM è stato salvato con una versione molto vecchia del formato e non 
 es: Este XM se guardó con una versión muy antigua del formato y no se puede leer.
 hu: Ezt az XM-et a formátum nagyon régi változatával mentették, nem olvasható.
 sr: Ovaj XM je sačuvan veoma starom verzijom formata i ne može da se pročita.
+pl: Ten XM zapisano w bardzo starej wersji formatu i nie można go odczytać.
+cs: Tento XM byl uložen ve velmi staré verzi formátu a nelze ho přečíst.
 
 en: The header of this XM is damaged.
 de: Der Kopf dieses XM ist beschädigt.
@@ -2856,6 +3548,8 @@ it: L'intestazione di questo XM è danneggiata.
 es: La cabecera de este XM está dañada.
 hu: Ennek az XM-nek sérült a fejléce.
 sr: Zaglavlje ovog XM-a je oštećeno.
+pl: Nagłówek tego pliku XM jest uszkodzony.
+cs: Hlavička tohoto souboru XM je poškozená.
 
 en: The rows are too fast for the tracker: {0} rows of the module are one step.
 de: Die Zeilen sind zu schnell für den Tracker: {0} Zeilen des Moduls sind ein Schritt.
@@ -2864,6 +3558,8 @@ it: Le righe sono troppo veloci per il tracker: {0} righe del modulo fanno un pa
 es: Las filas son demasiado rápidas para el tracker: {0} filas del módulo son un paso.
 hu: A sorok túl gyorsak a trackernek: a modul {0} sora egy lépés.
 sr: Redovi su prebrzi za treker: redova modula u jednom koraku: {0}.
+pl: Wiersze są za szybkie dla trackera: na jeden krok przypada wierszy modułu: {0}.
+cs: Řádky jsou pro tracker příliš rychlé: na jeden krok připadá řádků modulu: {0}.
 
 en: The module needs {0} frames for a step, the tracker takes {1}.
 de: Das Modul braucht {0} Frames pro Schritt, der Tracker nimmt {1}.
@@ -2872,6 +3568,8 @@ it: Il modulo richiede {0} frame per passo, il tracker ne usa {1}.
 es: El módulo necesita {0} cuadros por paso, el tracker usa {1}.
 hu: A modulnak {0} képkocka kell egy lépéshez, a tracker {1} képkockát használ.
 sr: Modulu treba frejmova po koraku: {0}, a treker uzima {1}.
+pl: Moduł wymaga ramek na krok: {0}, tracker używa {1}.
+cs: Modul potřebuje snímků na krok: {0}, tracker použije {1}.
 
 en: The module changes its speed; the song has one speed.
 de: Das Modul wechselt sein Tempo; der Song hat nur eines.
@@ -2880,6 +3578,8 @@ it: Il modulo cambia velocità; il brano ne ha una sola.
 es: El módulo cambia de velocidad; la canción tiene una sola.
 hu: A modul tempója változik; a dalnak egy tempója van.
 sr: Modul menja tempo; pesma ima jedan tempo.
+pl: Moduł zmienia tempo; utwór ma jedno tempo.
+cs: Modul mění tempo; skladba má jedno tempo.
 
 en: Channel 3 has no room for {0} of the chords: they are single notes.
 de: Kanal 3 hat keinen Platz für {0} der Akkorde: Sie sind einzelne Noten.
@@ -2888,6 +3588,8 @@ it: Il canale 3 non ha posto per {0} degli accordi: sono note singole.
 es: El canal 3 no tiene sitio para {0} de los acordes: son notas sueltas.
 hu: A 3. csatornán {0} akkordnak nincs hely: egyes hangok lettek belőlük.
 sr: Kanal 3 nema mesta za sve akorde: {0} su pojedinačne note.
+pl: Na kanale 3 nie ma miejsca dla części akordów ({0}): są pojedynczymi nutami.
+cs: Na kanálu 3 není místo pro část akordů ({0}): jsou z nich jednotlivé noty.
 
 en: To make it fit, the second voice and the quiet notes were left out.
 de: Damit es passt, wurden die zweite Stimme und die leisen Noten weggelassen.
@@ -2896,6 +3598,8 @@ it: Per farlo stare, la seconda voce e le note deboli sono state escluse.
 es: Para que quepa, se han omitido la segunda voz y las notas suaves.
 hu: Hogy beleférjen, a második szólam és a halk hangok kimaradtak.
 sr: Da bi stalo, izostavljeni su drugi glas i tihe note.
+pl: Aby wszystko się zmieściło, pominięto drugi głos i ciche nuty.
+cs: Aby se vše vešlo, byl vynechán druhý hlas a tiché noty.
 
 en: To make it fit, the second voice was left out.
 de: Damit es passt, wurde die zweite Stimme weggelassen.
@@ -2904,6 +3608,8 @@ it: Per farlo stare, la seconda voce è stata esclusa.
 es: Para que quepa, se ha omitido la segunda voz.
 hu: Hogy beleférjen, a második szólam kimaradt.
 sr: Da bi stalo, izostavljen je drugi glas.
+pl: Aby wszystko się zmieściło, pominięto drugi głos.
+cs: Aby se vše vešlo, byl vynechán druhý hlas.
 
 en: Only the first {0} of {1} bars fit.
 de: Nur die ersten {0} von {1} Takten passen hinein.
@@ -2912,6 +3618,8 @@ it: Ci stanno solo le prime {0} battute su {1}.
 es: Solo caben los primeros {0} de {1} compases.
 hu: Csak az első {0} ütem fér be, összesen {1} van.
 sr: Staje samo prvih {0} od {1} taktova.
+pl: Mieszczą się tylko pierwsze takty: {0} z {1}.
+cs: Vejdou se jen první takty: {0} z {1}.
 
 en: No melody was found: set a sample to Melody.
 de: Keine Melodie gefunden: Stelle ein Sample auf „Melodie“.
@@ -2920,6 +3628,8 @@ it: Nessuna melodia trovata: imposta un campione su "Melodia".
 es: No se ha encontrado melodía: pon una muestra en «Melodía».
 hu: Nem találtam dallamot: állíts egy hangmintát erre: Dallam.
 sr: Melodija nije nađena: podesi neki sempl na Melodija.
+pl: Nie znaleziono melodii: ustaw jeden sampel jako Melodia.
+cs: Nebyla nalezena melodie: nastavte jeden sampl jako Melodie.
 
 en: This RMT file is not complete.
 de: Diese RMT-Datei ist nicht vollständig.
@@ -2928,6 +3638,8 @@ it: Questo file RMT è incompleto.
 es: Este archivo RMT está incompleto.
 hu: Ez az RMT-fájl nem teljes.
 sr: Ovaj RMT fajl nije potpun.
+pl: Ten plik RMT jest niekompletny.
+cs: Tento soubor RMT není úplný.
 
 en: This is not an RMT song with 4 or 8 channels.
 de: Das ist kein RMT-Song mit 4 oder 8 Kanälen.
@@ -2936,6 +3648,8 @@ it: Non è un brano RMT a 4 o 8 canali.
 es: No es una canción RMT de 4 u 8 canales.
 hu: Ez nem 4 vagy 8 csatornás RMT-dal.
 sr: Ovo nije RMT pesma sa 4 ili 8 kanala.
+pl: To nie jest utwór RMT z 4 lub 8 kanałami.
+cs: Toto není skladba RMT se 4 nebo 8 kanály.
 
 en: This RMT song has a newer format and cannot be read.
 de: Dieser RMT-Song hat ein neueres Format und kann nicht gelesen werden.
@@ -2944,6 +3658,8 @@ it: Questo brano RMT ha un formato più recente e non si può leggere.
 es: Esta canción RMT tiene un formato más nuevo y no se puede leer.
 hu: Ennek az RMT-dalnak újabb a formátuma, nem olvasható.
 sr: Ova RMT pesma ima noviji format i ne može da se pročita.
+pl: Ten utwór RMT ma nowszy format i nie można go odczytać.
+cs: Tato skladba RMT má novější formát a nelze ji přečíst.
 
 en: The header of this RMT song is damaged.
 de: Der Kopf dieses RMT-Songs ist beschädigt.
@@ -2952,6 +3668,8 @@ it: L'intestazione di questo brano RMT è danneggiata.
 es: La cabecera de esta canción RMT está dañada.
 hu: Ennek az RMT-dalnak sérült a fejléce.
 sr: Zaglavlje ove RMT pesme je oštećeno.
+pl: Nagłówek tego utworu RMT jest uszkodzony.
+cs: Hlavička této skladby RMT je poškozená.
 
 en: This RMT song has no notes.
 de: Dieser RMT-Song hat keine Noten.
@@ -2960,6 +3678,8 @@ it: Questo brano RMT non ha note.
 es: Esta canción RMT no tiene notas.
 hu: Ebben az RMT-dalban nincsenek hangjegyek.
 sr: Ova RMT pesma nema note.
+pl: Ten utwór RMT nie ma nut.
+cs: Tato skladba RMT nemá žádné noty.
 
 en: Less: {0}
 de: Weniger: {0}
@@ -2968,6 +3688,8 @@ it: Meno: {0}
 es: Menos: {0}
 hu: Kevesebb: {0}
 sr: Manje: {0}
+pl: Mniej: {0}
+cs: Méně: {0}
 
 en: More: {0}
 de: Mehr: {0}
@@ -2976,6 +3698,8 @@ it: Più: {0}
 es: Más: {0}
 hu: Több: {0}
 sr: Više: {0}
+pl: Więcej: {0}
+cs: Více: {0}
 
 en: Saved {0}
 de: {0} gespeichert
@@ -2984,6 +3708,8 @@ it: Salvato {0}
 es: Guardado: {0}
 hu: Mentve: {0}
 sr: Sačuvano: {0}
+pl: Zapisano {0}
+cs: Uloženo {0}
 
 en: {0} could not be saved: {1}
 de: {0} konnte nicht gespeichert werden: {1}
@@ -2992,6 +3718,8 @@ it: Impossibile salvare {0}: {1}
 es: No se pudo guardar {0}: {1}
 hu: Nem sikerült menteni: {0}: {1}
 sr: {0} nije mogao da se sačuva: {1}
+pl: Nie udało się zapisać {0}: {1}
+cs: {0} se nepodařilo uložit: {1}
 
 en: {0} is too big for this tracker.
 de: {0} ist zu groß für diesen Tracker.
@@ -3000,6 +3728,8 @@ it: {0} è troppo grande per questo tracker.
 es: {0} es demasiado grande para este tracker.
 hu: {0} túl nagy ehhez a trackerhez.
 sr: {0} je prevelik za ovaj tracker.
+pl: {0} jest za duży dla tego trackera.
+cs: {0} je pro tento tracker příliš velký.
 
 en: The last song is damaged and could not be opened. This is a demo song.
 de: Der letzte Song ist beschädigt und konnte nicht geöffnet werden. Das hier ist ein Demosong.
@@ -3008,3 +3738,705 @@ it: L'ultimo brano è danneggiato e non è stato possibile aprirlo. Questo è un
 es: La última canción está dañada y no se pudo abrir. Esta es una canción de demostración.
 hu: Az utolsó dal sérült, nem lehetett megnyitni. Ez egy demódal.
 sr: Poslednja pesma je oštećena i nije mogla da se otvori. Ovo je demo pesma.
+pl: Ostatni utwór jest uszkodzony i nie można go otworzyć. To jest utwór demo.
+cs: Poslední skladba je poškozená a nelze ji otevřít. Toto je demo skladba.
+
+en: Plays the whole song from the first bar. Key: Ctrl + Space
+de: Spielt den ganzen Song ab dem ersten Takt. Taste: Strg + Leertaste
+fr: Joue tout le morceau depuis la première mesure. Touche : Ctrl + Espace
+it: Suona tutto il brano dalla prima battuta. Tasto: Ctrl + Spazio
+es: Toca toda la canción desde el primer compás. Tecla: Ctrl + Espacio
+hu: Lejátssza az egész dalt az első ütemtől. Billentyű: Ctrl + Szóköz
+sr: Pušta celu pesmu od prvog takta. Taster: Ctrl + Razmak
+pl: Gra cały utwór od pierwszego taktu. Klawisz: Ctrl + Spacja
+cs: Přehraje celou skladbu od prvního taktu. Klávesa: Ctrl + Mezerník
+
+en: Repeats only the selected bar. Key: Shift + Space
+de: Wiederholt nur den gewählten Takt. Taste: Umschalt + Leertaste
+fr: Répète seulement la mesure choisie. Touche : Maj + Espace
+it: Ripete solo la battuta scelta. Tasto: Maiusc + Spazio
+es: Repite solo el compás elegido. Tecla: Mayús + Espacio
+hu: Csak a kijelölt ütemet ismétli. Billentyű: Shift + Szóköz
+sr: Ponavlja samo izabrani takt. Taster: Shift + Razmak
+pl: Powtarza tylko wybrany takt. Klawisz: Shift + Spacja
+cs: Opakuje jen vybraný takt. Klávesa: Shift + Mezerník
+
+en: The song list and the pattern move along while the song plays
+de: Songliste und Pattern laufen beim Abspielen mit
+fr: La liste et le pattern défilent pendant la lecture
+it: La lista e il pattern scorrono durante la riproduzione
+es: La lista y el pattern avanzan mientras suena la canción
+hu: A dallista és a pattern lejátszás közben együtt halad a dallal
+sr: Lista i patern se pomeraju dok pesma svira
+pl: Lista taktów i pattern przesuwają się podczas odtwarzania
+cs: Seznam taktů a pattern se při přehrávání posouvají
+
+en: Starts a new song with four bars, a kick and a bass. Undo brings the old song back
+de: Beginnt einen neuen Song mit vier Takten, Kick und Bass. Rückgängig holt den alten Song zurück
+fr: Commence un nouveau morceau avec quatre mesures, un kick et une basse. Annuler rétablit l'ancien
+it: Inizia un nuovo brano con quattro battute, una cassa e un basso. Annulla riporta il brano di prima
+es: Empieza una canción nueva con cuatro compases, un bombo y un bajo. Deshacer recupera la anterior
+hu: Új dalt kezd négy ütemmel, lábdobbal és basszussal. A visszavonás visszahozza a régi dalt
+sr: Počinje novu pesmu sa četiri takta, bas bubnjem i basom. Poništavanje vraća staru pesmu
+pl: Zaczyna nowy utwór z czterema taktami, stopą i basem. Cofnij przywraca poprzedni utwór
+cs: Začne novou skladbu se čtyřmi takty, kopákem a basem. Zpět vrátí předchozí skladbu
+
+en: Finished songs to listen to and to change. Undo brings your song back
+de: Fertige Songs zum Anhören und Verändern. Rückgängig holt deinen Song zurück
+fr: Des morceaux finis à écouter et à modifier. Annuler rétablit le vôtre
+it: Brani pronti da ascoltare e modificare. Annulla riporta il tuo brano
+es: Canciones terminadas para escuchar y cambiar. Deshacer recupera la tuya
+hu: Kész dalok hallgatásra és módosításra. A visszavonás visszahozza a saját dalodat
+sr: Gotove pesme za slušanje i menjanje. Poništavanje vraća tvoju pesmu
+pl: Gotowe utwory do słuchania i zmieniania. Cofnij przywraca twój utwór
+cs: Hotové skladby k poslechu a úpravám. Zpět vrátí vaši skladbu
+
+en: Opens a song of this tracker (.json.hbs), or a MOD, XM or RMT file
+de: Öffnet einen Song dieses Trackers (.json.hbs) oder eine MOD-, XM- oder RMT-Datei
+fr: Ouvre un morceau de ce tracker (.json.hbs) ou un fichier MOD, XM ou RMT
+it: Apre un brano di questo tracker (.json.hbs) o un file MOD, XM o RMT
+es: Abre una canción de este tracker (.json.hbs) o un archivo MOD, XM o RMT
+hu: Megnyitja e tracker egyik dalát (.json.hbs) vagy egy MOD-, XM- vagy RMT-fájlt
+sr: Otvara pesmu ovog trackera (.json.hbs) ili MOD, XM ili RMT fajl
+pl: Otwiera utwór tego trackera (.json.hbs) albo plik MOD, XM lub RMT
+cs: Otevře skladbu tohoto trackeru (.json.hbs) nebo soubor MOD, XM či RMT
+
+en: Saves the song as a file. Chrome and Edge on a computer ask for folder and name
+de: Speichert den Song als Datei. Chrome und Edge am Computer fragen nach Ordner und Name
+fr: Enregistre le morceau dans un fichier. Chrome et Edge sur ordinateur demandent le dossier et le nom
+it: Salva il brano in un file. Chrome e Edge sul computer chiedono cartella e nome
+es: Guarda la canción en un archivo. Chrome y Edge en el ordenador preguntan carpeta y nombre
+hu: Fájlba menti a dalt. Számítógépen a Chrome és az Edge megkérdezi a mappát és a nevet
+sr: Čuva pesmu kao fajl. Chrome i Edge na računaru pitaju za fasciklu i ime
+pl: Zapisuje utwór jako plik. Chrome i Edge na komputerze pytają o folder i nazwę
+cs: Uloží skladbu jako soubor. Chrome a Edge na počítači se zeptají na složku a název
+
+en: Makes an Atari program, MADS source or a .wav file out of the song
+de: Macht aus dem Song ein Atari-Programm, MADS-Quelltext oder eine .wav-Datei
+fr: Fait du morceau un programme Atari, une source MADS ou un fichier .wav
+it: Trasforma il brano in un programma Atari, in un sorgente MADS o in un file .wav
+es: Convierte la canción en un programa de Atari, código fuente MADS o un archivo .wav
+hu: Atari programot, MADS forrást vagy .wav fájlt készít a dalból
+sr: Pravi od pesme Atari program, MADS izvorni kod ili .wav fajl
+pl: Tworzy z utworu program na Atari, źródło MADS lub plik .wav
+cs: Vytvoří ze skladby program pro Atari, zdrojový kód MADS nebo soubor .wav
+
+en: Takes back the last change. Key: Ctrl + Z
+de: Nimmt die letzte Änderung zurück. Taste: Strg + Z
+fr: Annule la dernière modification. Touche : Ctrl + Z
+it: Annulla l'ultima modifica. Tasto: Ctrl + Z
+es: Deshace el último cambio. Tecla: Ctrl + Z
+hu: Visszavonja az utolsó módosítást. Billentyű: Ctrl + Z
+sr: Poništava poslednju izmenu. Taster: Ctrl + Z
+pl: Cofa ostatnią zmianę. Klawisz: Ctrl + Z
+cs: Vrátí poslední změnu. Klávesa: Ctrl + Z
+
+en: Brings back what was undone. Key: Ctrl + Y
+de: Stellt das Zurückgenommene wieder her. Taste: Strg + Y
+fr: Rétablit ce qui a été annulé. Touche : Ctrl + Y
+it: Ripristina ciò che è stato annullato. Tasto: Ctrl + Y
+es: Recupera lo que se deshizo. Tecla: Ctrl + Y
+hu: Visszahozza a visszavont módosítást. Billentyű: Ctrl + Y
+sr: Vraća ono što je poništeno. Taster: Ctrl + Y
+pl: Przywraca cofniętą zmianę. Klawisz: Ctrl + Y
+cs: Obnoví vrácenou změnu. Klávesa: Ctrl + Y
+
+en: Adds a bar with empty patterns after this one
+de: Fügt nach diesem Takt einen mit leeren Patterns ein
+fr: Ajoute après celle-ci une mesure avec des patterns vides
+it: Aggiunge dopo questa una battuta con pattern vuoti
+es: Añade después de este un compás con patterns vacíos
+hu: Üres patternekkel új ütemet szúr be ez után
+sr: Dodaje posle ovog takt sa praznim paternima
+pl: Dodaje po tym takcie nowy z pustymi patternami
+cs: Přidá za tento takt nový s prázdnými patterny
+
+en: Adds the same bar again after this one, with the same patterns
+de: Fügt denselben Takt noch einmal ein, mit denselben Patterns
+fr: Ajoute encore la même mesure après celle-ci, avec les mêmes patterns
+it: Aggiunge di nuovo la stessa battuta, con gli stessi pattern
+es: Añade otra vez el mismo compás, con los mismos patterns
+hu: Még egyszer beszúrja ugyanezt az ütemet, ugyanazokkal a patternekkel
+sr: Dodaje isti takt još jednom, sa istim paternima
+pl: Dodaje ten sam takt jeszcze raz, z tymi samymi patternami
+cs: Přidá stejný takt ještě jednou, se stejnými patterny
+
+en: Takes this bar out of the song list. Its patterns stay
+de: Nimmt diesen Takt aus der Songliste. Seine Patterns bleiben erhalten
+fr: Retire cette mesure de la liste. Ses patterns restent
+it: Toglie questa battuta dalla lista. I suoi pattern restano
+es: Quita este compás de la lista. Sus patterns se conservan
+hu: Kiveszi ezt az ütemet a dallistából. A patternjei megmaradnak
+sr: Uklanja ovaj takt sa liste. Njegovi paterni ostaju
+pl: Usuwa ten takt z listy. Jego patterny zostają
+cs: Odebere tento takt ze seznamu. Jeho patterny zůstanou
+
+en: At its end the song goes on at this bar, again and again
+de: Am Ende geht der Song immer wieder bei diesem Takt weiter
+fr: À la fin, le morceau reprend toujours à cette mesure
+it: Alla fine il brano riprende ogni volta da questa battuta
+es: Al final, la canción sigue siempre en este compás
+hu: A dal a végén mindig ennél az ütemnél folytatódik
+sr: Na kraju se pesma uvek nastavlja od ovog takta
+pl: Na końcu utwór za każdym razem wraca do tego taktu
+cs: Na konci skladba vždy znovu pokračuje od tohoto taktu
+
+en: Bass note of the bar. Bass steps marked R play it
+de: Basston des Takts. Bass-Schritte mit R spielen ihn
+fr: Note de basse de la mesure. Les pas de basse marqués R la jouent
+it: Nota di basso della battuta. I passi di basso con R la suonano
+es: Nota de bajo del compás. Los pasos de bajo con R la tocan
+hu: Az ütem basszushangja. Az R jelű basszuslépések ezt játsszák
+sr: Bas nota takta. Koraci basa sa oznakom R sviraju nju
+pl: Nuta basowa taktu. Grają ją kroki basu oznaczone R
+cs: Basová nota taktu. Hrají ji kroky basu označené R
+
+en: Kicks, snares, basses, guitars and voices: samples on POKEY channel 4
+de: Kicks, Snares, Bässe, Gitarren und Stimmen: Samples auf POKEY-Kanal 4
+fr: Kicks, caisses claires, basses, guitares et voix : samples sur le canal 4 du POKEY
+it: Casse, rullanti, bassi, chitarre e voci: campioni sul canale 4 del POKEY
+es: Bombos, cajas, bajos, guitarras y voces: samples en el canal 4 de POKEY
+hu: Lábdobok, pergők, basszusok, gitárok és hangok: minták a POKEY 4-es csatornáján
+sr: Bas bubnjevi, doboši, basovi, gitare i glasovi: semplovi na POKEY kanalu 4
+pl: Stopy, werble, basy, gitary i głosy: sample na kanale 4 POKEY-a
+cs: Kopáky, virbly, basy, kytary a hlasy: samply na kanálu 4 čipu POKEY
+
+en: Instruments of the melody voice on POKEY channels 1+2
+de: Instrumente der Melodiestimme auf den POKEY-Kanälen 1+2
+fr: Instruments de la voix mélodique sur les canaux 1+2 du POKEY
+it: Strumenti della voce melodica sui canali 1+2 del POKEY
+es: Instrumentos de la voz melódica en los canales 1+2 de POKEY
+hu: A dallamszólam hangszerei a POKEY 1+2-es csatornáin
+sr: Instrumenti melodijskog glasa na POKEY kanalima 1+2
+pl: Instrumenty głosu melodycznego na kanałach 1+2 POKEY-a
+cs: Nástroje melodického hlasu na kanálech 1+2 čipu POKEY
+
+en: Hats, claps and tones on POKEY channel 3
+de: Hi-Hats, Claps und Töne auf POKEY-Kanal 3
+fr: Charleys, claps et tons sur le canal 3 du POKEY
+it: Charleston, clap e toni sul canale 3 del POKEY
+es: Charles, claps y tonos en el canal 3 de POKEY
+hu: Cintányérok, tapsok és hangok a POKEY 3-as csatornáján
+sr: Hi-hat, pljesak i tonovi na POKEY kanalu 3
+pl: Hi-haty, clapy i tony na kanale 3 POKEY-a
+cs: Hi-haty, clapy a tóny na kanálu 3 čipu POKEY
+
+en: Bass note and pad notes for the bars, and chords for the lead
+de: Basston und Pad-Noten für die Takte und Akkorde für den Lead
+fr: Note de basse et notes de nappe des mesures, et accords pour le lead
+it: Nota di basso e note del pad per le battute, e accordi per il lead
+es: Nota de bajo y notas del pad para los compases, y acordes para el lead
+hu: Basszushang és pad-hangok az ütemekhez, valamint akkordok a leadhez
+sr: Bas nota i note pada za taktove, i akordi za lead
+pl: Nuta basowa i nuty padu dla taktów oraz akordy dla leadu
+cs: Basová nota a noty padu pro takty a akordy pro lead
+
+en: Adds a copy to the list, so that you can change it
+de: Fügt der Liste eine Kopie hinzu, die du verändern kannst
+fr: Ajoute à la liste une copie que vous pouvez modifier
+it: Aggiunge alla lista una copia da modificare
+es: Añade a la lista una copia que puedes cambiar
+hu: Módosítható másolatot ad a listához
+sr: Dodaje na listu kopiju koju možeš da menjaš
+pl: Dodaje do listy kopię, którą można zmieniać
+cs: Přidá do seznamu kopii, kterou lze měnit
+
+en: Only instruments that no pattern uses can go
+de: Nur Instrumente, die kein Pattern benutzt, lassen sich löschen
+fr: Seuls les instruments qu'aucun pattern n'utilise peuvent être supprimés
+it: Si possono eliminare solo gli strumenti che nessun pattern usa
+es: Solo se pueden borrar instrumentos que ningún pattern usa
+hu: Csak olyan hangszer törölhető, amelyet egy pattern sem használ
+sr: Mogu se obrisati samo instrumenti koje nijedan patern ne koristi
+pl: Można usunąć tylko instrumenty, których nie używa żaden pattern
+cs: Smazat lze jen nástroje, které nepoužívá žádný pattern
+
+en: Adds a new sound with useful settings
+de: Fügt einen neuen Klang mit brauchbaren Einstellungen hinzu
+fr: Ajoute un nouveau son avec des réglages utiles
+it: Aggiunge un nuovo suono con impostazioni utili
+es: Añade un sonido nuevo con ajustes útiles
+hu: Új hangot ad hozzá hasznos beállításokkal
+sr: Dodaje novi zvuk sa korisnim podešavanjima
+pl: Dodaje nowy dźwięk z przydatnymi ustawieniami
+cs: Přidá nový zvuk s použitelným nastavením
+
+en: Adds a lead instrument that sounds like a guitar: SID pulse with vibrato
+de: Fügt ein Lead-Instrument hinzu, das wie eine Gitarre klingt: SID-Puls mit Vibrato
+fr: Ajoute un instrument lead qui sonne comme une guitare : pulse SID avec vibrato
+it: Aggiunge uno strumento lead che suona come una chitarra: impulso SID con vibrato
+es: Añade un instrumento lead que suena como una guitarra: pulso SID con vibrato
+hu: Gitárszerű lead hangszert ad hozzá: SID-impulzus vibratóval
+sr: Dodaje lead instrument koji zvuči kao gitara: SID puls sa vibratom
+pl: Dodaje instrument lead brzmiący jak gitara: puls SID z vibrato
+cs: Přidá leadový nástroj, který zní jako kytara: pulz SID s vibratem
+
+en: Moves all notes of this lead pattern
+de: Verschiebt alle Noten dieses Lead-Patterns
+fr: Déplace toutes les notes de ce pattern lead
+it: Sposta tutte le note di questo pattern lead
+es: Mueve todas las notas de este pattern de lead
+hu: A lead pattern összes hangját eltolja
+sr: Pomera sve note ovog lead paterna
+pl: Przesuwa wszystkie nuty tego patternu leadu
+cs: Posune všechny noty tohoto patternu leadu
+
+en: How far the cursor moves after each note. 0 = it stays
+de: Wie weit der Cursor nach jeder Note rückt. 0 = er bleibt stehen
+fr: De combien le curseur avance après chaque note. 0 = il reste
+it: Di quanto avanza il cursore dopo ogni nota. 0 = resta fermo
+es: Cuánto avanza el cursor después de cada nota. 0 = se queda
+hu: Mennyit lép a kurzor minden hang után. 0 = helyben marad
+sr: Koliko se kursor pomera posle svake note. 0 = ostaje na mestu
+pl: O ile przesuwa się kursor po każdej nucie. 0 = zostaje w miejscu
+cs: O kolik se kurzor posune po každé notě. 0 = zůstane stát
+
+en: Adds a root. Then choose it for a bar in the song list
+de: Fügt einen Grundton hinzu. Wähle ihn danach in der Songliste für einen Takt
+fr: Ajoute une fondamentale. Choisissez-la ensuite pour une mesure dans la liste
+it: Aggiunge una fondamentale. Poi sceglila per una battuta nella lista
+es: Añade una fundamental. Después elígela para un compás en la lista
+hu: Új alaphangot ad hozzá. Ezután válaszd ki egy ütemhez a dallistában
+sr: Dodaje osnovni ton. Zatim ga izaberi za takt na listi
+pl: Dodaje prymę. Potem wybierz ją dla taktu na liście
+cs: Přidá základní tón. Pak ho v seznamu vyberte pro některý takt
+
+en: Adds a chord of four notes for lead instruments that play chords
+de: Fügt einen Akkord aus vier Noten für Lead-Instrumente hinzu, die Akkorde spielen
+fr: Ajoute un accord de quatre notes pour les instruments lead qui jouent des accords
+it: Aggiunge un accordo di quattro note per gli strumenti lead che suonano accordi
+es: Añade un acorde de cuatro notas para los instrumentos lead que tocan acordes
+hu: Négyhangú akkordot ad hozzá az akkordokat játszó lead hangszerekhez
+sr: Dodaje akord od četiri note za lead instrumente koji sviraju akorde
+pl: Dodaje akord z czterech nut dla instrumentów lead grających akordy
+cs: Přidá akord ze čtyř not pro leadové nástroje, které hrají akordy
+
+en: Pitch in hertz at the end of the kick
+de: Tonhöhe in Hertz am Ende der Kick
+fr: Hauteur en hertz à la fin du kick
+it: Altezza in hertz alla fine della cassa
+es: Altura en hercios al final del bombo
+hu: Hangmagasság hertzben a lábdob végén
+sr: Visina u hercima na kraju bas bubnja
+pl: Wysokość w hercach na końcu stopy
+cs: Výška v hertzech na konci kopáku
+
+en: How much higher the kick starts. More = harder click
+de: Wie viel höher die Kick beginnt. Mehr = härterer Klick
+fr: De combien le kick commence plus haut. Plus = clic plus dur
+it: Quanto più in alto inizia la cassa. Di più = clic più duro
+es: Cuánto más alto empieza el bombo. Más = clic más duro
+hu: Mennyivel magasabbról indul a lábdob. Több = keményebb kattanás
+sr: Koliko više počinje bas bubanj. Više = tvrđi klik
+pl: O ile wyżej zaczyna się stopa. Więcej = twardszy klik
+cs: O kolik výše kopák začíná. Více = tvrdší klik
+
+en: How fast the pitch falls
+de: Wie schnell die Tonhöhe fällt
+fr: Vitesse à laquelle la hauteur descend
+it: Quanto velocemente scende l'altezza
+es: Con qué rapidez baja la altura
+hu: Milyen gyorsan esik a hangmagasság
+sr: Koliko brzo visina pada
+pl: Jak szybko opada wysokość dźwięku
+cs: Jak rychle výška klesá
+
+en: How fast the sound gets quieter. 0 = not at all
+de: Wie schnell der Klang leiser wird. 0 = gar nicht
+fr: Vitesse à laquelle le son faiblit. 0 = pas du tout
+it: Quanto velocemente il suono si affievolisce. 0 = per niente
+es: Con qué rapidez se apaga el sonido. 0 = nada
+hu: Milyen gyorsan halkul a hang. 0 = egyáltalán nem
+sr: Koliko brzo zvuk postaje tiši. 0 = nimalo
+pl: Jak szybko dźwięk cichnie. 0 = wcale
+cs: Jak rychle zvuk slábne. 0 = vůbec
+
+en: Mixes in noise: for snares, claps and crashes
+de: Mischt Rauschen dazu: für Snares, Claps und Crashs
+fr: Ajoute du bruit : pour caisses claires, claps et crashs
+it: Aggiunge rumore: per rullanti, clap e crash
+es: Mezcla ruido: para cajas, claps y crashes
+hu: Zajt kever hozzá: pergőhöz, tapshoz és beütőhöz
+sr: Dodaje šum: za doboše, pljeskove i kreševe
+pl: Dodaje szum: do werbli, clapów i crashy
+cs: Přimíchá šum: pro virbly, clapy a crashe
+
+en: How fast the noise ends
+de: Wie schnell das Rauschen endet
+fr: Vitesse à laquelle le bruit s'arrête
+it: Quanto velocemente finisce il rumore
+es: Con qué rapidez termina el ruido
+hu: Milyen gyorsan szűnik meg a zaj
+sr: Koliko brzo šum nestaje
+pl: Jak szybko kończy się szum
+cs: Jak rychle šum skončí
+
+en: Volume before the distortion
+de: Lautstärke vor der Verzerrung
+fr: Volume avant la distorsion
+it: Volume prima della distorsione
+es: Volumen antes de la distorsión
+hu: Hangerő a torzítás előtt
+sr: Jačina pre izobličenja
+pl: Głośność przed przesterowaniem
+cs: Hlasitost před zkreslením
+
+en: Distortion: louder and rougher
+de: Verzerrung: lauter und rauer
+fr: Distorsion : plus fort et plus rugueux
+it: Distorsione: più forte e più ruvido
+es: Distorsión: más fuerte y más áspero
+hu: Torzítás: hangosabb és durvább
+sr: Izobličenje: glasnije i grublje
+pl: Przesterowanie: głośniej i ostrzej
+cs: Zkreslení: hlasitěji a drsněji
+
+en: How much of this waveform is in the sound. Saw is bright, square hollow, sine soft
+de: Anteil dieser Wellenform am Klang. Sägezahn ist hell, Rechteck hohl, Sinus weich
+fr: Part de cette forme d'onde dans le son. La dent de scie est brillante, le carré creux, le sinus doux
+it: Quanto di questa forma d'onda c'è nel suono. Il dente di sega è brillante, il quadro cavo, il seno morbido
+es: Cuánto hay de esta onda en el sonido. La sierra es brillante, la cuadrada hueca, el seno suave
+hu: Mennyi van ebből a hullámformából a hangban. A fűrész fényes, a négyszög üreges, a szinusz lágy
+sr: Koliko ovog talasa ima u zvuku. Testera je svetla, četvrtka šuplja, sinus mek
+pl: Udział tej fali w dźwięku. Piła jest jasna, prostokąt pusty w środku, sinus miękki
+cs: Podíl této vlny ve zvuku. Pila je jasná, obdélník dutý, sinus měkký
+
+en: 0.5 sounds hollow, near 0 or 1 it sounds thin
+de: 0.5 klingt hohl, nahe 0 oder 1 klingt es dünn
+fr: 0.5 sonne creux, près de 0 ou 1 le son est mince
+it: 0.5 suona cavo, vicino a 0 o 1 suona sottile
+es: 0.5 suena hueco, cerca de 0 o 1 suena fino
+hu: 0.5 üreges hangzású, 0 vagy 1 közelében vékony
+sr: 0.5 zvuči šuplje, blizu 0 ili 1 zvuči tanko
+pl: 0.5 brzmi głucho, blisko 0 lub 1 brzmi cienko
+cs: 0.5 zní dutě, blízko 0 nebo 1 zní tence
+
+en: Where the filter ends up, in hertz. Lower = darker
+de: Wo der Filter endet, in Hertz. Tiefer = dunkler
+fr: Où le filtre s'arrête, en hertz. Plus bas = plus sombre
+it: Dove si ferma il filtro, in hertz. Più basso = più scuro
+es: Dónde acaba el filtro, en hercios. Más bajo = más oscuro
+hu: Ahová a szűrő beáll, hertzben. Alacsonyabb = sötétebb
+sr: Gde se filter zaustavlja, u hercima. Niže = tamnije
+pl: Gdzie zatrzymuje się filtr, w hercach. Niżej = ciemniej
+cs: Kde se filtr zastaví, v hertzech. Níže = temněji
+
+en: How much brighter the start of the note is
+de: Wie viel heller der Anfang der Note ist
+fr: De combien le début de la note est plus brillant
+it: Quanto è più brillante l'inizio della nota
+es: Cuánto más brillante es el principio de la nota
+hu: Mennyivel fényesebb a hang eleje
+sr: Koliko je početak note svetliji
+pl: O ile jaśniejszy jest początek nuty
+cs: O kolik jasnější je začátek noty
+
+en: How fast the filter closes. Slow = wow, fast = click
+de: Wie schnell der Filter schließt. Langsam = Wow, schnell = Klick
+fr: Vitesse de fermeture du filtre. Lent = wow, rapide = clic
+it: Quanto velocemente si chiude il filtro. Lento = wow, veloce = clic
+es: Con qué rapidez se cierra el filtro. Lento = wow, rápido = clic
+hu: Milyen gyorsan zár a szűrő. Lassú = wow, gyors = kattanás
+sr: Koliko brzo se filter zatvara. Sporo = vau, brzo = klik
+pl: Jak szybko zamyka się filtr. Wolno = wow, szybko = klik
+cs: Jak rychle se filtr zavírá. Pomalu = wow, rychle = klik
+
+en: A whistling peak at the filter: the acid sound
+de: Eine pfeifende Spitze am Filter: der Acid-Klang
+fr: Un pic sifflant au niveau du filtre : le son acid
+it: Un picco che fischia sul filtro: il suono acid
+es: Un pico que silba en el filtro: el sonido acid
+hu: Fütyülő csúcs a szűrőnél: az acid hangzás
+sr: Zviždeći vrh na filteru: acid zvuk
+pl: Gwiżdżący szczyt przy filtrze: brzmienie acid
+cs: Pískavá špička na filtru: zvuk acid
+
+en: The note starts higher and falls
+de: Die Note beginnt höher und fällt
+fr: La note commence plus haut et descend
+it: La nota inizia più in alto e scende
+es: La nota empieza más alta y baja
+hu: A hang magasabbról indul és leesik
+sr: Nota počinje više i spušta se
+pl: Nuta zaczyna się wyżej i opada
+cs: Nota začíná výše a klesá
+
+en: How fast the note starts. Low = soft
+de: Wie schnell die Note einsetzt. Niedrig = weich
+fr: Vitesse à laquelle la note démarre. Bas = doux
+it: Quanto velocemente parte la nota. Basso = morbido
+es: Con qué rapidez empieza la nota. Bajo = suave
+hu: Milyen gyorsan szólal meg a hang. Alacsony = lágy
+sr: Koliko brzo nota počinje. Nisko = meko
+pl: Jak szybko zaczyna się nuta. Mało = miękko
+cs: Jak rychle nota nastoupí. Málo = měkce
+
+en: One note, or a ready rhythm of three steps for the step after a kick
+de: Eine Note oder ein fertiger Rhythmus aus drei Schritten für den Schritt nach einer Kick
+fr: Une note, ou un rythme prêt de trois pas pour le pas après un kick
+it: Una nota, o un ritmo pronto di tre passi per il passo dopo una cassa
+es: Una nota, o un ritmo hecho de tres pasos para el paso después de un bombo
+hu: Egy hang, vagy kész, háromlépéses ritmus a lábdob utáni lépésre
+sr: Jedna nota, ili gotov ritam od tri koraka za korak posle bas bubnja
+pl: Jedna nuta albo gotowy rytm na trzy kroki, do kroku po stopie
+cs: Jedna nota, nebo hotový rytmus na tři kroky pro krok po kopáku
+
+en: Mixes the pad notes of the root into the bass, as a soft chord
+de: Mischt die Pad-Noten des Grundtons als weichen Akkord in den Bass
+fr: Mélange à la basse les notes de nappe de la fondamentale, en accord doux
+it: Mescola nel basso le note del pad della fondamentale, come accordo morbido
+es: Mezcla en el bajo las notas del pad de la fundamental, como acorde suave
+hu: Az alaphang pad-hangjait lágy akkordként a basszusba keveri
+sr: Meša note pada osnovnog tona u bas, kao mek akord
+pl: Dodaje do basu nuty padu z prymy jako miękki akord
+cs: Přimíchá do basu noty padu základního tónu jako měkký akord
+
+en: Makes the pad wider, as if several voices sing
+de: Macht das Pad breiter, als würden mehrere Stimmen singen
+fr: Élargit la nappe, comme si plusieurs voix chantaient
+it: Rende il pad più ampio, come se cantassero più voci
+es: Hace el pad más ancho, como si cantaran varias voces
+hu: Szélesebbé teszi a padot, mintha több hang énekelne
+sr: Čini pad širim, kao da peva više glasova
+pl: Poszerza pad, jakby śpiewało kilka głosów
+cs: Rozšíří pad, jako by zpívalo více hlasů
+
+en: Power chord = root, fifth and octave. Or an octave, or one string
+de: Powerchord = Grundton, Quinte und Oktave. Oder eine Oktave oder eine Saite
+fr: Power chord = fondamentale, quinte et octave. Ou une octave, ou une corde
+it: Power chord = fondamentale, quinta e ottava. Oppure un'ottava, o una corda
+es: Power chord = fundamental, quinta y octava. O una octava, o una cuerda
+hu: Power chord = alaphang, kvint és oktáv. Vagy oktáv, vagy egy húr
+sr: Power chord = osnovni ton, kvinta i oktava. Ili oktava, ili jedna žica
+pl: Power chord = pryma, kwinta i oktawa. Albo oktawa, albo jedna struna
+cs: Power chord = základní tón, kvinta a oktáva. Nebo oktáva, nebo jedna struna
+
+en: The amplifier, from almost clean to full distortion
+de: Der Verstärker, von fast sauber bis voll verzerrt
+fr: L'ampli, de presque clair à saturé à fond
+it: L'amplificatore, da quasi pulito a distorsione piena
+es: El amplificador, de casi limpio a distorsión total
+hu: Az erősítő, a majdnem tisztától a teljes torzításig
+sr: Pojačalo, od skoro čistog do punog izobličenja
+pl: Wzmacniacz, od prawie czystego do pełnego przesterowania
+cs: Zesilovač, od téměř čistého po plné zkreslení
+
+en: Lower = duller, higher = brighter
+de: Niedriger = dumpfer, höher = heller
+fr: Plus bas = plus sourd, plus haut = plus brillant
+it: Più basso = più sordo, più alto = più brillante
+es: Más bajo = más apagado, más alto = más brillante
+hu: Alacsonyabb = tompább, magasabb = fényesebb
+sr: Niže = muklije, više = svetlije
+pl: Niżej = bardziej głucho, wyżej = jaśniej
+cs: Níže = tupěji, výše = jasněji
+
+en: 0 = the strings ring, 0.8 = short chugs
+de: 0 = die Saiten klingen aus, 0.8 = kurze, abgedämpfte Schläge
+fr: 0 = les cordes résonnent, 0.8 = coups courts et étouffés
+it: 0 = le corde suonano libere, 0.8 = colpi corti e smorzati
+es: 0 = las cuerdas suenan libres, 0.8 = golpes cortos y apagados
+hu: 0 = a húrok kicsengenek, 0.8 = rövid, tompított ütések
+sr: 0 = žice odzvanjaju, 0.8 = kratki, prigušeni udarci
+pl: 0 = struny wybrzmiewają, 0.8 = krótkie, tłumione uderzenia
+cs: 0 = struny znějí volně, 0.8 = krátké tlumené údery
+
+en: Noise when the string is hit
+de: Geräusch beim Anschlagen der Saite
+fr: Bruit quand la corde est frappée
+it: Rumore quando si colpisce la corda
+es: Ruido al golpear la cuerda
+hu: Zaj a húr megpendítésekor
+sr: Šum pri udarcu u žicu
+pl: Szum przy uderzeniu struny
+cs: Šum při úderu do struny
+
+en: Starts lower and slides up to the note
+de: Beginnt tiefer und gleitet zur Note hinauf
+fr: Commence plus bas et glisse vers la note
+it: Inizia più in basso e scivola fino alla nota
+es: Empieza más abajo y sube deslizándose hasta la nota
+hu: Mélyebbről indul és felcsúszik a hangra
+sr: Počinje niže i klizi naviše do note
+pl: Zaczyna się niżej i wślizguje na nutę
+cs: Začíná níže a vyjede k notě
+
+en: A kick in the same sample, because the channel plays only one sound at a time
+de: Eine Kick im selben Sample, denn der Kanal spielt immer nur einen Klang
+fr: Un kick dans le même sample, car le canal ne joue qu'un son à la fois
+it: Una cassa nello stesso campione, perché il canale suona un solo suono alla volta
+es: Un bombo en el mismo sample, porque el canal solo toca un sonido a la vez
+hu: Lábdob ugyanabban a mintában, mert a csatorna egyszerre csak egy hangot játszik
+sr: Bas bubanj u istom semplu, jer kanal svira samo jedan zvuk odjednom
+pl: Stopa w tym samym samplu, bo kanał gra tylko jeden dźwięk naraz
+cs: Kopák ve stejném samplu, protože kanál hraje vždy jen jeden zvuk
+
+en: Cuts off the beginning of the recording
+de: Schneidet den Anfang der Aufnahme ab
+fr: Coupe le début de l'enregistrement
+it: Taglia l'inizio della registrazione
+es: Corta el principio de la grabación
+hu: Levágja a felvétel elejét
+sr: Seče početak snimka
+pl: Obcina początek nagrania
+cs: Ořízne začátek nahrávky
+
+en: Faster is also higher. 1 = as recorded
+de: Schneller ist auch höher. 1 = wie aufgenommen
+fr: Plus rapide est aussi plus aigu. 1 = comme enregistré
+it: Più veloce è anche più alto. 1 = come registrato
+es: Más rápido es también más agudo. 1 = como se grabó
+hu: A gyorsabb egyben magasabb is. 1 = az eredeti felvétel
+sr: Brže je i više. 1 = kao na snimku
+pl: Szybciej oznacza też wyżej. 1 = jak nagrano
+cs: Rychleji znamená i výše. 1 = jak bylo nahráno
+
+en: Makes a voice clearer
+de: Macht eine Stimme deutlicher
+fr: Rend une voix plus claire
+it: Rende una voce più chiara
+es: Hace una voz más clara
+hu: Érthetőbbé teszi a beszédet
+sr: Čini glas razgovetnijim
+pl: Czyni głos wyraźniejszym
+cs: Hlas bude srozumitelnější
+
+en: Pure is clean, buzz is rough, noise is for effects, SID pulse moves as on the C64
+de: Rein ist sauber, Buzz ist rau, Rauschen ist für Effekte, SID-Puls bewegt sich wie auf dem C64
+fr: Pur est net, buzz est rugueux, le bruit sert aux effets, le pulse SID bouge comme sur le C64
+it: Puro è pulito, buzz è ruvido, il rumore serve per gli effetti, l'impulso SID si muove come sul C64
+es: Pura es limpia, buzz es áspera, el ruido es para efectos, el pulso SID se mueve como en el C64
+hu: A tiszta sima, a buzz érdes, a zaj effektekhez való, a SID-impulzus úgy mozog, mint a C64-en
+sr: Čista je glatka, buzz je grub, šum je za efekte, SID puls se kreće kao na C64
+pl: Czysty jest gładki, brzęczenie szorstkie, szum służy do efektów, puls SID porusza się jak na C64
+cs: Čistý je hladký, bzučení drsné, šum je na efekty, pulz SID se pohybuje jako na C64
+
+en: Single notes, four notes in fast change, or the chords of the tab Roots and chords
+de: Einzelne Noten, vier Noten in schnellem Wechsel oder die Akkorde aus dem Reiter mit den Grundtönen
+fr: Des notes seules, quatre notes en alternance rapide, ou les accords de l'onglet des fondamentales
+it: Note singole, quattro note in rapida alternanza, o gli accordi della scheda delle fondamentali
+es: Notas sueltas, cuatro notas en cambio rápido, o los acordes de la pestaña de las fundamentales
+hu: Egyes hangok, négy gyorsan váltakozó hang, vagy az alaphangok lapján lévő akkordok
+sr: Pojedinačne note, četiri note u brzoj smeni ili akordi sa kartice osnovnih tonova
+pl: Pojedyncze nuty, cztery nuty w szybkiej zmianie albo akordy z karty Prymy i akordy
+cs: Jednotlivé noty, čtyři noty v rychlém střídání, nebo akordy z karty Základní tóny a akordy
+
+en: One end of the movement, in percent. 50 = full square, 5 = thin
+de: Ein Ende der Bewegung, in Prozent. 50 = volles Rechteck, 5 = dünn
+fr: Une extrémité du mouvement, en pour cent. 50 = carré plein, 5 = mince
+it: Un estremo del movimento, in percento. 50 = quadra piena, 5 = sottile
+es: Un extremo del movimiento, en porcentaje. 50 = cuadrada completa, 5 = fino
+hu: A mozgás egyik vége, százalékban. 50 = teljes négyszög, 5 = vékony
+sr: Jedan kraj kretanja, u procentima. 50 = puna četvrtka, 5 = tanko
+pl: Jeden koniec ruchu, w procentach. 50 = pełny prostokąt, 5 = cienko
+cs: Jeden konec pohybu, v procentech. 50 = plný obdélník, 5 = tence
+
+en: How fast the width moves
+de: Wie schnell sich die Breite bewegt
+fr: Vitesse à laquelle la largeur change
+it: Quanto velocemente si muove la larghezza
+es: Con qué rapidez se mueve la anchura
+hu: Milyen gyorsan mozog a szélesség
+sr: Koliko brzo se širina menja
+pl: Jak szybko zmienia się szerokość
+cs: Jak rychle se šířka mění
+
+en: Four distances from the note you play. 0 3 7 12 = minor, 0 4 7 12 = major
+de: Vier Abstände von der gespielten Note. 0 3 7 12 = Moll, 0 4 7 12 = Dur
+fr: Quatre écarts depuis la note jouée. 0 3 7 12 = mineur, 0 4 7 12 = majeur
+it: Quattro distanze dalla nota suonata. 0 3 7 12 = minore, 0 4 7 12 = maggiore
+es: Cuatro distancias desde la nota que tocas. 0 3 7 12 = menor, 0 4 7 12 = mayor
+hu: Négy távolság a lejátszott hangtól. 0 3 7 12 = moll, 0 4 7 12 = dúr
+sr: Četiri razmaka od odsvirane note. 0 3 7 12 = mol, 0 4 7 12 = dur
+pl: Cztery odległości od granej nuty. 0 3 7 12 = moll, 0 4 7 12 = dur
+cs: Čtyři vzdálenosti od hrané noty. 0 3 7 12 = moll, 0 4 7 12 = dur
+
+en: When the next note of the chord comes. Every second frame is slower and rougher
+de: Wann die nächste Note des Akkords kommt. Jedes zweite Frame ist langsamer und rauer
+fr: Quand vient la note suivante de l'accord. Toutes les deux trames : plus lent et plus rugueux
+it: Quando arriva la nota successiva dell'accordo. Un frame su due è più lento e più ruvido
+es: Cuándo llega la siguiente nota del acorde. Cada dos cuadros es más lento y más áspero
+hu: Mikor jön az akkord következő hangja. A minden második képkocka lassabb és érdesebb
+sr: Kada dolazi sledeća nota akorda. Svaki drugi frejm je sporije i grublje
+pl: Kiedy pojawia się następna nuta akordu. Co drugą ramkę jest wolniej i szorstko
+cs: Kdy přijde další nota akordu. Každý druhý snímek je pomalejší a drsnější
+
+en: Slides from the last note to the new one. 1 = fast, 5 = slow
+de: Gleitet von der letzten Note zur neuen. 1 = schnell, 5 = langsam
+fr: Glisse de la dernière note à la nouvelle. 1 = rapide, 5 = lent
+it: Scivola dall'ultima nota a quella nuova. 1 = veloce, 5 = lento
+es: Se desliza de la última nota a la nueva. 1 = rápido, 5 = lento
+hu: Az előző hangról az újra csúszik. 1 = gyors, 5 = lassú
+sr: Klizi od poslednje note do nove. 1 = brzo, 5 = sporo
+pl: Płynnie przechodzi z ostatniej nuty do nowej. 1 = szybko, 5 = wolno
+cs: Klouže z poslední noty na novou. 1 = rychle, 5 = pomalu
+
+en: How strong the note wobbles. 100 % = as drawn in the shape
+de: Wie stark die Note schwankt. 100 % = wie in der Form gezeichnet
+fr: Force de l'ondulation de la note. 100 % = comme la forme dessinée
+it: Quanto oscilla la nota. 100 % = come nella forma disegnata
+es: Cuánto oscila la nota. 100 % = como la forma dibujada
+hu: Milyen erősen hullámzik a hang. 100 % = ahogy a forma rajzolva van
+sr: Koliko jako nota treperi. 100 % = kao nacrtani oblik
+pl: Jak mocno faluje nuta. 100 % = jak narysowany kształt
+cs: Jak silně se nota vlní. 100 % = jako nakreslený tvar
+
+en: Frames before the vibrato begins. Late sounds more natural
+de: Frames bis zum Beginn des Vibratos. Spät klingt natürlicher
+fr: Trames avant le début du vibrato. Tard sonne plus naturel
+it: Frame prima che inizi il vibrato. Tardi suona più naturale
+es: Cuadros hasta que empieza el vibrato. Tarde suena más natural
+hu: Képkockák a vibrato kezdetéig. A késői természetesebben hangzik
+sr: Frejmovi pre početka vibrata. Kasnije zvuči prirodnije
+pl: Ramki do początku vibrato. Późniejsze brzmi naturalniej
+cs: Snímky do začátku vibrata. Pozdější zní přirozeněji
+
+en: Draw the volume yourself, or set it with attack, decay, sustain and release
+de: Zeichne die Lautstärke selbst oder stelle sie mit Attack, Decay, Sustain und Release ein
+fr: Dessinez le volume vous-même ou réglez-le avec attack, decay, sustain et release
+it: Disegna tu il volume, o impostalo con attack, decay, sustain e release
+es: Dibuja tú el volumen o ajústalo con attack, decay, sustain y release
+hu: Rajzold meg a hangerőt, vagy állítsd be attack, decay, sustain és release értékekkel
+sr: Nacrtaj jačinu, ili je podesi pomoću attack, decay, sustain i release
+pl: Narysuj głośność albo ustaw ją przez attack, decay, sustain i release
+cs: Nakreslete hlasitost, nebo ji nastavte pomocí attack, decay, sustain a release
+
+en: Time to the highest level
+de: Zeit bis zur höchsten Lautstärke
+fr: Temps jusqu'au niveau le plus haut
+it: Tempo fino al livello più alto
+es: Tiempo hasta el nivel más alto
+hu: Idő a legmagasabb szintig
+sr: Vreme do najvišeg nivoa
+pl: Czas do najwyższego poziomu
+cs: Čas do nejvyšší úrovně
+
+en: Time from there to the sustain level
+de: Zeit von dort bis zum Sustain-Pegel
+fr: Temps de là jusqu'au niveau de sustain
+it: Tempo da lì fino al livello di sustain
+es: Tiempo desde ahí hasta el nivel de sustain
+hu: Idő onnan a sustain szintig
+sr: Vreme odatle do sustain nivoa
+pl: Czas stamtąd do poziomu sustain
+cs: Čas odtud k úrovni sustain
+
+en: The volume that stays until the next note or OFF
+de: Die Lautstärke, die bis zur nächsten Note oder OFF bleibt
+fr: Le volume qui reste jusqu'à la note suivante ou OFF
+it: Il volume che resta fino alla nota successiva o OFF
+es: El volumen que queda hasta la siguiente nota u OFF
+hu: A hangerő, amely a következő hangig vagy OFF-ig megmarad
+sr: Jačina koja ostaje do sledeće note ili OFF
+pl: Głośność, która trwa do następnej nuty lub OFF
+cs: Hlasitost, která zůstává do další noty nebo OFF
+
+en: Time to silence after OFF
+de: Zeit bis zur Stille nach OFF
+fr: Temps jusqu'au silence après OFF
+it: Tempo fino al silenzio dopo OFF
+es: Tiempo hasta el silencio después de OFF
+hu: Idő a csendig az OFF után
+sr: Vreme do tišine posle OFF
+pl: Czas do ciszy po OFF
+cs: Čas do ticha po OFF

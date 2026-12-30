@@ -26,6 +26,8 @@ Bars, steps, patterns and sounds have hexadecimal numbers, as in RMT: after 09 c
 
 ## Your first song
 
+On the first start the demo song Breadbin heroes is open: click **Play from start** to hear it. For a song of your own:
+
 1. Click **New song**. It has four bars with a kick, a bass and four roots: A, F, G and E.
 2. Press **Space**. You hear the kick and the bass. The bass changes with every bar, because it follows the root. Press Space again to stop.
 3. Hats: click step **02** in the **Drums** column and press the key **2** for the open hat. Do the same at steps 06, 0A and 0E. All four bars use this pattern, so the hat is in all of them.
@@ -57,6 +59,8 @@ Bars, steps, patterns and sounds have hexadecimal numbers, as in RMT: after 09 c
 The three stripes at the top left move with the volume of the three channels.
 
 On a narrow window the tabs move below the pattern.
+
+Hold the mouse over a button or a setting: a short text explains it.
 
 ## Playing
 
@@ -103,7 +107,7 @@ You can change anything while the song plays; you hear it from the next step on.
 | **Save file** | opens a dialog for the folder and the name; the name next to the time is the suggestion. If you choose another name, the song keeps it. An existing file is only replaced after a question. Browsers without this dialog (Firefox, Safari, phones) download the file instead |
 | **Export** | program, source, include files or sound file, see [Export](#export) |
 | **Colours** (the menu left of the language) | seven colour themes. The choice stays in the browser and is not part of the song |
-| **Language** (EN, DE, FR, IT, ES, HU, SR) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
+| **Language** (EN, DE, FR, IT, ES, HU, SR, PL, CS) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
 | **Undo**, **Redo** | up to 200 steps back, also over opening and importing a song. Closing the page clears them |
 | **Help** | the keyboard shortcuts |
 | **Title** | up to 38 characters, shown in the Atari program |
