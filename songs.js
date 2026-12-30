@@ -1154,41 +1154,49 @@ OUT.lemons = song({ title: 'Lemon trees, black car (mafia film style)', step: 8,
   drum: { ...cut('d', '- - - - s - - - s - - - '.repeat(4).trim()), ...cut('e', 'e - - - s - s - s - - - '.repeat(4).trim()), b: 'B - - - - - - - - - - - - - - -' },
   song: [[all24('s', 1, 12), all24('m', 1, 12), 'b 0 0 0 0 0 0 0 0 0 0 0', [0]], [all24('s', 1, 12), all24('t', 1, 12), 'd1 d2 d3', [0]], [all24('w', 1, 12), all24('a', 1, 12), 'e1 e2 e3', [0]], [all24('w', 1, 12), all24('m', 1, 12), 'e1 e2 e3', [0]]] });
 
-/* 187 in quarters, a slow waltz in D major: the title picture of an old space game, a small ship over a very big planet, somebody down there waits for it. No drums at all: long chords, a bass, broken chords on channel 3, a calm tune. 32 bars of 12 steps = 24 patterns; the text has quarters, . = the note goes on.
-   A chord stays two bars, so four bars (three patterns) have two chords; the bass note in the second pattern still belongs to the first one */
-const quarters = t => t.trim().split(/\s+/).map(q => (q === '.' ? '-' : q) + ' - - -').join(' ');
-const orbit = `A4 . D5  F#5 . .  G5 . F#5  D5 . B4  A4 . D5  F#5 . A5  B5 . A5  F#5 . .  G5 . B5  D6 . B5  A5 . F#5  D5 . .  E5 . G5  B5 . G5  A5 . .  E5 . C#5
-  B4 . D5  G5 . .  F#5 . E5  D5 . .  G5 . B5  E5 . .  F#5 . B5  D6 . .  B5 . D6  G5 . B5  A#5 . .  G5 . D5  F#5 . A5  F#5 . E5  D5 . .  . . x`;
-const orbitPairs = ['D G', 'D Bm', 'G D', 'Em A', 'G D', 'Em Bm', 'G Gm', 'D D'].map(q => q.split(' ')), orbitRoot = { D: 0, G: 1, Bm: 2, Em: 3, A: 4, Gm: 5 }, orbitLow = { D: 'D2', G: 'G1', Em: 'E2' };
-const orbitTones = { D: 'A3 D4 F#4', G: 'B3 D4 G4', Bm: 'B3 D4 F#4', Em: 'G3 B3 E4', A: 'A3 C#4 E4', Gm: 'A#3 D4 G4' };
-const orbitBroken = orbitPairs.flat().map(c => { const [a, b, d] = orbitTones[c].split(' '); return `${a}/v - - - ${b}/v - - - ${d}/v - - - ${a}/v - - - ${d}/v - - - ${b}/v - - -`; }).join(' ');
-const orbitEcho = quarters(orbit).split(' ').map((q, i, a) => q === '-' && i % 12 === 4 && /^[A-G]/.test(a[i - 4]) ? C.nname(n(a[i - 4]) - 12) + '/13' : q).join(' ');   // the second beat repeats a long note an octave lower
-OUT.moons = song({ title: 'Nine moons, one rebel (Fractalus style)', step: 4, loop: 24, kit: 'hocv', vol: [15, 12, 9],
-  roots: [['D2', 'F#3 A3 D4'], ['G1', 'G3 B3 D4'], ['B1', 'F#3 B3 D4'], ['E2', 'G3 B3 E4'], ['A1', 'E3 A3 C#4'], ['G1', 'G3 A#3 D4']],
-  inst: [adsr('Calm flute', 4, 20, 10, 16, 12, { vib: 90, delay: 20 }), pulse('Rescue horn', 50, 34, 3, { q: [3, 20, 11, 14, 13], p: { vib: 100, delay: 18 } }), pulse('Wide horn', 50, 26, 3, { q: [2, 20, 12, 12, 14], p: { vib: 110, delay: 16 } }), adsr('Low answer', 2, 14, 7, 10, 10)],
-  sounds: [kick(), strings('Planet strings', 32, { padLevel: 1.2, gain: 1.4 }), round({ name: 'Deep note', frames: 16, gain: 1.9, top: 500, decay: 3 })],
-  bass: { p: 'r - - - - - - - r - - - r - - -', ...Object.fromEntries(Object.entries(orbitLow).map(([k, t]) => ['q' + k, `- - - - ${t}/2 - - - r - - - - - - -`])), s: 'r - - - r - - - - - - - r - - -' },
-  lead: { ...cut('a', quarters(orbit), 16), ...cut('b', quarters(orbit), 17), ...cut('c', orbitEcho, 18) },
-  drum: cut('d', orbitBroken),
-  song: [['a', '0', '0'], ['b', all24('b'), all24('d')], ['c', all24('c'), all24('d')]].map(([k, l, d]) => [orbitPairs.map(([x]) => `p q${x} s`).join(' '), k === 'a' ? all24('a') : l, k === 'a' ? '0' : d, orbitPairs.flatMap(([x, y]) => [orbitRoot[x], orbitRoot[y], orbitRoot[y]])]) });
+/* 125, D major: the legions come home. Built like the title music of early POKEY games: all voices play one rhythm as block chords, every note is cut off before the next one, and long notes get a soft echo. Trumpet = lead, second trumpet = channel 3, third voice and a buzzing bass = the chords in the samples.
+   legionBar: notes with a length in steps; 6 = a long note with its echo behind it (8 steps), 4 = short, 7, 8 and 10 = held, 1 and 2 = ta */
+const shape = (top, hold) => env([top, hold], [Math.round(top * .7), 3], [Math.round(top * .45), 3], [Math.round(top * .2), 3]);
+const legionInst = { 1: 16, 2: 16, 4: 17, 6: 18, 7: 18, 8: 19, 10: 19 }, legionKit = { 1: 'X', 2: 'X', 4: 'Y', 6: 'V', 7: 'V', 8: 'I', 10: 'I' };
+const legionBar = (text, second) => { const o = []; for (const q of text.trim().split(/\s+/)) { const [t, l] = q.split(':'), id = second ? t + '/' + legionKit[l] : t + '/' + legionInst[l].toString(16); o.push(id, ...Array(l - 1).fill('-')); if (l === '6') o.push(second ? t + '/J' : t + '/14', '-'); } if (o.length !== 16) throw Error(text + ': ' + o.length); return o.join(' '); };
+const legionShort = (top, hold) => env([top, hold], [Math.round(top * .6), 2], [Math.round(top * .3), 2]);
+for (const [k, name, e] of [['X', 'Trumpet 2 ta', legionShort(9, 6)], ['Y', 'Trumpet 2 short', shape(9, 13)], ['V', 'Trumpet 2 long', shape(9, 25)], ['I', 'Trumpet 2 held', shape(9, 37)], ['J', 'Trumpet 2 echo', env([5, 2], [3, 6], [1, 2])]]) HAT[k] = { name, data: e.map(v => [0, v]), tone: { note: true, click: 0, hold: false } };
+const bars = {   // chord, trumpet, second trumpet, rhythm
+  i1: ['D', 'A4 D5 F#5', 'F#4 A4 A4', 'P'], i2: ['A', 'E5 C#5 A5', 'A4 E4 C#4', 'Q'], i3: ['C', 'G4 C5 E5', 'E4 G4 G4', 'P'], i4: ['G', 'D5 B4 G5', 'B4 G4 B4', 'Q'], i5: ['D', 'A5 F#5 D6', 'F#4 A4 F#4', 'Q'],
+  t1: ['D', 'D5 F#5 A5', 'A4 A4 F#4', 'A'], t2: ['G', 'B5 G5', 'G4 B4', 'B'], t3: ['D', 'A5 F#5 D5', 'F#4 A4 F#4', 'A'], t4: ['A', 'E5 C#5', 'A4 E4', 'B'], t5: ['Bm', 'D5 F#5 B5', 'B4 B4 F#4', 'A'], t6: ['G', 'D6 B5', 'B4 G4', 'B'], t7: ['C', 'C6 G5 E5', 'G4 E4 G4', 'A'], t8: ['A', 'E5 A5', 'A4 E4', 'B'],
+  t9: ['A#', 'A#5 F5 D5', 'D4 A#4 A#4', 'A'], tA: ['C', 'C6 G5', 'G4 E4', 'B'], tB: ['Bm', 'B5 A5 F#5', 'F#4 F#4 D4', 'A'], tC: ['G', 'G5 A5 B5', 'B4 D4 G4', 'A'], tD: ['A', 'A5 B5 C#6', 'C#4 D4 E4', 'Q'],
+  m1: ['A#', 'D5 F5 A#5', 'A#4 A#4 D4', 'A'], m2: ['C', 'G5 E5', 'E4 G4', 'B'], m3: ['D', 'F#5 A5 F#5', 'A4 F#4 A4', 'A'], m4: ['D', 'D5 A4', 'F#4 F#4', 'B'], m5: ['A#', 'F5 A#5 D6', 'D4 D4 A#4', 'A'], m6: ['C', 'C6 G5', 'G4 E4', 'B'], m7: ['A', 'E5 A5 C#6', 'A4 C#4 E4', 'P'], m8: ['A', 'C#6 A5 E6', 'E4 C#4 A4', 'Q'] };
+/* the four rhythms: P = ta ta ta ta ta-taaa, Q = tatata ta taaa, A = taaa(ta) taa taa, B = taaa(ta) taaaa */
+const beat4 = { P: ([a, b, c]) => `${a}:2 ${a}:2 ${a}:2 ${a}:2 ${b}:1 ${c}:7`, Q: ([a, b, c]) => `${a}:1 ${a}:1 ${a}:2 ${b}:2 ${c}:10`, A: ([a, b, c]) => `${a}:6 ${b}:4 ${c}:4`, B: ([a, b]) => `${a}:6 ${b}:8` };
+const legionSide = i => Object.fromEntries(Object.entries(bars).map(([k, v]) => [k, legionBar(beat4[v[3]](v[i].split(' ')), i === 2)]));
+const legionRoot = { D: 0, G: 1, A: 2, Bm: 3, C: 4, 'A#': 5 }, legionPart = (list, drums = '') => { const a = list.split(' '); return [a.map(k => drums + bars[k][3]).join(' '), list, list, a.map(k => legionRoot[bars[k][0]])]; };
+const CALL = 'i1 i2 i3 i4', MARCH = 't1 t2 t3 t4 t5 t6 t7 t8 t1 t2 t9 tA tB tC tD i5', GLORY = 'm1 m2 m3 m4 m5 m6 m7 m8';
+OUT.triumph = song({ title: 'Triumph of the legions (POKEY fanfare)', step: 6, loop: 4, kit: 'XYVIJ', vol: [15, 13, 12],
+  roots: [['D2', 'F#3 A3 D4'], ['G1', 'G3 B3 D4'], ['A1', 'E3 A3 C#4'], ['B1', 'F#3 B3 D4'], ['C2', 'G3 C4 E4'], ['A#1', 'F3 A#3 D4']],
+  inst: [ins('Trumpet ta', legionShort(13, 6)), ins('Trumpet short', shape(13, 13)), ins('Trumpet long', shape(13, 25)), ins('Trumpet held', shape(13, 37)), ins('Trumpet echo', env([7, 2], [4, 6], [2, 2]))],
+  sounds: [taiko({ name: 'War drum', frames: 8 }), stab('Buzz bass and trumpet 3', { saw: .8, sq: .5, sine: .2, top: 1300, fall: 3, decay: 2.5, padLevel: 1.5, frames: 34, gain: 1.7 }), snare({ frames: 6, gain: 1.9, noise: .4 })],
+  bass: { P: 'r - r - r - r - r r - - - - - -', Q: 'r r r - r - r - - - - - - - - -', A: 'r - - - - - - - r - - - r - - -', B: 'r - - - - - - - r - - - - - - -',
+    dP: 'r - r - r - r - r r - - - - S S', dQ: 'r r r - r - r - - - K - S S S S', dA: 'r - - - S - S S r - S - r - S S', dB: 'r - - - S - S S r - - - K - S S',
+    lA: 'r - - - S - - - r - - - r - S -', lB: 'r - - - S - - - r - - - S - S -', lP: 'r - r - r - r - r r - - S - S S', lQ: 'r r r - r - r - - - K - S S S S' },
+  lead: Object.fromEntries(Object.entries(legionSide(1)).map(([k, t]) => [k, [16, t]])), drum: legionSide(2),
+  song: [legionPart(CALL, 'd'), legionPart(MARCH, 'd'), legionPart(GLORY, 'l'), legionPart('i1 i2 i3 i5', 'd'), legionPart(MARCH, 'd')] });
 
-/* 107, D major, the last part in E: the legions come home, dust, eagles, flowers from the windows. One rhythm rules everything: ta ta ta ta ta-taaa, tatata ta taaa. Trumpets, a second trumpet on channel 3 in the same rhythm, the low brass as chords in the samples, field drums and kettledrums in the gaps */
-HAT.R = { name: 'Second trumpet', ...C.TONES['Held tone'], data: env([9, 2], [8, 4], [7, 8], [6, 12]).map(v => [0, v]) };
-const legion = { ...four('f', 16, ['D5 - D5 - D5 - D5 - E5 F#5 - - - - x -', 'F#5 F#5 F#5 - E5 - A5 - - - - - - - x -', 'F5 - F5 - F5 - F5 - G5 A#5 - - - - x -', 'G5 G5 G5 - A5 - C6 - - - - - - - x -', 'F#5 F#5 F#5 - E5 - D5 - - - - - - - x -']),
-  ...four('a', 16, ['A4 - - A4 D5 - D5 - F#5 - F#5 F#5 A5 - - -', 'F#5 - D5 D5 F#5 - A5 - F#5 - - - - - x -', 'G5 - - G5 B5 - B5 - D6 - - - B5 - G5 -', 'A5 - A5 A5 G5 - F#5 - E5 - - - - - x -', 'A4 - - A4 D5 - D5 - F#5 - F#5 F#5 A5 - - -', 'A#5 - A#5 A#5 A5 - G5 - F5 - - - D5 - F5 -', 'G5 - G5 G5 C6 - - - A5 - G5 - E5 - G5 -', 'F#5 F#5 F#5 - E5 - D5 - - - - - - - x -']) };
-const second = { h1: 'F#4/R - F#4/R - F#4/R - F#4/R - A4/R A4/R - - F F F F', h2: 'C#4/R C#4/R C#4/R - C#4/R - E4/R - - - P - F F P P', h3: 'D4/R - D4/R - D4/R - D4/R - D4/R D4/R - - F F F F', h4: 'E4/R E4/R E4/R - E4/R - G4/R - - - P - F F P P', h5: 'A4/R A4/R A4/R - G4/R - F#4/R - - - P - F F P P' };
-const secondHigh = Object.fromEntries(Object.entries(second).map(([k, t]) => ['H' + k, t.replace(/[A-G]#?\d(?=\/R)/g, m => C.nname(n(m) + 2))]));
-OUT.triumph = song({ title: 'Triumph of the legions (Roman fanfare)', step: 7, loop: 4, kit: 'PFAR', vol: [15, 12, 13],
-  roots: [['D2', 'F#3 A3 D4'], ['A1', 'E3 A3 C#4'], ['A#1', 'F3 A#3 D4'], ['C2', 'G3 C4 E4'], ['G1', 'G3 B3 D4'], ['E2', 'G#3 B3 E4'], ['B1', 'F#3 B3 D#4']],
-  inst: [adsr('Roman trumpets', 0, 7, 11, 4, 14, { wave: 'buzz' }), pulse('Lone trumpet', 40, 24, 5, { q: [1, 8, 11, 6, 13], p: {} }), pulse('Golden horn', 50, 26, 4, { q: [2, 18, 12, 10, 14], p: { vib: 100, delay: 14 } })],
-  sounds: [taiko({ name: 'War drum', frames: 8 }), stab('Legion brass', { saw: .7, sine: .5, top: 1200, fall: 10, padLevel: 1.7, frames: 7 }), strings('Eagle brass', 21, { saw: .8, top: 900, padLevel: 1.4, attack: 1000, gain: 1.3 }), snare({ frames: 6, gain: 2, noise: .4 })],
-  bass: { t: 'r - r - r - r - r r2 - - - - K K', u: 'r r r - r - r2 - - - K - S S K K', d: 'K - - - - - K - - - - - K - K K', m: 'K - r - S - r r K - r - S - S S', n: 'K - r r S - r - K - r r S S S S', z: 'r r r - r - r2 - - - - - K - K -', w: 'r2 - - - - - r r r2 - - - - - r r' },
-  lead: { ...legion, ...up(legion, 'E', 2), ...Object.fromEntries(['f1', 'f2', 'f3', 'f4'].map(k => ['s' + k, [17, legion[k][1]]])),
-    ...four('b', 18, ['B5 - - - - - A5 - G5 - - - D5 - - -', 'F#5 - - - - - E5 - D5 - - - A4 - - -', 'D5 - - - F5 - - - A#5 - - - - - A5 -', 'G5 - - - - - E5 - G5 - - - - - x -', 'B5 - - - - - C6 - D6 - - - B5 - G5 -', 'A5 - - - - - F#5 - D5 - - - F#5 - A5 -', 'A5 - - - B5 - - - C#6 - - - - - - -', 'E6 - - - C#6 - - - A5 - - - - - x -']) },
-  drum: { ...second, ...secondHigh, q: '- - - - - - - - - - P - F F P P', a: 'F - F F F - F - F - F F F F F F', b: 'P - F F P - F - P - F F P F F F', x: 'A - - - - - F F P - F F P - F F', r: 'F F F F F F F F P - P - P P P P' },
-  song: [['0 0 0 d', 'sf1 sf2 sf3 sf4', 'q q q r', [0, 1, 2, 3]], ['t u t u', 'f1 f2 f3 f4', 'h1 h2 h3 h4', [0, 1, 2, 3]], ['t u t z', 'f1 f2 f3 f5', 'h1 h2 h3 h5', [0, 1, 2, 0]],
-    ['m n m n m n m z', 'a1 a2 a3 a4 a5 a6 a7 a8', 'x b a b a b a h5', [0, 0, 4, 1, 0, 2, 3, 0]], ['t u t u t u t u', 'b1 b2 b3 b4 b5 b6 b7 b8', 'x b b b b b b r', [4, 0, 2, 3, 4, 0, 1, 1]],
-    ['t u t u', 'f1 f2 f3 f4', 'h1 h2 h3 h4', [0, 1, 2, 3]], ['m n m n m n m z', 'Ea1 Ea2 Ea3 Ea4 Ea5 Ea6 Ea7 Ea8', 'x b a b a b a Hh5', [5, 5, 1, 6, 5, 3, 0, 5]], ['t u t z', 'Ef1 Ef2 Ef3 Ef5', 'Hh1 Hh2 Hh3 Hh5', [5, 6, 3, 5]], ['t u t z', 'Ef1 Ef2 Ef3 Ef5', 'Hh1 Hh2 Hh3 Hh5', [5, 6, 3, 5]]] });
+/* 150, G major with bright chords from outside (A, F, B flat): the title picture of an old space game, engines on, nine moons ahead. Major chords only. A SID horn shoots up and holds, channel 3 answers in the gaps, the bass gallops all the time; then a wide tune that flies over it, and runs like stars going by. Not a march: that is the triumph above */
+const moonTones = { G: ['B4', 'D4'], A: ['A4', 'E4'], C: ['G4', 'E4'], D: ['A4', 'F#4'], F: ['A4', 'C4'], 'A#': ['A#4', 'D4'] }, moonRoots = { G: 0, A: 1, C: 2, D: 3, F: 4, 'A#': 5 }, moonDrum = {};
+for (const [c, [a, b]] of Object.entries(moonTones)) { const k = c.replace('#', 's'); moonDrum['a' + k] = `${b}/Y - - - ${a}/Y - - - ${b}/X ${b}/X ${a}/X - ${a}/Y - - -`; moonDrum['t' + k] = `${a}/V - - - - - - - ${b}/X - ${b}/X - ${a}/Y - - -`; moonDrum['l' + k] = `${b}/I - - - - - - - ${a}/I - - - - - - -`; }
+const moonPlay = (basses, tune, second, chords) => { const c = chords.split(' '); return [basses, tune, c.map(q => second + q.replace('#', 's')).join(' '), c.map(q => moonRoots[q])]; };
+const moonTheme = 'G A C G F C A D G A C G A# C D G', moonOrbit = 'G A C G F C A D';
+OUT.moons = song({ title: 'Nine moons, one rebel (space fanfare)', step: 5, loop: 4, kit: 'XYVI', vol: [15, 12, 10],
+  roots: [['G1', 'G3 B3 D4'], ['A1', 'E3 A3 C#4'], ['C2', 'G3 C4 E4'], ['D2', 'F#3 A3 D4'], ['F1', 'F3 A3 C4'], ['A#1', 'F3 A#3 D4']],
+  inst: [pulse('Star horn', 50, 24, 5, { q: [1, 16, 12, 8, 14], p: { vib: 120, delay: 13 } }), adsr('Passing stars', 0, 8, 3, 5, 12), pulse('Wide horn', 50, 32, 3, { q: [3, 18, 12, 12, 14], p: { vib: 130, delay: 15 } })],
+  sounds: [kick({ frames: 6, gain: 2 }), strings('Galaxy chord', 20, { saw: .8, top: 1000, padLevel: 1.4, attack: 1000, gain: 1.4 }), snare({ frames: 6, gain: 2 }), bass('Engine bass', { saw: .8, sq: .3, top: 950, fall: 13, damp: .28, bend: 0, decay: 6, gain: 1.8, frames: 5 })],
+  bass: { c: 'r - - - r3 - r3 r3 K - r3 r3 S - r3 r3', C: 'r - - - r3 - r3 r3 K - r3 r3 S S S S', g: 'r - - r3 S - r3 r3 K r3 r - S - r3 r3', G: 'r - - r3 S - r3 r3 K r3 r3 r3 S - S S', o: 'K - r3 r3 r - - r3 S - r3 r3 r - - r3', O: 'K - r3 r3 r - - r3 S - r3 r3 S S S S' },
+  lead: { ...four('c', 16, ['G4 B4 D5 - G5 - - - - - - - D5 - G5 -', 'A4 C#5 E5 - A5 - - - - - - - E5 - A5 -', 'C5 E5 G5 - C6 - - - - - B5 - A5 - G5 -', 'D5 F#5 A5 - D6 - - - - - - - - - x -']),
+    ...four('h', 18, ['D5 - - - G5 - - - - - A5 - B5 - - -', 'C#6 - - - - - B5 - A5 - - - E5 - - -', 'G5 - - - C6 - - - - - B5 - G5 - - -', 'D6 - - - - - - - B5 - G5 - x - - -', 'C6 - - - A5 - - - - - G5 - F5 - - -', 'E5 - - - G5 - - - C6 - - - E6 - - -', 'E6 - - - - - C#6 - A5 - - - C#6 - - -', 'D6 - - - - - - - F#5 - A5 - D6 - x -',
+      'D6 - - - A#5 - - - - - C6 - D6 - - -', 'E6 - - - - - D6 - C6 - - - G5 - - -', 'A5 - - - D6 - - - - - E6 - F#6 - - -', 'D6 - - - B5 - D6 - G6 - - - - - x -']),
+    ...spin('s', 17, '0123423101234321', ['G4 B4 D5 G5 B5', 'A4 C#5 E5 A5 C#6', 'G4 C5 E5 G5 C6', 'G4 B4 D5 G5 B5', 'F4 A4 C5 F5 A5', 'G4 C5 E5 G5 C6', 'A4 C#5 E5 A5 C#6', 'A4 D5 F#5 A5 D6']) },
+  drum: moonDrum,
+  song: [moonPlay('c c c C', 'c1 c2 c3 c4', 'a', 'G A C D'), moonPlay('g g g G', 'h1 h2 h3 h4 h5 h6 h7 h8 h1 h2 h3 h4 h9 h10 h11 h12', 't', moonTheme), moonPlay('o o o O', 's1 s2 s3 s4 s5 s6 s7 s8', 'l', moonOrbit), moonPlay('c c c C', 'c1 c2 c3 c4', 'a', 'G A C D'), moonPlay('g g g G', 'h1 h2 h3 h4 h5 h6 h7 h8 h1 h2 h3 h4 h9 h10 h11 h12', 't', moonTheme)] });
 
 /* 107, A minor: a white dinner jacket, a casino, somebody in the wardrobe. A guitar with much twang, brass that jumps out from behind the door, bongos */
 OUT.olive = song({ title: 'Ice, no olive (spy film style)', step: 7, loop: 4, kit: 'rhqkACj', vol: [15, 12, 12],
@@ -1255,6 +1263,47 @@ OUT.apple = song({ title: 'Mask, horse, apple (William Tell gallop)', step: 5, l
     ...four('c', 18, ['G#5 - - - E5 - - - C#5 - - - E5 - G#5 -', 'A5 - - - G#5 - F#5 - E5 - - - C#5 - - -', 'D#5 - - - G#5 - - - B#5 - - - G#5 - D#5 -'.replace(/B#5/g, 'C6'), 'C#6 - - - G#5 - - - E5 - - - - - x -', 'B5 - - - A5 - F#5 - D#5 - - - x - B4 B4']) },
   drum: { f: 'F - F F F - F F F - F - F - F F', a: 'h - o - h - o - h - o - h - o -', b: 'h h o h F h o h h h o h F h o h', x: 'C - - - F h o h h h o h F h o h', r: 'F - F F F - F F P - P - P P P P' },
   song: [['i', 'f1 f2 f3 f4', 'f f f r', [0, 1, 0, 1]], ['a q a z', 'g1 g2 g3 g4', 'a', [0]], ['b Q b Z', 'g1 g2 g3 g5', 'x b b r', [0]], ['b b b e', 'c1 c2 c3 c4', 'x b b b', [2, 4, 3, 2]], ['b b b e', 'c1 c2 c3 c5', 'b b b r', [2, 4, 3, 1]], ['b Q b Z', 'bg1 bg2 bg3 bg4', 'x b b b', [0]], ['b Q b Z', 'bg1 bg2 bg3 bg5', 'b b b r', [0]], ['i', 'f1 f2 f3 f4', 'f f f r', [0, 1, 0, 1]], ['b Q b Z', 'g1 g2 g3 g4', 'x b b b', [0]], ['b Q b Z', 'bg1 bg2 bg3 bg5', 'x b b r', [0]]] });
+
+/* ---- calm trance, all 125: the sounds of the old demo song Calm trance (soft kick, round bass, rolling bass with a swelling chord, light hats, plucked notes with echoes), but a SID pulse sings instead of the plain long tone. The first one is that song itself, the others are own tunes ---- */
+const CALM = C.migrate(P.trance), calmLead = (name, from, to, speed, o = {}) => pulse(name, from, to, speed, { q: [3, 20, 10, 18, 12], p: { vib: 110, delay: 16, ...o } });
+OUT.calmsid = { ...CALM, title: 'Calm trance (SID lead)', author: 'Claude', inst: CALM.inst.map((p, i) => i === 2 ? { ...calmLead('Long SID', 50, 22, 3) } : p) };
+/* figure: 0 to 4 = a note of the chord, ~ = the echo of the note three steps before */
+const pluckLine = (k, figure, chords) => four(k, 0, weave(chords, figure));
+const calmBass = { p: 'x r2 - - x r2 - - x r2 - - x r2 - -', k: 'K - r - K - r - K - r - K - r -', a: 'K r2 - - K r2 - - K r2 - - K r2 - -', e: 'K r2 - - K r2 - - K r2 - - K - K K', b: 'K r r r K r r r K r r r K r r r', f: 'K r r r K r r r K r - r K - K K' };
+const calmDrum = { o: '- - o - - - o - - - o - - - o -', h: 'h - o h h - o h h - o h h - o h', c: 'h - o h c - o h h - o h c - o h', e: '- - - - c - - - - - - - c - c c', r: 'h h o h c h o h h h o h c h o c' };
+const calmSong = o => song({ step: 6, loop: 4, drums: CALM.drums, sounds: CALM.sounds, vol: [15, 11, 15], bass: calmBass, drum: calmDrum, ...o });
+
+/* E minor: the last train follows the coast, the windows are black, then the first light on the water */
+OUT.coast = calmSong({ title: 'Night train along the coast (calm trance)',
+  roots: [['E2', 'G3 B3'], ['C2', 'G3 C4'], ['G2', 'B3 D4'], ['D2', 'A3 D4']],
+  inst: [calmLead('Window light', 50, 20, 3)],
+  lead: { ...pluckLine('q', '0-2~1~3-2~0~2-1~', ['E4 G4 B4 E5', 'E4 G4 C5 E5', 'D4 G4 B4 D5', 'D4 F#4 A4 D5']), ...pluckLine('w', '3-2~30~2-13~2-0~', ['E4 G4 B4 E5', 'E4 G4 C5 E5', 'D4 G4 B4 G5', 'D4 F#4 A4 F#5']),
+    ...four('m', 16, ['B4 - - - - - E5 - - - F#5 - - - G5 -', 'G5 - - - - - E5 - - - D5 - - - E5 -', 'D5 - - - - - B4 - - - D5 - - - G5 -', 'F#5 - - - - - - - - - E5 - D5 - x -']), ...four('n', 16, ['B5 - - - - - A5 - - - G5 - - - F#5 -', 'G5 - - - - - E5 - C5 - - - E5 - G5 -', 'B5 - - - - - D6 - - - B5 - - - A5 -', 'A5 - - - - - F#5 - - - - - - - x -']) },
+  song: [['p', '0', '0'], ['p', 'q1 q2 q3 q4', '0'], ['k', 'q1 q2 q3 q4', 'o'], ['a a a e', 'q1 q2 q3 q4', 'h h h e'], ['a a a e', 'm1 m2 m3 m4', 'c'], ['a a a e', 'n1 n2 n3 n4', 'c'], ['a a a e', 'w1 w2 w3 w4', 'c'], ['p', 'm1 m2 m3 m4', '0'], ['p', 'w1 w2 w3 w4', '0 0 0 e'], ['a a a e', 'n1 n2 n3 n4', 'c'], ['a a a e', 'm1 m2 m3 m4', 'r'], ['a a a e', 'n1 n2 n3 n4', 'r'], ['k', 'w1 w2 w3 w4', 'o']] });
+
+/* G minor: a harbour made of glass, no wind, every lamp is there twice. A narrow pulse, nearly a reed */
+OUT.harbour = calmSong({ title: 'Harbour of glass (calm trance)',
+  roots: [['G2', 'A#3 D4'], ['D#2', 'A#3 D#4'], ['A#2', 'A#3 D4'], ['F2', 'A3 C4']],
+  inst: [calmLead('Glass reed', 14, 34, 4)],
+  lead: { ...pluckLine('q', '3~2-~3-1~2-~3-2~', ['D4 G4 A#4 D5', 'D#4 G4 A#4 D#5', 'D4 F4 A#4 D5', 'C4 F4 A4 C5']), ...pluckLine('w', '0123~2-10~23~1-2', ['G4 A#4 D5 G5', 'G4 A#4 D#5 G5', 'F4 A#4 D5 F5', 'F4 A4 C5 F5']),
+    ...four('m', 16, ['D5 - - A#4 - - D5 - G5 - - - F5 - D5 -', 'D#5 - - - - - G5 - - - F5 - D#5 - - -', 'D5 - - - F5 - - - A#5 - - - A5 - F5 -', 'C5 - - - - - F5 - A5 - - - - - x -']), ...four('n', 16, ['G5 - - - - - A5 - A#5 - - - A5 - G5 -', 'G5 - - - - - D#5 - - - - - F5 - G5 -', 'F5 - - - - - D5 - A#4 - - - D5 - F5 -', 'A5 - - - G5 - - - F5 - - - - - x -']) },
+  song: [['p', '0 0 q3 q4', '0'], ['k', 'q1 q2 q3 q4', 'o'], ['a a a e', 'q1 q2 q3 q4', 'h h h e'], ['a a a e', 'm1 m2 m3 m4', 'h h h e'], ['a a a e', 'w1 w2 w3 w4', 'c'], ['a a a e', 'n1 n2 n3 n4', 'c'], ['p', 'n1 n2 n3 n4', '0'], ['p', 'q1 q2 q3 q4', 'o o o e'], ['a a a e', 'm1 m2 m3 m4', 'c'], ['b b b f', 'w1 w2 w3 w4', 'r'], ['a a a e', 'n1 n2 n3 n4', 'r'], ['k', 'q1 q2 q3 q4', 'o']] });
+
+/* F sharp minor: a lighthouse at four in the morning, its arm goes round, nobody is awake. A wide pulse that breathes slowly, bass in 16ths later */
+OUT.lighthouse = calmSong({ title: 'Lighthouse at four (calm trance)',
+  roots: [['F#2', 'A3 C#4'], ['D2', 'A3 D4'], ['A2', 'A3 E4'], ['E2', 'G#3 B3']],
+  inst: [calmLead('Slow beam', 50, 34, 2, { vib: 90 })],
+  lead: { ...pluckLine('q', '0-~2-~3~1-~2-~3~', ['F#4 A4 C#5 F#5', 'F#4 A4 D5 F#5', 'E4 A4 C#5 E5', 'E4 G#4 B4 E5']), ...pluckLine('w', '3-23~1-2~3-01~2-', ['F#4 A4 C#5 F#5', 'F#4 A4 D5 F#5', 'E4 A4 C#5 A5', 'E4 G#4 B4 G#5']),
+    ...four('m', 16, ['C#5 - - - - - - - F#5 - - - G#5 - A5 -', 'A5 - - - - - F#5 - D5 - - - - - E5 -', 'E5 - - - - - - - C#5 - - - E5 - A5 -', 'G#5 - - - F#5 - E5 - B4 - - - - - x -']), ...four('n', 16, ['A5 - - - G#5 - - - F#5 - - - C#5 - - -', 'D5 - - - F#5 - - - A5 - - - B5 - A5 -', 'C#6 - - - - - B5 - A5 - - - E5 - - -', 'B5 - - - - - - - G#5 - - - - - x -']) },
+  song: [['p', 'm1 m2 m3 m4', '0'], ['p', 'q1 q2 q3 q4', 'o'], ['k', 'q1 q2 q3 q4', 'h h h e'], ['b b b f', 'q1 q2 q3 q4', 'h h h e'], ['a a a e', 'm1 m2 m3 m4', 'c'], ['a a a e', 'n1 n2 n3 n4', 'c'], ['p', 'w1 w2 w3 w4', '0'], ['p', 'n1 n2 n3 n4', '0 0 0 e'], ['b b b f', 'w1 w2 w3 w4', 'c'], ['a a a e', 'n1 n2 n3 n4', 'r'], ['a a a e', 'm1 m2 m3 m4', 'r'], ['k', 'q1 q2 q3 q4', 'o']] });
+
+/* B minor with a major dominant: satellites cross the sky, one after another, and blink. The second tune is chopped by the gate */
+OUT.satellites = calmSong({ title: 'Slow satellites (calm trance)',
+  roots: [['B1', 'F#3 D4'], ['G2', 'B3 D4'], ['E2', 'G3 B3'], ['F#2', 'A#3 C#4']],
+  inst: [calmLead('Orbit SID', 50, 16, 4), pulse('Blinking SID', 40, 20, 6, { q: [0, 12, 6, 6, 12], p: {} })],
+  lead: { ...pluckLine('q', '2~0-3~2-~1-3~0-~', ['B3 D4 F#4 B4', 'D4 G4 B4 D5', 'E4 G4 B4 E5', 'C#4 F#4 A#4 C#5']), ...pluckLine('w', '32~103~2-31~02~-', ['D4 F#4 B4 D5', 'D4 G4 B4 G5', 'E4 G4 B4 E5', 'C#4 F#4 A#4 F#5']),
+    ...four('m', 16, ['F#5 - - F#5 - - D5 - B4 - - - D5 - F#5 -', 'G5 - - - - - F#5 - D5 - - - B4 - - -', 'E5 - - E5 - - G5 - B5 - - - G5 - E5 -', 'F#5 - - - - - C#5 - A#4 - - - - - x -']), ...four('n', 17, ['B5 - - - - - - - F#5 - - - D5 - F#5 -', 'B5 - - - - - D6 - B5 - - - G5 - - -', 'G5 - - - - - E5 - B4 - - - E5 - G5 -', 'C#6 - - - - - A#5 - F#5 - - - - - x -'].map(gate)) },
+  song: [['p', '0 q2 q3 q4', '0'], ['k', 'q1 q2 q3 q4', 'o'], ['a a a e', 'q1 q2 q3 q4', 'h h h e'], ['a a a e', 'm1 m2 m3 m4', 'c'], ['a a a e', 'w1 w2 w3 w4', 'c'], ['b b b f', 'n1 n2 n3 n4', 'c'], ['p', 'm1 m2 m3 m4', '0'], ['p', 'w1 w2 w3 w4', 'o o o e'], ['a a a e', 'n1 n2 n3 n4', 'c'], ['a a a e', 'm1 m2 m3 m4', 'r'], ['b b b f', 'n1 n2 n3 n4', 'r'], ['k', 'q1 q2 q3 q4', 'o']] });
 
 /* held voices with ADSR, only where a note got clearly quieter or ended before the next one: song, instrument, attack, decay, sustain, release, highest level.
    Long notes get a note off before the next one, so that the release is heard: 2 steps from 8 steps on, 1 step from 4 on; gliding voices stay tied under 8 */

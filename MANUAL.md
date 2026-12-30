@@ -2,7 +2,7 @@
 
 This manual explains every button, field and setting of the tracker. For version 1.3.
 
-The [reference](REFERENCE.md) covers the inside: source files, the player for your own program, the song format and the memory map.
+The [reference](REFERENCE.md) covers the inside: source files, the song format and the memory map. The [programming guide](programming/README.md) shows how to play a song in your own program.
 
 **Start:** [What it is](#what-it-is) · [Your first song](#your-first-song) · [The window](#the-window)
 
@@ -103,7 +103,7 @@ You can change anything while the song plays; you hear it from the next step on.
 |---|---|
 | **New song** | four bars with kick, bass and roots; lead and drums are empty. The sounds of the first demo song are there |
 | **Clear song** | empties the song and keeps its sounds: one empty bar is left. All kicks, basses, instruments and drums stay, also roots, chords, speed, volumes and the author. The title is reset and the file name becomes `noname`, so that saving does not replace the old file. Undo brings the song back |
-| **Open demo songs** | a menu with 94 songs and their BPM. You can change them and save them as your own file |
+| **Open demo songs** | a menu with 99 songs and their BPM. You can change them and save them as your own file |
 | **Open file** | opens a song (`.json.hbs`, older ones `.json`). A `.mod`, `.xm` or `.rmt` file goes to the [import](#import) |
 | **Import MOD/XM/RMT (experimental)** | makes a song out of a module, see [Import](#import) |
 | **Save file** | opens a dialog for the folder and the name; the name next to the time is the suggestion. If you choose another name, the song keeps it. An existing file is only replaced after a question. Browsers without this dialog (Firefox, Safari, phones) download the file instead |
@@ -396,7 +396,7 @@ It needs an instrument that is set to **Chords from the list**. New songs have o
 |---|---|
 | **Export .xex** | a program for the Atari. It shows title, author, time, bar and raster time. OPTION switches the music off and on |
 | **Export .asm** | the same program as MADS source. The window shows the command to assemble it |
-| **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [reference](REFERENCE.md#player-in-your-own-program) |
+| **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [programming guide](programming/README.md) |
 | **Export .wav** | the song once from start to end, 44.1 kHz |
 
 Every button opens the same dialog as **Save file**: choose the folder and the name. Do not rename the two `.inc` files unless your program includes them under the new names. Browsers without the dialog download the files.
@@ -466,7 +466,7 @@ The keys do not work while the cursor is in a text field. Enter in the title or 
 | make the bass and the kick play together? | They share a channel. Put the bass between the kicks, or use a guitar or voice with **Kick mixed in** |
 | make the song smaller? | Fewer different bass notes and shorter samples: they need most of the memory |
 | get only the melody as a sound file? | **Mute** the other two channels, then **Export .wav** |
-| use the music in my own program? | Export both `.inc` files and follow the [reference](REFERENCE.md#player-in-your-own-program) |
+| use the music in my own program? | Export both `.inc` files and follow the [programming guide](programming/README.md) |
 
 ## Messages and problems
 

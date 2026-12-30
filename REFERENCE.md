@@ -233,10 +233,12 @@ The tracker chooses the smallest player that can play the song:
 |---|---|---|
 | neither SID pulse nor tones | 535 bytes | |
 | tones on channel 3 | 576 bytes | less than one line |
-| SID pulse | 833 bytes | see [SID pulse](#sid-pulse) |
-| both | 874 bytes | both |
+| SID pulse | 831 bytes | see [SID pulse](#sid-pulse) |
+| both | 872 bytes | both |
 
-The normal player needs about 22 to 25 raster lines in a frame, 17 of them for the samples.
+With the SID pulse, the `.xex` and `.asm` programs have 2 bytes more, for the counter of the raster time.
+
+The normal player needs about 20 raster lines in a frame, 23 at most, 17 of them for the samples. All numbers: [CPU time](programming/README.md#cpu-time).
 
 ## Import MOD, XM and RMT (experimental)
 
@@ -398,13 +400,18 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | Red sun, best of three (karate game style) | 107 | a running bass, a long SID lead, a scale with a flat second (177 frames of samples); an own tune |
 | Market street kicks (Street Fighter style) | 150 | Chinese, five notes: pipa, erhu, wood blocks, "Hey"; an own tune |
 | Lemon trees, black car (mafia film style) | 93 | a waltz in 12 patterns for 16 bars: mandolin tremolo, trumpet, accordion; an own tune |
-| Nine moons, one rebel (Fractalus style) | 187 | a slow waltz in 24 patterns for 32 bars, in the manner of an old space game title: no drums, long chords as samples, broken chords on channel 3 (241 frames of samples); an own tune |
-| Triumph of the legions (Roman fanfare) | 107 | one fanfare rhythm in all voices: trumpets, a second trumpet on channel 3, brass chords as samples, field drum and kettledrum; the last part goes up a whole tone (211 frames of samples); an own tune |
+| Nine moons, one rebel (space fanfare) | 150 | SID horn that shoots up and holds, answers on channel 3, galloping bass, runs in 16ths, bright major chords (163 frames of samples); an own tune |
+| Triumph of the legions (POKEY fanfare) | 125 | built like the title music of early POKEY games: trumpet, second trumpet on channel 3 and chords with a buzzing bass as samples play one rhythm, every note is cut off, long notes have a soft echo; drums from the first bar (219 frames of samples); an own tune |
 | Ice, no olive (spy film style) | 107 | twang guitar (SID), brass stabs, vibes, bongos; an own tune |
 | Two shadows at noon (spaghetti western style) | 150 | whistle, galloping guitar as samples, church bell, "Hey" (205 frames of samples); an own tune |
 | Sunrise in space (Zarathustra) | 125 | the beginning of Also sprach Zarathustra by Richard Strauss, 1896, shortened, known from 2001; the dance after it is own (225 frames of samples) |
 | Helicopters at dawn (Ride of the Valkyries) | 150 | Wagner, 1856, known from Apocalypse Now; 9/8, 9 patterns for 8 bars, the middle part is own |
 | Mask, horse, apple (William Tell gallop) | 150 | Rossini, 1829, known from the Lone Ranger; two bars in a pattern, the middle part is own |
+| Calm trance (SID lead) | 125 | the old song Calm trance with a SID lead instead of the plain long tone |
+| Night train along the coast (calm trance) | 125 | the sounds of Calm trance: rolling bass with a swelling chord, soft kick, plucked notes with echoes; a wide SID lead; an own tune |
+| Harbour of glass (calm trance) | 125 | the same sounds, a narrow SID lead like a reed; an own tune |
+| Lighthouse at four (calm trance) | 125 | the same sounds, a SID lead that breathes slowly, bass in 16ths in two parts; an own tune |
+| Slow satellites (calm trance) | 125 | the same sounds, a SID lead and a second one chopped into eighths; an own tune |
 | Hardbass | 150 | the first song of the tracker |
 | Gated trance | 125 | chopped pads |
 | Calm trance | 125 | long pads |
@@ -426,7 +433,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
-| `songs.js`, `songs.json` | 90 of the 94 demo songs: text patterns, and the result |
+| `songs.js`, `songs.json` | 95 of the 99 demo songs: text patterns, and the result |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
 | `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian, Serbian, Polish and Czech |
@@ -435,6 +442,8 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `README.md`, `REFERENCE.md` | the front page of the repository, and this text |
 | `MANUAL.md`, `img/` | the manual and its pictures |
 | `manual.py`, `manual.html` | makes one web page out of the manual (and one out of the tutorials); do not edit the page |
+| `programming/` | the player for your own programs: guide, source, minimal program, and the EU flag as an example. `python programming/build.py` makes all of it that is not written by hand (needs numpy). Run it after a change of the player or of `ode` |
+| `release.py` | packs tracker, manual, tutorials and `programming/` into `dist/` for a release |
 | `tutorials/` | ten tutorials with an example song each: `TUTORIALS.md`, `tutorials.html` and ten `.json.hbs` files, all made by `make_tutorials.js` and `manual.py` |
 
 ## Building
@@ -460,7 +469,7 @@ Rules for changes:
 - New features of the player go into a conditional part. A song that does not use them must give the same `.xex` as before, byte for byte.
 - The version has two parts, for example `1.3.0001`. `1.3` is `VERSION` in `core.js`: raise it only for a real new version, by hand, and add it to [Versions](#versions). `0001` is the build number: `build.py` raises it by itself if the page has changed, and starts again at 0001 after a new `VERSION`. It reads the last number from `hardbass_tracker.html`, so do not delete that file.
 - Raise the song format only if older trackers cannot read the data any more.
-- `../euflag/build.py` takes its tune and player from this folder. Run it after changes to `ode` or the player.
+- `programming/` has its own copies of the player and of the tune `ode`. Run `python programming/build.py` after changes to them.
 
 **Languages.** English texts stand in the source, inside `_t('...')`; values go in as `{0}`, `{1}`: `_t('Bar {0} of {1}', a, b)`. Messages of `core.js`, `mod.js` and `rmt.js` stay plain English there and are translated by `_m(message)`. `languages.txt` has nine lines for every text: `en` is the key, then `de`, `fr`, `it`, `es`, `hu`, `sr`, `pl`, `cs`. The build stops if a text has no translation, a translation is not used any more, or a `{0}` or a tag is missing; `python languages.py` does only this check. For another language: one more line in every block, its code in `CODES` (`languages.py`), and an entry in `LANGS` and `LOCALE` (`ui.template`).
 
@@ -471,6 +480,8 @@ Rules for changes:
 **Demo songs as text.** The head of `songs.js` explains the pattern language. `HOLD` near the end gives ADSR to the held voices of nine songs and adds note offs before the next note. Plucked sounds, bells, stabs and keys keep their drawn curves.
 
 ## Player in your own program
+
+**[The programming guide](programming/README.md) explains this step by step**, with a minimal program, the EU flag as an example, memory, interrupts, CPU time and limitations. This is the short version.
 
 `hardbass_player.inc` is code, `hardbass_music.inc` is data. They can be at different places in memory. The first two lines of the player file are written by the tracker:
 
@@ -519,7 +530,7 @@ Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FF
 
 ## Tables of the music file
 
-`MUSIC_BAR_COUNT` = number of bars, `MUSIC_LOOP_BAR` = bar after the end, `MUSIC_273_PER_STEP` = frames for each step, `SILENT_NOISE_POSITION` = silent entry of the noise table.
+`MUSIC_BAR_COUNT` = number of bars, `MUSIC_LOOP_BAR` = bar after the end, `MUSIC_FRAMES_PER_STEP` = frames for each step, `SILENT_NOISE_POSITION` = silent entry of the noise table.
 
 | Table | Content |
 |---|---|
@@ -596,16 +607,20 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The six metal, funk and oriental songs, `.xex` | full length |
 | The same as `.asm`, with pulse widths | 1,200 each |
+| The five calm trance songs with a SID lead, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 4,658 to 5,426 each |
+| The same as `.asm`, with pulse widths | 1,200 each |
 | The twelve fighting game and film songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 2,930 to 6,610 each |
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The five heroic Amiga style songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 3,890 to 4,978 each |
 | The same as `.asm`, with pulse widths | 1,200 each |
+| The player with all 99 demo songs in a 6502 simulator, volumes only | full length, 403,024 |
+| `programming/`: EU flag and minimal program, `.xex` | 500 each |
 
 Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones give the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs). The program without the SID pulse is the same as before the SID pulse was added.
-- All 94 songs assemble as `.asm`.
+- All 99 songs assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
 - Saving and opening gives the same song again (22 songs, version 1.1).
@@ -616,7 +631,7 @@ Also checked:
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

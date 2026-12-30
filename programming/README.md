@@ -1,0 +1,362 @@
+# Programming: the player in your own demo or game
+
+How to play a song of the Hardbass tracker in your own program for the Atari XL/XE. The source is for [MADS](https://github.com/tebe6502/Mad-Assembler).
+
+| Folder | What is in it |
+|---|---|
+| [player/](player/hardbass_player.inc) | the source of the player |
+| [minimal/](minimal/minimal.asm) | the smallest program that plays a song: one short file. Start here |
+| [eu_flag/](eu_flag/eu_flag.asm) | a complete example: the flag of Europe, with stars that shake to the kick and the snare |
+
+**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
+
+## Quick start
+
+1. Open your song in the tracker and click **Export**. Save both files: `hardbass_music.inc` (the tune) and `hardbass_player.inc` (the player).
+2. Copy `minimal/minimal.asm` next to them and change the two `icl` lines at its end to the names of your files.
+3. Assemble it and start it in an emulator that is set to **PAL**:
+
+```
+mads minimal.asm -o:minimal.xex
+```
+
+**Always export both files together.** The first lines of the exported player switch two parts on or off, just as the tune needs them:
+
+```
+WITH_SID_PULSE                      = 0                    ; 1 = with the SID pulse
+WITH_CHANNEL_3_TONES                = 0                    ; 1 = with tones on channel 3
+```
+
+The file in `player/` is the same source with both switches at 0. It is there for reading and changing. With a tune that needs a switch, set it to 1 before the `icl` of the player.
+
+## The three calls
+
+| Call | When | Registers |
+|---|---|---|
+| `music_initialize` | once, with interrupts off and the OS ROM off | changes A, X |
+| `music_output_frame` | once in every frame, **first thing in the vertical blank** | changes A, X |
+| `music_calculate_frame` | once in every frame, any time after that | changes A, X, Y |
+
+`music_output_frame` writes what `music_calculate_frame` prepared one frame before. So the music stays steady, even if the calculation comes sooner in one frame and later in another.
+
+Your program defines these four names before the player:
+
+```
+CONSOL                              = $D01F
+IRQEN                               = $D20E
+VCOUNT                              = $D40B
+IRQVEC                              = $FFFE
+```
+
+The start, in this order:
+
+```
+        lda #0                      ; screen off, and wait until the OS has done it
+        sta $022F
+        lda 20
+        cmp 20
+        beq *-2
+        sei                         ; all interrupts off
+        lda #0
+        sta $D40E                   ; NMIEN
+        sta IRQEN
+        lda #$FE                    ; OS ROM off: the vectors at $FFFA-$FFFF are RAM now
+        sta $D301                   ; PORTB
+        lda #<vertical_blank_handler
+        sta $FFFA
+        lda #>vertical_blank_handler
+        sta $FFFB
+        jsr music_initialize        ; sets IRQVEC and POKEY, starts timer 4
+        lda #4                      ; timer 4 may interrupt
+        sta IRQEN
+        cli
+        lda #$40                    ; vertical blank on
+        sta $D40E
+```
+
+The vertical blank:
+
+```
+vertical_blank_handler
+        pha
+        txa
+        pha
+        tya
+        pha
+        jsr music_output_frame      ; first
+        cli                         ; at once, so that the samples go on
+        inc frame_has_started       ; ... your own code
+        pla
+        tay
+        pla
+        tax
+        pla
+        rti
+```
+
+The main loop waits for `frame_has_started`, sets it back to 0 and calls `music_calculate_frame`. You can also call `music_calculate_frame` in the vertical blank, behind the `cli`. Then the main program has nothing to do with the music, which is handy in a game.
+
+## Example: EU flag
+
+![The flag of Europe on the Atari](eu_flag/eu_flag.png)
+
+`eu_flag.xex` is ready to run. It plays "Ode an die Freude (Hardcore)", one of the demo songs. To assemble it yourself:
+
+```
+cd eu_flag
+mads eu_flag.asm -o:eu_flag.xex
+```
+
+| File | What it is | Made by |
+|---|---|---|
+| `eu_flag.asm` | the program | hand |
+| `hardbass_player.inc`, `hardbass_music.inc` | player and tune | export of the tracker |
+| `ode_an_die_freude.json.hbs` | the song, to open in the tracker | `build.py` |
+| `sound_numbers.inc` | the numbers of the kick and the snare | `build.py` |
+| `draw_stars.inc` | the star pictures, and the code that copies them | `build.py` |
+
+How a frame goes:
+
+1. **Vertical blank:** `music_output_frame`, `cli`, set `frame_has_started`.
+2. **Main loop:** `music_calculate_frame`.
+3. **Is there a beat?** Only the first frame of a step matters: there `step_frames_left` is equal to `MUSIC_FRAMES_PER_STEP`. The program then reads the event of channel 4 in this step:
+
+```
+        lda step_frames_left
+        cmp #MUSIC_FRAMES_PER_STEP
+        bne choose_star_pictures
+        ldy current_step
+        lda (bass_pattern_pointer),y
+        cmp #KICK_SOUND_NUMBER
+        beq start_shake
+        cmp #SNARE_SOUND_NUMBER
+        beq start_shake
+```
+
+4. **Choose the pictures:** kick and snare start a hard shake of 11 frames. Without them there is a small shake on every fourth step. Neighbouring stars move mirrored.
+5. **Draw:** 960 bytes, from the top star down. This is finished before the beam reaches the first star, so nothing flickers.
+
+**Use your own song:** export both files over the old ones and assemble again. The kick and the snare may have other numbers then; see [Effects in time with the music](#effects-in-time-with-the-music).
+
+Memory of the example:
+
+| Address | Content | Bytes |
+|---|---|---|
+| `$40`-`$7D` | zero page of the player | 62 |
+| `$80`-`$86` | zero page of the program | 7 |
+| `$2000`-`$22D1` | program and display list | 722 |
+| `$22D2`-`$24E8` | player | 535 |
+| `$24E9`-`$369B` | tune: tables, patterns, and samples from `$2C00` on | 4,531 |
+| `$369C`-`$573F` | code and pictures of the stars | 8,356 |
+| `$9000`-`$AF9F` | screen, two halves of 100 lines | 8,000 |
+
+## Memory
+
+### Player
+
+| Player | Bytes |
+|---|---|
+| neither SID pulse nor tones | 535 |
+| with tones on channel 3 | 576 |
+| with the SID pulse | 831 |
+| with both | 872 |
+
+- **The player must be in RAM.** It changes its own code, so it can not run in a cartridge.
+- It must be visible at all times, because the interrupts use it.
+
+### Zero page
+
+| Address | Use |
+|---|---|
+| `$40`-`$54` | the interrupt routine runs here, with the sample address inside its code |
+| `$55`-`$5E` | not used now, reserved |
+| `$5F`-`$7D` | variables of the player |
+
+`$00`-`$3F` and `$7E`-`$FF` are free for you. The OS uses `$40`-`$7D` too, so the player and the OS can not run at the same time.
+
+### Tune
+
+| 99 demo songs | Smallest | Middle | Largest |
+|---|---|---|---|
+| tune | 2,022 | 5,534 | 11,400 |
+| of it tables and patterns | 701 | 1,069 | 2,287 |
+| of it samples | 1,141 | 4,469 | 10,179 |
+
+- **What costs memory:** every frame of a kick or bass sound is 39 bytes, and a bass sound is stored once for each note it plays. A pattern has 16 bytes, a bar 3 bytes.
+- **To save memory:** use fewer different bass notes, shorter sounds, or one bass sound less.
+- **Address:** the tune may start anywhere. The samples begin at a page border; the file fills up to 255 bytes in front of them by itself. The 39 bytes of a frame must never cross a page, so do not move the samples afterwards.
+- Player and tune can be at different places, each with its own `org`. The tune is only read.
+- **Bank switching:** the samples are read 39 times in a frame. Do not put them, or the player, into `$4000`-`$7FFF` if you switch banks there while the music plays.
+- With the ROM off, `$C000`-`$CFFF` and `$D800`-`$FFF9` are RAM too. Load there only after you have switched the ROM off. `$D000`-`$D7FF` stays hardware.
+
+### Stack
+
+A call needs 2 bytes. A sample interrupt needs 4 more, at any time.
+
+## Interrupts
+
+| Interrupt | How often in a frame | Cycles | What it does |
+|---|---|---|---|
+| timer 4 | 39 | 45, with the SID pulse 56 | writes the next sample to `AUDC4` |
+| timer 2, only with the SID pulse | up to 45 in the demo songs, only while a pulse sounds | 64 | sets the length of the next half wave of the lead |
+| vertical blank | 1 | yours | calls `music_output_frame` |
+
+All cycles in this guide are with the 7 cycles of the interrupt itself, and without the cycles that ANTIC takes away.
+
+**Where the samples are.** 39 samples of 8 lines are exactly the 312 lines of a PAL frame. So the interrupts come in the same lines in every frame: 3, 11, 19, 27 ... 243, 251 ... 307. The vertical blank starts in line 248. `music_output_frame` sets the new sample address there, before the next sample in line 251. That is why it has to come first.
+
+With a normal display list (three times `$70`), mode 2 starts in line 32. Then the interrupt is in the fourth line of every row of characters.
+
+**Rules**
+
+- **Never keep interrupts off for longer than 8 lines** (912 cycles). `SEI` and display list interrupts count too. Otherwise a sample is lost, and you hear a click. With the SID pulse the limit is 256 cycles, or the pitch of the lead crackles.
+- **Display list interrupts work.** They come through the vector at `$FFFA`, together with the vertical blank, so your handler has to look at `NMIST` (`$D40F`). Keep them short.
+- **`WSYNC` kernels:** a sample interrupt takes 45 cycles out of its line. Colour changes in that line can come too late. Plan the line in, or move the interrupts: with `SAMPLE_TIMER_START_VCOUNT = 127` at the top of the player they come two lines later (5, 13, 21 ...).
+- **No other IRQ.** The interrupt routine writes 0 and then 4 to `IRQEN`, so it switches off keyboard, serial and other timer interrupts. `IRQVEC` belongs to the player.
+- **Decimal mode:** if your program uses `SED`, put `CLD` at the start of your vertical blank handler. The 6502 does not clear it by itself.
+
+## CPU time
+
+In cycles for one frame, over the full length of all 99 demo songs. A PAL frame has 35,568 cycles.
+
+| Player | `music_calculate_frame`, average / most | `music_output_frame`, most | Samples | Pulse, most | Everything, average | Everything, most |
+|---|---|---|---|---|---|---|
+| normal | 233 / 483 | 103 | 1,755 | | 2,103 (6 %) | 2,353 (7 %) |
+| tones | 243 / 489 | 114 | 1,755 | | 2,124 (6 %) | 2,370 (7 %) |
+| SID pulse | 415 / 888 | 140 | 2,184 | 2,900 | 3,512 (10 %) | 5,930 (17 %) |
+| both | 418 / 893 | 151 | 2,184 | 2,900 | 3,478 (10 %) | 6,024 (17 %) |
+
+- With the screen off, a line has 105 cycles for the CPU. So the normal player takes 20 lines on average and 23 at most, and the player with the SID pulse 34 on average and 58 at most.
+- With the screen on, ANTIC takes cycles away, and everything needs more lines.
+- The SID pulse costs most on high notes: every half wave is one interrupt.
+- **The cheapest song** has no SID pulse. The volume, the length and the number of notes do not matter.
+
+## POKEY
+
+The player uses all four channels. It plays on the first POKEY of a stereo machine.
+
+| Register | Use |
+|---|---|
+| `AUDF1`, `AUDF2`, `AUDC2` | lead, 16 bit pitch; `AUDC1` stays 0 |
+| `AUDF3`, `AUDC3` | noise and tones |
+| `AUDF4`, `AUDC4` | timer of the samples, and the samples as volume only |
+| `AUDCTL` | `$71`; in frames with a tone on channel 3 `$51` |
+| `SKCTL` | 3. Do not write 0: that stops the timers |
+| `STIMER` | only in `music_initialize`. Do not write to it: it moves the samples |
+| `IRQEN` | 4, with a pulse 6 |
+
+You can still read `RANDOM` and the paddles.
+
+**Keyboard:** the keyboard interrupt is off, so ask the hardware: bit 2 of `SKSTAT` (`$D20F`) is 0 while a key is down, and `KBCODE` (`$D209`) has its code. Joysticks and console keys work as always.
+
+## Effects in time with the music
+
+After `music_calculate_frame` you can read:
+
+| Name | Address | Content |
+|---|---|---|
+| `current_bar` | `$62` | bar, from 0 |
+| `current_step` | `$61` | step, 0-15 |
+| `step_frames_left` | `$60` | frames left in the step; equal to `MUSIC_FRAMES_PER_STEP` in its first frame |
+| `pokey_values_next_frame+3` | `$71` | lead: volume in bits 0-3 |
+| `pokey_values_next_frame+5` | `$73` | channel 3: volume in bits 0-3 |
+| `music_is_on` | `$76` | 1 = on, 0 = off |
+
+- **Volume bars:** `lda pokey_values_next_frame+3`, `and #15`.
+- **Kick, snare, bass note:** in the first frame of a step, `lda (bass_pattern_pointer),y` with `y` = `current_step`. 0 = nothing new, 1 = silence, from 2 on the number of a sound.
+- **The lead and channel 3** have the same with `lead_pattern_pointer` and `drum_pattern_pointer`.
+- **Which number is my kick?** The tracker numbers sounds and notes in the order in which the patterns need them. Compare the patterns in `hardbass_music.inc` with your song, or look at `(bass_pattern_pointer),y` in the debugger on a step with a kick. `export_tune.js` shows how to find it by the length of the sound. The numbers can change when you change the song.
+- **Parts of a demo:** compare `current_bar` with the bar in which the next part starts.
+
+## Recipes
+
+**Music off and on**
+
+```
+        lda #0                      ; 1 = on again, at the same place
+        sta music_is_on
+```
+
+The sample interrupts go on, but play silence. Keep calling both routines.
+
+**Start the song again**
+
+```
+        sei
+        lda #0
+        sta $D40E                   ; NMIEN: no vertical blank while the interrupt routine is copied
+        sta IRQEN
+        jsr music_initialize        ; waits up to one frame
+        lda #4
+        sta IRQEN
+        cli
+        lda #$40                    ; $C0 with display list interrupts
+        sta $D40E
+```
+
+Do this in the main loop, not in the vertical blank.
+
+**Jump to a bar**, for a new level or a new part, in front of `music_calculate_frame`:
+
+```
+        lda #BAR-1                  ; bars from 0; for bar 0 write $FF
+        sta current_bar
+        lda #15
+        sta current_step
+        lda #1
+        sta step_frames_left
+```
+
+**Sound effects.** There is no free channel. But you can take channel 3 for a moment: write your values after `music_calculate_frame`, in every frame of the effect. The drums go on by themselves afterwards.
+
+```
+        lda #60                     ; pitch
+        sta pokey_values_next_frame+4
+        lda #$88                    ; $80 = noise, 8 = volume
+        sta pokey_values_next_frame+5
+```
+
+**Without the OPTION key.** OPTION switches the music off and on. If your program needs that key, delete the lines in `music_calculate_frame` from `lda CONSOL` to the line in front of the label `option_key_is_handled`. Then `CONSOL` need not be defined either.
+
+**Stop for good, for example to load from disk.** Interrupts off, 0 to `IRQEN` and `NMIEN`, 0 to `AUDC1` to `AUDC4` (`$D201`, `$D203`, `$D205`, `$D207`). If you want to use the OS again, you need its zero page back: save `$40`-`$7D` before the first `music_initialize`.
+
+## Limitations
+
+| What | Why |
+|---|---|
+| **PAL only** | 39 samples of 8 lines fill the 312 lines of PAL. NTSC has 262 lines, which is not a multiple of 8 |
+| **XL/XE with 64 KB** | the ROM must be off for the vector at `$FFFE`. A 400/800 has no RAM there |
+| **No OS while the music plays** | no disk or cassette access, no OS keyboard, no OS vertical blank |
+| **All four channels are used** | sound effects only on channel 3, in place of the drums |
+| **The lead has one voice** | channels 1 and 2 are joined for the exact pitch. Chords are quick arpeggios |
+| **One tune for each player** | all tunes have the same labels. For a second tune, load its player and tune over the old ones while the music is stopped, or assemble them as a program of their own |
+| **Speed in whole frames** | 2 or more frames for a step, so only certain BPM: 4 = 187, 5 = 150, 6 = 125, 7 = 107 |
+| **Size of a song** | most: 255 bars, 256 patterns, 256 frames of samples. All limits are in the [reference](../REFERENCE.md#limits) |
+
+## When something goes wrong
+
+| What you notice | Look here |
+|---|---|
+| No sound at all | Is 4 written to `IRQEN` after `music_initialize`, followed by `cli`? Is `music_is_on` 1? |
+| It crashes at once | Is the ROM off before the vectors are written? Does your program use `$40`-`$7D`? |
+| Only one short sound, then nothing | Is `music_calculate_frame` called in every frame? |
+| Clicks | Is `music_output_frame` really first in the vertical blank? Is there a `cli` right behind it? Is a display list interrupt or a `sei` too long? |
+| The lead crackles | SID pulse: something keeps interrupts off for more than 256 cycles |
+| The music slows down | `music_calculate_frame` misses frames, because the main loop takes too long. Call it in the vertical blank, behind the `cli` |
+| Too fast or out of tune | the emulator is set to NTSC |
+| Error `Undeclared label` for a `pulse_...` or `channel_3_...` name | player and tune are not from the same export |
+
+## What was tested
+
+In Altirra, 800XL with PAL:
+
+- `eu_flag.xex` and `minimal.xex`: the same values as in the tracker, for 500 frames each.
+- The lines of the interrupts, also with `SAMPLE_TIMER_START_VCOUNT = 127`.
+- `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect, and the player without the OPTION key: the music has the right values in all of them.
+- Four display list interrupts in every frame, each with two `WSYNC`: all 39 samples were played in every frame.
+
+In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and the volumes were the same as in the tracker in every frame. Jumping to a bar was tested there too.
+
+**Not tested:** a real Atari, reading the keyboard, and going back to the OS. Those come from the hardware manual.
+
+How the player works inside, and all tables of the tune: [reference](../REFERENCE.md#how-the-player-works).

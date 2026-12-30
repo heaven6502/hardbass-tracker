@@ -17,7 +17,7 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 | **Kick and bass** | 4 bit samples, calculated from your settings: kicks, filtered basses, pads, distorted guitars, voices, or your own WAV |
 | **Lead** | one voice with exact 16 bit pitch: arpeggios, chords, glide, vibrato, ADSR, and a pulse sound like the C64's SID |
 | **Drums** | hats, claps and toms, or a second melody |
-| **Demo songs** | 94, from hard trance to metal, Latin, karate games and film music |
+| **Demo songs** | 99, from hard trance to metal, Latin, karate games and film music |
 | **Export** | `.xex` for the Atari, `.asm` for MADS, two include files for your own program, `.wav` |
 | **Import** | Amiga `.mod`, FastTracker `.xm` and RMT songs (experimental: an arrangement, not a copy) |
 | **Page** | nine languages, [seven colour themes](#colour-themes), tooltips, also for phones and tablets |
@@ -33,11 +33,24 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 ## On the Atari
 
 - PAL XL/XE with 64 KB. NTSC is not supported.
-- The player needs 535 to 874 bytes and about 22 to 25 raster lines in a frame. The SID pulse and tones cost more.
+- The player needs 535 to 872 bytes and about 20 raster lines in a frame, with the SID pulse 34 on average.
 - It uses all four POKEY channels: 1 and 2 together for the lead, 3 for the drums, 4 for the samples.
-- For a demo or a game, export the two `.inc` files. [How to call the player](REFERENCE.md#player-in-your-own-program).
+- For your own demo or game, export the two `.inc` files. See [Programming](#programming).
 
 The exports are tested in the Altirra emulator, not yet on a real Atari.
+
+## Programming
+
+You can play your songs in your own program. The folder [programming](programming/README.md) has everything for it:
+
+| | |
+|---|---|
+| [Guide](programming/README.md) | the three calls, memory, interrupts, CPU time, POKEY, recipes, limitations |
+| [Player](programming/player/hardbass_player.inc) | the source, for MADS |
+| [Minimal program](programming/minimal/minimal.asm) | the shortest program that plays a song |
+| [EU flag](programming/eu_flag/eu_flag.asm) | a complete example: the stars shake to the kick and the snare of "Ode an die Freude" |
+
+[![The flag of Europe on the Atari](programming/eu_flag/eu_flag.png)](programming/README.md#example-eu-flag)
 
 ## Documentation
 
@@ -45,6 +58,7 @@ The exports are tested in the Altirra emulator, not yet on a real Atari.
 |---|---|
 | [Tutorials](tutorials/TUTORIALS.md) | ten lessons, each with an example song |
 | [Manual](MANUAL.md) | every button and setting, with pictures |
+| [Programming](programming/README.md) | the player in your own demo or game, with an example |
 | [Reference](REFERENCE.md) | limits, demo songs, player, file format, source files, tests, versions |
 
 ## Changing the tracker
