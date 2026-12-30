@@ -24,7 +24,7 @@ SCREEN_BOTTOM_HALF                  = $A000                 ; lines 100-199
 COLOR_BLUE                          = $82                   ; nearest PAL colours to #003399 and #FFCC00
 COLOR_GOLD                          = $EC
 COLOR_STAR_EDGE                     = $06                   ; edge of the stars
-* ---- zero page; the player has $40 to $7D
+* ---- zero page; the player has $40 to $47
 frame_has_started                   = $80
 star_picture_offset                 = $81                   ; 2 bytes: picture of the even and of the odd stars
 frames_since_beat                   = $83                   ; frames since the last beat

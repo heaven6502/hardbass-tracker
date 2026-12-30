@@ -22,8 +22,8 @@ LOOP_TIME                           = INFO_SCREEN+320       ; time of the bar wh
 TIME_ON_SCREEN                      = INFO_SCREEN+87        ; mm:ss
 WSYNC                               = $D40A
 PLAYER_START_VCOUNT                 = 94                    ; line / 2: the player starts one step behind it, in the empty part of the screen and just after a sample
-DIGI_RASTER_LINES                   = 17                    ; digi: 39 interrupts of 45 cycles in a frame, 105 free cycles in a line
-DIGI_RASTER_LINES_WITH_PULSE        = 21                    ; with the SID pulse: 56 cycles, it has to ask which timer it was
+DIGI_RASTER_LINES                   = 17                    ; digi: 39 interrupts of 46 cycles in a frame, 105 free cycles in a line
+DIGI_RASTER_LINES_WITH_PULSE        = 21                    ; with the SID pulse: 57 cycles, it has to ask which timer it was
 VERTICAL_BLANK_RASTER_LINES         = 2                     ; music_output_frame and the way into the vertical blank
 * ---- the tune, filled by the tracker
 sound_first_frame                   = $3000
@@ -69,6 +69,7 @@ stripe_heights                      = $82                   ; 3 bytes, height of
 second_fraction                     = $85                   ; word, fraction of a second
 previous_bar                        = $87                   ; bar before
 most_raster_lines                   = $88                   ; most raster lines until now
+sample_pointer                      = $8C                   ; word: a sample of this frame, for the stripe of the bass
 raster_line_value                   = $89
 PULSE_INTERRUPT_COUNTER             = $8B                   ; interrupts of the SID pulse in this frame
 background_color_now                = $8A                   ; colour of the background now: black or yellow
@@ -178,7 +179,11 @@ main_loop
         lda #0
         sta frame_has_started
         ldy #20                                             ; distance from the middle = loudness of the bass
-        lda (sample_address),y
+        lda sample_address
+        sta sample_pointer
+        lda sample_address+1
+        sta sample_pointer+1
+        lda (sample_pointer),y
         and #15
         sec
         sbc #8
@@ -391,7 +396,7 @@ write_tens_and_ones
         sta INFO_SCREEN+110
         rts
 
-* red for 45 cycles, as long as the interrupt of the player takes without the colours
+* red for 46 cycles, as long as the interrupt of the player takes without the colours
 colored_sample_interrupt
         sta AUDC4
         lda #INTERRUPT_COLOR

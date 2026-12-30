@@ -33,7 +33,7 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 ## On the Atari
 
 - PAL XL/XE with 64 KB. NTSC is not supported.
-- The player needs 535 to 872 bytes and about 20 raster lines in a frame, with the SID pulse 34 on average.
+- The player needs 632 to 1,004 bytes, only 8 of the zero page, and about 21 raster lines in a frame, with the SID pulse 35 on average.
 - It uses all four POKEY channels: 1 and 2 together for the lead, 3 for the drums, 4 for the samples.
 - For your own demo or game, export the two `.inc` files. See [Programming](#programming).
 
@@ -60,6 +60,7 @@ You can play your songs in your own program. The folder [programming](programmin
 | [Manual](MANUAL.md) | every button and setting, with pictures |
 | [Programming](programming/README.md) | the player in your own demo or game, with an example |
 | [Reference](REFERENCE.md) | limits, demo songs, player, file format, source files, tests, versions |
+| [Changelog](CHANGELOG.md) | what is new in each release |
 
 ## Changing the tracker
 

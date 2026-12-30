@@ -142,12 +142,12 @@ Memory of the example:
 
 | Address | Content | Bytes |
 |---|---|---|
-| `$40`-`$7D` | zero page of the player | 62 |
+| `$40`-`$47` | zero page of the player | 8 |
 | `$80`-`$86` | zero page of the program | 7 |
 | `$2000`-`$22D1` | program and display list | 722 |
-| `$22D2`-`$24E8` | player | 535 |
-| `$24E9`-`$369B` | tune: tables, patterns, and samples from `$2C00` on | 4,531 |
-| `$369C`-`$573F` | code and pictures of the stars | 8,356 |
+| `$22D2`-`$2549` | player with its variables | 632 |
+| `$254A`-`$379B` | tune: tables, patterns, and samples from `$2D00` on | 4,690 |
+| `$379C`-`$583F` | code and pictures of the stars | 8,356 |
 | `$9000`-`$AF9F` | screen, two halves of 100 lines | 8,000 |
 
 ## Memory
@@ -156,11 +156,12 @@ Memory of the example:
 
 | Player | Bytes |
 |---|---|
-| neither SID pulse nor tones | 535 |
-| with tones on channel 3 | 576 |
-| with the SID pulse | 831 |
-| with both | 872 |
+| neither SID pulse nor tones | 632 |
+| with tones on channel 3 | 674 |
+| with the SID pulse | 962 |
+| with both | 1,004 |
 
+- The variables of the player are in these bytes too.
 - **The player must be in RAM.** It changes its own code, so it can not run in a cartridge.
 - It must be visible at all times, because the interrupts use it.
 
@@ -168,11 +169,12 @@ Memory of the example:
 
 | Address | Use |
 |---|---|
-| `$40`-`$54` | the interrupt routine runs here, with the sample address inside its code |
-| `$55`-`$5E` | not used now, reserved |
-| `$5F`-`$7D` | variables of the player |
+| `$40`-`$41` | `bass_pattern_pointer` |
+| `$42`-`$43` | `lead_pattern_pointer` |
+| `$44`-`$45` | `drum_pattern_pointer` |
+| `$46`-`$47` | `volume_curve_pointer` |
 
-`$00`-`$3F` and `$7E`-`$FF` are free for you. The OS uses `$40`-`$7D` too, so the player and the OS can not run at the same time.
+These are the only 8 bytes, because the 6502 can read through a pointer only from the zero page. All other addresses are free for you. Do you need `$40`-`$47` yourself? Change the four addresses at the top of the player. The pointers need not be next to each other.
 
 ### Tune
 
@@ -197,7 +199,7 @@ A call needs 2 bytes. A sample interrupt needs 4 more, at any time.
 
 | Interrupt | How often in a frame | Cycles | What it does |
 |---|---|---|---|
-| timer 4 | 39 | 45, with the SID pulse 56 | writes the next sample to `AUDC4` |
+| timer 4 | 39 | 46, with the SID pulse 57 | writes the next sample to `AUDC4` |
 | timer 2, only with the SID pulse | up to 45 in the demo songs, only while a pulse sounds | 64 | sets the length of the next half wave of the lead |
 | vertical blank | 1 | yours | calls `music_output_frame` |
 
@@ -211,7 +213,7 @@ With a normal display list (three times `$70`), mode 2 starts in line 32. Then t
 
 - **Never keep interrupts off for longer than 8 lines** (912 cycles). `SEI` and display list interrupts count too. Otherwise a sample is lost, and you hear a click. With the SID pulse the limit is 256 cycles, or the pitch of the lead crackles.
 - **Display list interrupts work.** They come through the vector at `$FFFA`, together with the vertical blank, so your handler has to look at `NMIST` (`$D40F`). Keep them short.
-- **`WSYNC` kernels:** a sample interrupt takes 45 cycles out of its line. Colour changes in that line can come too late. Plan the line in, or move the interrupts: with `SAMPLE_TIMER_START_VCOUNT = 127` at the top of the player they come two lines later (5, 13, 21 ...).
+- **`WSYNC` kernels:** a sample interrupt takes 46 cycles out of its line. Colour changes in that line can come too late. Plan the line in, or move the interrupts: with `SAMPLE_TIMER_START_VCOUNT = 127` at the top of the player they come two lines later (5, 13, 21 ...).
 - **No other IRQ.** The interrupt routine writes 0 and then 4 to `IRQEN`, so it switches off keyboard, serial and other timer interrupts. `IRQVEC` belongs to the player.
 - **Decimal mode:** if your program uses `SED`, put `CLD` at the start of your vertical blank handler. The 6502 does not clear it by itself.
 
@@ -221,12 +223,12 @@ In cycles for one frame, over the full length of all 99 demo songs. A PAL frame 
 
 | Player | `music_calculate_frame`, average / most | `music_output_frame`, most | Samples | Pulse, most | Everything, average | Everything, most |
 |---|---|---|---|---|---|---|
-| normal | 233 / 483 | 103 | 1,755 | | 2,103 (6 %) | 2,353 (7 %) |
-| tones | 243 / 489 | 114 | 1,755 | | 2,124 (6 %) | 2,370 (7 %) |
-| SID pulse | 415 / 888 | 140 | 2,184 | 2,900 | 3,512 (10 %) | 5,930 (17 %) |
-| both | 418 / 893 | 151 | 2,184 | 2,900 | 3,478 (10 %) | 6,024 (17 %) |
+| normal | 264 / 538 | 107 | 1,794 | | 2,177 (6 %) | 2,451 (7 %) |
+| tones | 275 / 542 | 119 | 1,794 | | 2,200 (6 %) | 2,467 (7 %) |
+| SID pulse | 459 / 956 | 147 | 2,223 | 2,900 | 3,601 (10 %) | 6,043 (17 %) |
+| both | 462 / 962 | 159 | 2,223 | 2,900 | 3,568 (10 %) | 6,145 (17 %) |
 
-- With the screen off, a line has 105 cycles for the CPU. So the normal player takes 20 lines on average and 23 at most, and the player with the SID pulse 34 on average and 58 at most.
+- With the screen off, a line has 105 cycles for the CPU. So the normal player takes 21 lines on average and 24 at most, and the player with the SID pulse 35 on average and 59 at most.
 - With the screen on, ANTIC takes cycles away, and everything needs more lines.
 - The SID pulse costs most on high notes: every half wave is one interrupt.
 - **The cheapest song** has no SID pulse. The volume, the length and the number of notes do not matter.
@@ -253,14 +255,16 @@ You can still read `RANDOM` and the paddles.
 
 After `music_calculate_frame` you can read:
 
-| Name | Address | Content |
-|---|---|---|
-| `current_bar` | `$62` | bar, from 0 |
-| `current_step` | `$61` | step, 0-15 |
-| `step_frames_left` | `$60` | frames left in the step; equal to `MUSIC_FRAMES_PER_STEP` in its first frame |
-| `pokey_values_next_frame+3` | `$71` | lead: volume in bits 0-3 |
-| `pokey_values_next_frame+5` | `$73` | channel 3: volume in bits 0-3 |
-| `music_is_on` | `$76` | 1 = on, 0 = off |
+| Name | Content |
+|---|---|
+| `current_bar` | bar, from 0 |
+| `current_step` | step, 0-15 |
+| `step_frames_left` | frames left in the step; equal to `MUSIC_FRAMES_PER_STEP` in its first frame |
+| `pokey_values_next_frame+3` | lead: volume in bits 0-3 |
+| `pokey_values_next_frame+5` | channel 3: volume in bits 0-3 |
+| `music_is_on` | 1 = on, 0 = off |
+
+Always use the names: these bytes are inside the player, and their addresses change with your program. Up to version 1.3.0071 they were in the zero page, `$40`-`$7D`.
 
 - **Volume bars:** `lda pokey_values_next_frame+3`, `and #15`.
 - **Kick, snare, bass note:** in the first frame of a step, `lda (bass_pattern_pointer),y` with `y` = `current_step`. 0 = nothing new, 1 = silence, from 2 on the number of a sound.
@@ -284,7 +288,7 @@ The sample interrupts go on, but play silence. Keep calling both routines.
 ```
         sei
         lda #0
-        sta $D40E                   ; NMIEN: no vertical blank while the interrupt routine is copied
+        sta $D40E                   ; NMIEN: no vertical blank during the start
         sta IRQEN
         jsr music_initialize        ; waits up to one frame
         lda #4
@@ -318,7 +322,7 @@ Do this in the main loop, not in the vertical blank.
 
 **Without the OPTION key.** OPTION switches the music off and on. If your program needs that key, delete the lines in `music_calculate_frame` from `lda CONSOL` to the line in front of the label `option_key_is_handled`. Then `CONSOL` need not be defined either.
 
-**Stop for good, for example to load from disk.** Interrupts off, 0 to `IRQEN` and `NMIEN`, 0 to `AUDC1` to `AUDC4` (`$D201`, `$D203`, `$D205`, `$D207`). If you want to use the OS again, you need its zero page back: save `$40`-`$7D` before the first `music_initialize`.
+**Stop for good, for example to load from disk.** Interrupts off, 0 to `IRQEN` and `NMIEN`, 0 to `AUDC1` to `AUDC4` (`$D201`, `$D203`, `$D205`, `$D207`). If you want to use the OS again, you need its zero page back: save `$40`-`$47` before the first `music_initialize`.
 
 ## Limitations
 
@@ -338,7 +342,7 @@ Do this in the main loop, not in the vertical blank.
 | What you notice | Look here |
 |---|---|
 | No sound at all | Is 4 written to `IRQEN` after `music_initialize`, followed by `cli`? Is `music_is_on` 1? |
-| It crashes at once | Is the ROM off before the vectors are written? Does your program use `$40`-`$7D`? |
+| It crashes at once | Is the ROM off before the vectors are written? Does your program use `$40`-`$47`? |
 | Only one short sound, then nothing | Is `music_calculate_frame` called in every frame? |
 | Clicks | Is `music_output_frame` really first in the vertical blank? Is there a `cli` right behind it? Is a display list interrupt or a `sei` too long? |
 | The lead crackles | SID pulse: something keeps interrupts off for more than 256 cycles |
@@ -350,12 +354,12 @@ Do this in the main loop, not in the vertical blank.
 
 In Altirra, 800XL with PAL:
 
-- `eu_flag.xex` and `minimal.xex`: the same values as in the tracker, for 500 frames each.
+- `eu_flag.xex` and `minimal.xex`: the same values as in the tracker, for 200 frames each.
 - The lines of the interrupts, also with `SAMPLE_TIMER_START_VCOUNT = 127`.
 - `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect, and the player without the OPTION key: the music has the right values in all of them.
 - Four display list interrupts in every frame, each with two `WSYNC`: all 39 samples were played in every frame.
 
-In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and the volumes were the same as in the tracker in every frame. Jumping to a bar was tested there too.
+In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too.
 
 **Not tested:** a real Atari, reading the keyboard, and going back to the OS. Those come from the hardware manual.
 

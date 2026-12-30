@@ -231,14 +231,14 @@ The tracker chooses the smallest player that can play the song:
 
 | The song uses | Player | Extra raster time |
 |---|---|---|
-| neither SID pulse nor tones | 535 bytes | |
-| tones on channel 3 | 576 bytes | less than one line |
-| SID pulse | 831 bytes | see [SID pulse](#sid-pulse) |
-| both | 872 bytes | both |
+| neither SID pulse nor tones | 632 bytes | |
+| tones on channel 3 | 674 bytes | less than one line |
+| SID pulse | 962 bytes | see [SID pulse](#sid-pulse) |
+| both | 1,004 bytes | both |
 
 With the SID pulse, the `.xex` and `.asm` programs have 2 bytes more, for the counter of the raster time.
 
-The normal player needs about 20 raster lines in a frame, 23 at most, 17 of them for the samples. All numbers: [CPU time](programming/README.md#cpu-time).
+The normal player needs about 21 raster lines in a frame, 24 at most, 17 of them for the samples. All numbers: [CPU time](programming/README.md#cpu-time).
 
 ## Import MOD, XM and RMT (experimental)
 
@@ -439,7 +439,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian, Serbian, Polish and Czech |
 | `languages.py` | reads and checks them for `build.py` |
 | `build.py` | puts everything together |
-| `README.md`, `REFERENCE.md` | the front page of the repository, and this text |
+| `README.md`, `REFERENCE.md`, `CHANGELOG.md` | the front page of the repository, this text, and what is new in each release |
 | `MANUAL.md`, `img/` | the manual and its pictures |
 | `manual.py`, `manual.html` | makes one web page out of the manual (and one out of the tutorials); do not edit the page |
 | `programming/` | the player for your own programs: guide, source, minimal program, and the EU flag as an example. `python programming/build.py` makes all of it that is not written by hand (needs numpy). Run it after a change of the player or of `ode` |
@@ -494,23 +494,23 @@ Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FF
 
 | Call | When |
 |---|---|
-| `music_initialize` | once, with interrupts off. Copies the interrupt routine to the zero page, sets `IRQVEC` and POKEY, waits for line 252 and starts the timer |
+| `music_initialize` | once, with interrupts off. Sets `IRQVEC` and POKEY, waits for line 252 and starts the timer |
 | `music_output_frame` | first thing in every vertical blank: writes the values calculated one frame ago |
 | `cli` | right behind `music_output_frame`, so that the samples go on |
 | `music_calculate_frame` | once in every frame after that: calculates the next frame |
 
 - **Names:** since 1.3.0042 the player and the tune have long names. The old names of the three routines and of the main variables (`minit`, `mout`, `mplay`, `mbar`, `mstp`, `mcnt`, `MSTEP` and others, see the head of the player file) still work. Always export both files together: an old tune does not fit a new player.
 - The ROM must be switched off, because the player uses the vector at `$FFFE`. After `music_initialize`, write 4 to `IRQEN` and allow interrupts with `cli`, as `host.asm` does.
-- Zero page: `$40`-`$7D` belongs to the player.
+- Zero page: only `$40`-`$47`, four pointers. Everything else of the player is in its own code, since 1.3.0072; before that it used `$40`-`$7D`. Use the names, not addresses.
 - PAL only: 39 samples of 8 lines are exactly the 312 lines of a PAL frame.
 - The player uses all four channels, `AUDCTL`, `SKCTL`, `STIMER` and `IRQEN`.
-- OPTION switches the music off and on (`music_is_on`, `$76`).
-- `current_bar` (`$62`), `current_step` (`$61`) and `step_frames_left` (`$60`) are the bar, the step and the frames left in the step. Use them to synchronise effects. `pokey_values_next_frame+3` (`$71`) and `pokey_values_next_frame+5` (`$73`) are the volumes of lead and channel 3 with their waveform.
+- OPTION switches the music off and on (`music_is_on`).
+- `current_bar`, `current_step` and `step_frames_left` are the bar, the step and the frames left in the step. Use them to synchronise effects. `pokey_values_next_frame+3` and `pokey_values_next_frame+5` are the volumes of lead and channel 3 with their waveform.
 - **With the SID pulse**, other interrupts and `SEI` must be shorter than the shortest half wave, 256 cycles. Otherwise the pitch crackles.
 
 ## How the player works
 
-**Channel 4, samples.** Timer 4 interrupts every 8 scanlines, 39 times in a frame. The routine at `sample_interrupt` (`$40`) writes the next byte to `AUDC4` as volume only; about 45 cycles each time. The address is inside the code (`sample_address`), and the 39 bytes of a frame never cross a page. At the start of every frame `music_output_frame` sets the address again.
+**Channel 4, samples.** Timer 4 interrupts every 8 scanlines, 39 times in a frame. The routine at `sample_interrupt` writes the next byte to `AUDC4` as volume only; 46 cycles each time. The address is inside the code (`sample_address`), and the 39 bytes of a frame never cross a page. At the start of every frame `music_output_frame` sets the address again.
 
 **Channels 1+2, lead.** 16 bit period with the 1.77 MHz clock. An instrument is a volume curve with its waveform, plus arpeggio or glide, plus vibrato.
 
@@ -613,13 +613,14 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The five heroic Amiga style songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 3,890 to 4,978 each |
 | The same as `.asm`, with pulse widths | 1,200 each |
-| The player with all 99 demo songs in a 6502 simulator, volumes only | full length, 403,024 |
-| `programming/`: EU flag and minimal program, `.xex` | 500 each |
+| The player since 1.3.0072 (8 bytes of zero page) with all 99 demo songs in a 6502 simulator, with pulse widths | full length, 403,024 |
+| The same in Altirra: Ode an die Freude, Triumph of the legions, Night train, Nine moons (all four players), `.xex` and `.asm` | 1,500 and 700 each |
+| `programming/`: EU flag and minimal program, `.xex` | 200 each |
 
 Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
-- Songs without tones give the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs). The program without the SID pulse is the same as before the SID pulse was added.
+- Songs without tones gave the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs), until the player got its new zero page in 1.3.0072. The program without the SID pulse is the same as before the SID pulse was added.
 - All 99 songs assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
@@ -629,9 +630,11 @@ Also checked:
 
 ## Versions
 
+Changes of each release: [changelog](CHANGELOG.md).
+
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, player with only 8 bytes of zero page, programming guide, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

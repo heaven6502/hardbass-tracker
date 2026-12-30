@@ -28,47 +28,46 @@ mpl                                 = lead_pattern_pointer
 mpd                                 = drum_pattern_pointer
 mreg                                = pokey_values_next_frame
 mon                                 = music_is_on
-* ---- zero page, the OS is off
-sample_interrupt                    = $40                   ; the interrupt routine runs here: the shortest way
-sample_address                      = sample_interrupt+2    ; word inside of it: address of the next sample
-note_frame_counter                  = $5F                   ; frames since the note started
-step_frames_left                    = $60                   ; frames left in this step
-current_step                        = $61                   ; step 0-15
-current_bar                         = $62
-sample_frames_left                  = $63                   ; frames of samples left ...
-next_sample_frame                   = $64                   ; ... and the next one
-lead_pitch_index                    = $65                   ; place in the pitch table, or in the chords
-volume_curve_position               = $66                   ; place in the volume curve
-noise_table_position                = $67                   ; place in the noise table
-bass_pattern_pointer                = $68                   ; words: the three patterns of this bar
-lead_pattern_pointer                = $6A
-drum_pattern_pointer                = $6C
-pokey_values_next_frame             = $6E                   ; 6 values for AUDF1..AUDC3 in the next frame
-next_sample_address_low             = $74                   ; samples of the next frame
-next_sample_address_high            = $75
-music_is_on                         = $76                   ; 1 = music on
-option_key_last_frame               = $77                   ; OPTION in the last frame
-lead_instrument                     = $78                   ; instrument of the lead
-volume_curve_pointer                = $79                   ; word: its volume curve
-current_period                      = $7B                   ; word: pitch now, for the glide
-music_temporary_value               = $7D
+* ---- zero page: only these 8 bytes. Each pointer may be anywhere in the zero page
+bass_pattern_pointer                = $40                   ; words: the three patterns of this bar
+lead_pattern_pointer                = $42
+drum_pattern_pointer                = $44
+volume_curve_pointer                = $46                   ; word: volume curve of the lead
 
-sample_interrupt_code
-        pha                                                 ; every 8 scanlines, about 46 cycles
-        lda $FFFF                                           ; the address changes all the time
+sample_interrupt
+        pha                                                 ; every 8 scanlines, 46 cycles
+sample_address                      = *+1                   ; word inside of the code: address of the next sample
+        lda $FFFF                                           ; it changes all the time
         sta AUDC4                                           ; volume only: the value goes straight to the loudspeaker
         inc sample_address                                  ; the 39 samples of a frame never cross a page
+timer_4_confirm_value_1             = *+1                   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
         lda #0                                              ; confirm the interrupt
         sta IRQEN
+timer_4_confirm_value_2             = *+1
         lda #4
         sta IRQEN
         pla
         rti
-SAMPLE_INTERRUPT_LENGTH             = *-sample_interrupt_code
+* ---- variables of the player, 23 bytes
+note_frame_counter                  .byte 0                 ; frames since the note started
+step_frames_left                    .byte 0                 ; frames left in this step
+current_step                        .byte 0                 ; step 0-15
+current_bar                         .byte 0
+sample_frames_left                  .byte 0                 ; frames of samples left ...
+next_sample_frame                   .byte 0                 ; ... and the next one
+lead_pitch_index                    .byte 0                 ; place in the pitch table, or in the chords
+volume_curve_position               .byte 0                 ; place in the volume curve
+noise_table_position                .byte 0                 ; place in the noise table
+pokey_values_next_frame             .byte 0,0,0,0,0,0       ; 6 values for AUDF1..AUDC3 in the next frame
+next_sample_address_low             .byte 0                 ; samples of the next frame
+next_sample_address_high            .byte 0
+music_is_on                         .byte 0                 ; 1 = music on
+option_key_last_frame               .byte 0                 ; OPTION in the last frame
+lead_instrument                     .byte 0                 ; instrument of the lead
+current_period                      .byte 0,0               ; word: pitch now, for the glide
+music_temporary_value               .byte 0
         .if WITH_SID_PULSE
 IRQST                               = $D20E
-timer_4_confirm_value_1             = sample_interrupt+10   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
-timer_4_confirm_value_2             = sample_interrupt+15
 timer_interrupt_handler
         pha                                                 ; which timer?
         lda IRQST
@@ -110,13 +109,13 @@ half_wave_difference                .byte 0,0
         .endif
 
 music_initialize
-        ldx #SAMPLE_INTERRUPT_LENGTH-1
-copy_interrupt_code_loop
-        lda sample_interrupt_code,x
-        sta sample_interrupt,x
-        dex
-        bpl copy_interrupt_code_loop
         .if WITH_SID_PULSE
+        lda #0                                              ; no pulse at the start, also when the song starts again
+        sta timer_4_confirm_value_1
+        lda #4
+        sta timer_4_confirm_value_2
+        lda #$FF
+        sta next_half_waves+1
         lda #<timer_interrupt_handler
         sta IRQVEC
         lda #>timer_interrupt_handler
@@ -440,8 +439,9 @@ add_vibrato
         sec
         sbc #128
         sta pokey_values_next_frame
-        bcs *+4
+        bcs vibrato_is_added
         dec pokey_values_next_frame+2
+vibrato_is_added
         .if WITH_SID_PULSE
         ldy lead_instrument
         lda instrument_pulse_movement,y                     ; 0 = no pulse, else 32 + speed + 64 * table
@@ -518,9 +518,10 @@ pulse_is_calculated
         inc note_frame_counter
         lda note_frame_counter
         cmp #248
-        bne *+6
+        bne read_channel_3_frame
         lda #232
         sta note_frame_counter
+read_channel_3_frame
         ldx noise_table_position
         .if WITH_CHANNEL_3_TONES
         lda channel_3_volume,x
@@ -548,7 +549,8 @@ channel_3_is_done
         sta pokey_values_next_frame+4
         lda channel_3_volume,x
         sta pokey_values_next_frame+5
-        beq *+4
+        beq channel_3_is_done
         inc noise_table_position
+channel_3_is_done
         rts
         .endif

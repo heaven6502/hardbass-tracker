@@ -13,7 +13,7 @@ PORTB                               = $D301
 DMACTL                              = $D400
 NMIEN                               = $D40E
 NMIVEC                              = $FFFA
-frame_has_started                   = $80                   ; ... and the zero page from $40 to $7D
+frame_has_started                   = $80                   ; ... and the zero page from $40 to $47
 
         org $2000
 program_start

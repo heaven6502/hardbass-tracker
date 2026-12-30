@@ -429,7 +429,7 @@ A module belongs to its author. Ask before you publish a converted song.
 
 The line at the bottom shows how much memory the song needs on the Atari: the player, the song (patterns and instruments) and the samples. "210 of 256 frames" is the room for kick and bass sounds. Messages about limits appear below it in red.
 
-The player grows only with what the song uses: 535 bytes, 576 with tones on channel 3, 833 with SID pulse, 874 with both.
+The player grows only with what the song uses: 632 bytes, 674 with tones on channel 3, 962 with SID pulse, 1,004 with both. It uses only 8 bytes of the zero page.
 
 ## Keyboard
 
