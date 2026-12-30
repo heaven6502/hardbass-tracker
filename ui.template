@@ -165,7 +165,7 @@ input[type=range]{touch-action:pan-y}
  <section id="left"><h2>Song</h2><div class="info"><label for="stitle">Title</label><input type="text" id="stitle" maxlength="38" autocomplete="off"><label for="sauthor">Author</label><input type="text" id="sauthor" maxlength="38" autocomplete="off"></div><div class="box scroll" id="oscroll"><table id="order"></table></div>
   <div class="row"><button id="oins" title="Adds a bar with empty patterns after this one">Insert bar</button><button id="odup" title="Adds the same bar again after this one, with the same patterns">Repeat bar</button><button id="odel" title="Takes this bar out of the song list. Its patterns stay">Delete bar</button><button id="oup" title="Move bar up" aria-label="Move bar up">Up</button><button id="odn" title="Move bar down" aria-label="Move bar down">Down</button><button id="oloop" title="At its end the song goes on at this bar, again and again">Loop from here</button></div></section>
  <section id="mid"><h2 id="barname"></h2><div class="box" id="mixer"></div><div class="box chans" id="chans"></div><div class="box"><table id="grid" aria-label="Pattern"></table></div>
-  <canvas id="bar" role="img" aria-label="Kick and bass samples of this bar"></canvas><div class="piano" id="piano"></div></section>
+  <canvas id="bar" role="img" aria-label="Kick and bass samples of this bar"></canvas><div class="piano" id="piano" title="Click: writes the note into the step. Right click: only listen"></div></section>
  <section id="side"><div class="tabs" role="tablist" id="tabs"></div><div class="panel" id="panel"></div></section>
 </main>
 <footer><div class="mem" id="mem"></div><div id="errs"></div></footer>
@@ -185,6 +185,7 @@ addEventListener("error",e=>{if(e.message)fault(e.message+" (line "+e.lineno+")"
 <tr><td><kbd>Ctrl</kbd> <kbd>Space</kbd></td><td>Play from the start</td></tr>
 <tr><td><kbd>Shift</kbd> <kbd>Space</kbd></td><td>Loop this bar</td></tr>
 <tr><td><kbd>Z</kbd> to <kbd>M</kbd>, <kbd>Q</kbd> to <kbd>P</kbd></td><td>Two rows of piano keys (by position, so any keyboard layout works). With Shift: only listen</td></tr>
+<tr><td>Piano on the screen</td><td>Click: writes the note into the step. Right click: only listen</td></tr>
 <tr><td>A step</td><td>Note, then the number of the sound: <kbd>C-3 01</kbd>. <kbd>R</kbd> behind it: the note is the root of the bar. <kbd>--- --</kbd> the sound goes on, <kbd>OFF</kbd> silence. Bars, steps and patterns are hexadecimal</td></tr>
 <tr><td><kbd>Enter</kbd></td><td>Bass: the bass note of this bar. Lead: the selected chord, or the last note again</td></tr>
 <tr><td><kbd>1</kbd></td><td>Silence. In the drum column 1 to 9 are the sounds and 0 is silence</td></tr>
@@ -294,11 +295,11 @@ function cursor(){$('#grid td.cur')?.classList.remove('cur');$('#grid').rows[row
 function newPat(c,copy){if(S[CH[c]].length>=256)return toast(_t('There are already 256 patterns.'));const k=c===0?0:c+1;edit(()=>{S[CH[c]].push(copy?clone(pat(c)):Array(16).fill(0));S.order[bar][k]=S[CH[c]].length-1});ch=c;drawOrder();drawMid()}
 const isCh=()=>S.inst[li].mode==='chord';
 function put(v,move=true){const c=ch;if(v&&v!=='x'&&c===1&&S.inst[v[0]].mode==='chord'&&!S.chords[v[1]])return toast(_t('Make a chord first: open the Notes tab.'));edit(()=>pat(c)[row]=v);if(v&&v!=='x')hear(c,v);if(move)row=(row+hop)%16;const r=$('#grid').rows;drawMid()}
-function midiKey(m,only){m=clamp(m,24,95);if(ch===2&&noteDrum()){lastd=clamp(m,...TNOTE);return only?hear(2,drumCell()):put(drumCell())}if(ch===2)ch=1;const v=ch===0?[sel,fixed(S.sounds[sel])?0:m]:isCh()?[li,chord]:[li,last=m];only?hear(ch,v):put(v)}
+function midiKey(m,only){m=clamp(m,24,95);if(ch===2&&noteDrum()){lastd=clamp(m,...TNOTE);return only?hear(2,drumCell()):put(drumCell())}const c=ch===2?1:ch;if(!only)ch=c;const v=c===0?[sel,fixed(S.sounds[sel])?0:m]:isCh()?[li,chord]:[li,last=m];only?hear(c,v):put(v)}
 function drawBar(){if(!S)return;const cv=$('#bar'),w=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1;if(!w)return;if(cv.width!==w*r|0){cv.width=w*r|0;cv.height=H*r|0}const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,H);
  for(let i=0;i<16;i++){if(nb===bar&&ns===i){g.fillStyle=TH.now;g.fillRect(i*w/16,0,w/16,H)}g.fillStyle=i%4?TH.grid:TH.grid2;g.fillRect(i*w/16,0,1,H)}
  const p=new Player(D,bar,true),n=16*S.step*FRAME;g.fillStyle=COL[0];let k=0,x0=0,lo=15,hi=0;for(let f=0;f<16*S.step;f++){const c=p.frame().c;for(let i=0;i<FRAME;i++,k++){const v=c[i]&15,x=Math.floor(k/n*w);if(x!==x0){const y1=H-(hi+1)*H/16.5,y2=H-lo*H/16.5;g.fillRect(x0,y1-1,1,y2-y1);x0=x;lo=hi=v}else{lo=Math.min(lo,v);hi=Math.max(hi,v)}}}}
-function drawPiano(){const P=$('#piano'),k=[];const o=oct[ch===2&&!noteDrum()?1:ch];for(let i=0;i<29;i++){const m=(o+1)*12+i,b=NN[m%12].length>1;k.push(h('button',{class:b?'bk':'',tabIndex:-1,'aria-label':rn(m),onclick:()=>midiKey(m)},m%12?'':rn(m)))}P.replaceChildren(...k)}
+function drawPiano(){const P=$('#piano'),k=[];const o=oct[ch===2&&!noteDrum()?1:ch];for(let i=0;i<29;i++){const m=(o+1)*12+i,b=NN[m%12].length>1;k.push(h('button',{class:b?'bk':'',tabIndex:-1,'aria-label':rn(m),onclick:()=>midiKey(m),oncontextmenu:e=>{e.preventDefault();midiKey(m,true)}},m%12?'':rn(m)))}P.replaceChildren(...k)}
 
 /* ---- panel ---- */
 /* tooltips of the tabs and the panel. {...tip('copy')} gives a control its title */

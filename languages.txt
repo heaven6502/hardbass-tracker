@@ -4440,3 +4440,23 @@ hu: Idő a csendig az OFF után
 sr: Vreme do tišine posle OFF
 pl: Czas do ciszy po OFF
 cs: Čas do ticha po OFF
+
+en: Piano on the screen
+de: Klavier auf dem Bildschirm
+fr: Piano à l'écran
+it: Pianoforte sullo schermo
+es: Piano en la pantalla
+hu: Zongora a képernyőn
+sr: Klavir na ekranu
+pl: Pianino na ekranie
+cs: Piano na obrazovce
+
+en: Click: writes the note into the step. Right click: only listen
+de: Klick: schreibt die Note in den Schritt. Rechtsklick: nur anhören
+fr: Clic : écrit la note dans le pas. Clic droit : écouter seulement
+it: Clic: scrive la nota nel passo. Clic destro: solo ascolto
+es: Clic: escribe la nota en el paso. Clic derecho: solo escuchar
+hu: Kattintás: beírja a hangot a lépésbe. Jobb kattintás: csak meghallgatás
+sr: Klik: upisuje notu u korak. Desni klik: samo slušanje
+pl: Kliknięcie: wpisuje nutę do kroku. Prawy przycisk myszy: tylko odsłuch
+cs: Kliknutí: zapíše notu do kroku. Pravé tlačítko myši: jen poslech

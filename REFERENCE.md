@@ -80,6 +80,7 @@ The **Help** button in the tracker shows the same list.
 | Ctrl + Space | play from the start |
 | Shift + Space | loop this bar |
 | Z to M, Q to P | two rows of piano keys, by position. With Shift: only listen |
+| Piano on the screen | a click writes the note, a right click only plays it |
 | Enter | bass: root of the bar. Lead: last note or the selected chord. Drums: the selected sound |
 | 1 | note off (kick and bass, lead) |
 | 1 to 9, 0 | in the drum column: the sounds, and note off |

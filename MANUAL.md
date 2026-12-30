@@ -175,7 +175,7 @@ Click a step first. The selected sound of the open column is used; clicking a fi
 |---|---|
 | Letter keys | two rows of a piano: Z to M is the lower octave, Q to P the upper one. The keys work by position, so Z and Y may be swapped on your keyboard |
 | Shift + letter key | only listen |
-| Piano on the screen | the same with the mouse |
+| Piano on the screen | the same with the mouse. **Right click: only listen** |
 | Double click on a step | puts in the selected sound: bass with the root, lead with the last note or chord |
 | **Enter** | the same with the keyboard |
 | **1** | note off in the kick and bass column and in the lead column |
