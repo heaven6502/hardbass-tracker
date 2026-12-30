@@ -20,7 +20,15 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 | **Demo songs** | 82, from hard trance to metal and Latin |
 | **Export** | `.xex` for the Atari, `.asm` for MADS, two include files for your own program, `.wav` |
 | **Import** | Amiga `.mod`, FastTracker `.xm` and RMT songs (experimental: an arrangement, not a copy) |
-| **Page** | nine languages, seven colour themes, tooltips, also for phones and tablets |
+| **Page** | nine languages, [seven colour themes](#colour-themes), tooltips, also for phones and tablets |
+
+## Colour themes
+
+| **Tracksuit blue**<br>![The tracker in the theme Tracksuit blue](img/theme_tracksuit.png) | **Concrete**<br>![The tracker in the theme Concrete](img/theme_concrete.png) |
+|---|---|
+| **800XL brown**<br>![The tracker in the theme 800XL brown](img/theme_xl.png) | **Green screen**<br>![The tracker in the theme Green screen](img/theme_green.png) |
+| **Workbench grey**<br>![The tracker in the theme Workbench grey](img/theme_workbench.png) | **Daylight**<br>![The tracker in the theme Daylight](img/theme_daylight.png) |
+| **High contrast**<br>![The tracker in the theme High contrast](img/theme_contrast.png) | Choose a theme in the menu left of the language. The browser remembers it. |
 
 ## On the Atari
 
