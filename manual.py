@@ -1,4 +1,4 @@
-"""manual.py - makes manual.html (one file, pictures inside) out of MANUAL.md and img/.   python manual.py"""
+"""manual.py - makes manual.html (one file, pictures inside) out of MANUAL.md and img/, and tutorials/tutorials.html out of tutorials/TUTORIALS.md.   python manual.py"""
 import base64, html, os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(HERE, n), encoding='utf-8').read()
 slug = lambda t: re.sub(r'[^\w\- ]', '', re.sub(r'[*`]', '', t).lower()).strip().replace(' ', '-')      # as GitHub does it
@@ -9,11 +9,11 @@ def inline(t):
     t = re.sub(r'!\[([^\]]*)\]\(([^)]+)\)', png, t); t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{m[2]}">{m[1]}</a>', t); t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
     return re.sub('\0(\\d+)\0', lambda m: f'<code>{code[int(m[1])]}</code>', t)
 def convert(text):
-    out, toc = [], []
+    out, toc, ids = [], [], {}
     for block in re.split(r'\n\s*\n', text.strip()):
         L = block.split('\n'); m = re.match(r'(#+) (.+)', L[0])
         if m:
-            n = len(m[1]); out.append(f'<h{n} id="{slug(m[2])}">{inline(m[2])}</h{n}>')
+            n = len(m[1]); i = slug(m[2]); k = ids[i] = ids.get(i, -1) + 1; out.append(f'<h{n} id="{i}{f"-{k}" if k else ""}">{inline(m[2])}</h{n}>')
             if n == 2: toc.append((slug(m[2]), m[2]))
         elif L[0].startswith('|'):
             head = [q.strip() for q in L[0].strip()[1:-1].split('|')]; body = [[q.strip() for q in l.strip()[1:-1].split('|')] for l in L[2:]]
@@ -24,13 +24,10 @@ def convert(text):
             tag = 'ul' if L[0][0] == '-' else 'ol'; out.append(f'<{tag}>' + ''.join('<li>' + inline(re.sub(r'^(\d+\.|-) ', '', l)) + '</li>' for l in L) + f'</{tag}>')
         else: out.append('<p>' + inline(' '.join(L)) + '</p>')
     return out, toc
-if __name__ == '__main__':
-    out, toc = convert(rd('MANUAL.md')); ids = set(re.findall(r' id="([^"]+)"', ''.join(out)))
-    bad = [a for a in re.findall(r'href="#([^"]+)"', ''.join(out)) if a not in ids]; assert not bad, bad
-    heads = {slug(l.lstrip('# ')) for l in rd('README.md').split('\n') if l.startswith('#')}; bad = [a for a in re.findall(r'href="README.md#([^"]+)"', ''.join(out)) if a not in heads]; assert not bad, bad
-    body = '\n'.join(q for q in out if 'href="#your-first-song"' not in q and not q.startswith(('<p><b>Functions:', '<p><b>Help:')))
+def write(name, title, out, toc):
+    body = '\n'.join(out)
     page = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardbass tracker manual</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>
 :root{{color-scheme:dark;--cobalt:#2138c9;--ink:#080d45;--deep:#14238f;--soft:#c3ccff;--yellow:#ffdd1f;--cyan:#5fe3ff}}
 *{{box-sizing:border-box}}html{{scroll-padding-top:16px}}
 body{{margin:0;background:var(--ink);color:#fff;font:16px/1.5 Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;display:grid;grid-template-columns:230px minmax(0,1fr)}}
@@ -41,7 +38,17 @@ p,li{{max-width:72ch}}.t{{overflow-x:auto;margin:14px 0}}table{{border-collapse:
 code{{font:.94em Consolas,"Cascadia Mono",Menlo,monospace;background:var(--deep);padding:1px 6px;border-radius:3px}}img{{max-width:100%;border-radius:3px;display:block}}
 @media(max-width:820px){{body{{display:block}}nav{{position:static;height:auto;columns:2}}main{{padding:20px 16px 60px}}}}
 @media print{{:root{{color-scheme:light}}body{{display:block;background:#fff;color:#000}}nav{{display:none}}h2{{color:#000}}a,th{{color:#000}}code{{background:#eee}}}}
+/* pattern tables of the tutorials: ten narrow columns of the same width */
+table:has(th:nth-child(10)){{table-layout:fixed;min-width:680px;font-size:14px}}table:has(th:nth-child(10)) :is(th,td):nth-child(n){{white-space:nowrap;padding-left:0;padding-right:4px;width:auto;min-width:0}}
 </style></head><body><nav aria-label="Contents">{''.join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)}</nav><main>
 {body}
 </main></body></html>'''
-    open(os.path.join(HERE, 'manual.html'), 'w', encoding='utf-8', newline='\n').write(page); print('manual.html', len(page), 'bytes,', len(toc), 'chapters')
+    open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(page); print(name, len(page), 'bytes,', len(toc), 'chapters')
+if __name__ == '__main__':
+    out, toc = convert(rd('tutorials/TUTORIALS.md')); ids = set(re.findall(r' id="([^"]+)"', ''.join(out))); bad = [a for a in re.findall(r'href="#([^"]+)"', ''.join(out)) if a not in ids]; assert not bad, bad
+    write('tutorials/tutorials.html', 'Hardbass tracker tutorials', out, toc)
+    out, toc = convert(rd('MANUAL.md')); ids = set(re.findall(r' id="([^"]+)"', ''.join(out)))
+    bad = [a for a in re.findall(r'href="#([^"]+)"', ''.join(out)) if a not in ids]; assert not bad, bad
+    heads = {slug(l.lstrip('# ')) for l in rd('README.md').split('\n') if l.startswith('#')}; bad = [a for a in re.findall(r'href="README.md#([^"]+)"', ''.join(out)) if a not in heads]; assert not bad, bad
+    out = [q for q in out if 'href="#your-first-song"' not in q and not q.startswith(('<p><b>Functions:', '<p><b>Help:'))]
+    write('manual.html', 'Hardbass tracker manual', out, toc)

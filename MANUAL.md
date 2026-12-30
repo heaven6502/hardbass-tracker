@@ -37,6 +37,8 @@ On the first start the demo song Breadbin heroes is open: click **Play from star
 7. Write a **Title** and an **Author**, then click **Save file**.
 8. **Export**, then **Export .xex** gives you a program that runs on the Atari.
 
+Ten more lessons, each with an example song, are in the folder [tutorials](tutorials/tutorials.html).
+
 ## The window
 
 ![The window with numbers](img/window.png)

@@ -28,6 +28,8 @@ Version 1.3. The version, with a build number (`1.3.0001`), is shown under the n
 
 The browser remembers the current song. Save a file anyway: clearing the browser data deletes it.
 
+**Learn step by step:** the folder [tutorials](tutorials/TUTORIALS.md) has ten short tutorials, each with an example song to open.
+
 ## Channels
 
 | Column | POKEY channel | What it plays |
@@ -416,7 +418,8 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `languages.py` | reads and checks them for `build.py` |
 | `build.py` | puts everything together |
 | `MANUAL.md`, `img/` | the manual and its pictures |
-| `manual.py`, `manual.html` | makes one web page out of the manual; do not edit the page |
+| `manual.py`, `manual.html` | makes one web page out of the manual (and one out of the tutorials); do not edit the page |
+| `tutorials/` | ten tutorials with an example song each: `TUTORIALS.md`, `tutorials.html` and ten `.json.hbs` files, all made by `make_tutorials.js` and `manual.py` |
 
 ## Building
 
@@ -425,6 +428,7 @@ Do not change `hardbass_tracker.html` by hand: `build.py` writes a checksum of i
 Needs Python 3, Node.js (only for `songs.js`) and MADS as `C:/coding/mads.exe`.
 
 ```
+node tutorials/make_tutorials.js   only after a change in the tutorials, or in the sounds of a new song; then python manual.py
 node songs.js        only after a change in songs.js: writes songs.json
 node songs.js moon   the same, but plays and reports only this song (all songs take 40 s)
 python presets.py    not needed again: wrote presets.json from ../leaf3d
