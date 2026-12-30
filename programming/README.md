@@ -8,13 +8,13 @@ How to play a song of the Hardbass tracker in your own program for the Atari XL/
 | [minimal/](minimal/minimal.asm) | the smallest program that plays a song: one short file. Start here |
 | [eu_flag/](eu_flag/eu_flag.asm) | a complete example: the flag of Europe, with stars that shake to the kick and the snare |
 
-**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
+**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [PAL and NTSC](#pal-and-ntsc) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
 
 ## Quick start
 
 1. Open your song in the tracker and click **Export**. Save both files: `hardbass_music.inc` (the tune) and `hardbass_player.inc` (the player).
 2. Copy `minimal/minimal.asm` next to them and change the two `icl` lines at its end to the names of your files.
-3. Assemble it and start it in an emulator that is set to **PAL**:
+3. Assemble it and start it in an emulator, with PAL or NTSC:
 
 ```
 mads minimal.asm -o:minimal.xex
@@ -84,7 +84,12 @@ vertical_blank_handler
         tya
         pha
         jsr music_output_frame      ; first
-        cli                         ; at once, so that the samples go on
+        tsx                         ; cli at once, so that the samples go on,
+        lda $0104,x                 ; but only if the interrupted program had interrupts on
+        and #4
+        bne interrupts_stay_off
+        cli
+interrupts_stay_off
         inc frame_has_started       ; ... your own code
         pla
         tay
@@ -94,7 +99,9 @@ vertical_blank_handler
         rti
 ```
 
-The main loop waits for `frame_has_started`, sets it back to 0 and calls `music_calculate_frame`. You can also call `music_calculate_frame` in the vertical blank, behind the `cli`. Then the main program has nothing to do with the music, which is handy in a game.
+**Why not simply `cli`?** The vertical blank can also come while a sample interrupt is running. With `cli` this interrupt would start a second time and play a sample twice. `$0104,x` is the status register of the interrupted program, if your handler has saved exactly A, X and Y before.
+
+The main loop waits for `frame_has_started`, sets it back to 0 and calls `music_calculate_frame`. You can also call `music_calculate_frame` in the vertical blank, behind the `cli`. Then the main program has nothing to do with the music, which is handy in a game. For NTSC the main loop is better: there the interrupts sometimes stay off in the handler, and a long calculation would then hold up a sample.
 
 ## Example: EU flag
 
@@ -134,7 +141,9 @@ How a frame goes:
 ```
 
 4. **Choose the pictures:** kick and snare start a hard shake of 11 frames. Without them there is a small shake on every fourth step. Neighbouring stars move mirrored.
-5. **Draw:** 960 bytes, from the top star down. This is finished before the beam reaches the first star, so nothing flickers.
+5. **Draw:** 960 bytes, strictly from the top star down. Each star is finished before the beam reaches it, so nothing flickers.
+
+On NTSC the program takes another number for the gold colour, and it ignores frames in which the music has not moved. See [PAL and NTSC](#pal-and-ntsc).
 
 **Use your own song:** export both files over the old ones and assemble again. The kick and the snare may have other numbers then; see [Effects in time with the music](#effects-in-time-with-the-music).
 
@@ -145,8 +154,8 @@ Memory of the example:
 | `$40`-`$47` | zero page of the player | 8 |
 | `$80`-`$86` | zero page of the program | 7 |
 | `$2000`-`$22D1` | program and display list | 722 |
-| `$22D2`-`$2549` | player with its variables | 632 |
-| `$254A`-`$379B` | tune: tables, patterns, and samples from `$2D00` on | 4,690 |
+| `$22D2`-`$25C1` | player with its variables | 752 |
+| `$25C2`-`$379B` | tune: tables, patterns, and samples from `$2D00` on | 4,570 |
 | `$379C`-`$583F` | code and pictures of the stars | 8,356 |
 | `$9000`-`$AF9F` | screen, two halves of 100 lines | 8,000 |
 
@@ -156,10 +165,10 @@ Memory of the example:
 
 | Player | Bytes |
 |---|---|
-| neither SID pulse nor tones | 632 |
-| with tones on channel 3 | 674 |
-| with the SID pulse | 962 |
-| with both | 1,004 |
+| neither SID pulse nor tones | 752 |
+| with tones on channel 3 | 794 |
+| with the SID pulse | 1,082 |
+| with both | 1,124 |
 
 - The variables of the player are in these bytes too.
 - **The player must be in RAM.** It changes its own code, so it can not run in a cartridge.
@@ -203,9 +212,9 @@ A call needs 2 bytes. A sample interrupt needs 4 more, at any time.
 | timer 2, only with the SID pulse | up to 45 in the demo songs, only while a pulse sounds | 64 | sets the length of the next half wave of the lead |
 | vertical blank | 1 | yours | calls `music_output_frame` |
 
-All cycles in this guide are with the 7 cycles of the interrupt itself, and without the cycles that ANTIC takes away.
+The table is for PAL. All cycles in this guide are with the 7 cycles of the interrupt itself, and without the cycles that ANTIC takes away.
 
-**Where the samples are.** 39 samples of 8 lines are exactly the 312 lines of a PAL frame. So the interrupts come in the same lines in every frame: 3, 11, 19, 27 ... 243, 251 ... 307. The vertical blank starts in line 248. `music_output_frame` sets the new sample address there, before the next sample in line 251. That is why it has to come first.
+**Where the samples are, on PAL.** 39 samples of 8 lines are exactly the 312 lines of a PAL frame. So the interrupts come in the same lines in every frame: 3, 11, 19, 27 ... 243, 251 ... 307. The vertical blank starts in line 248. `music_output_frame` sets the new sample address there, before the next sample in line 251. That is why it has to come first.
 
 With a normal display list (three times `$70`), mode 2 starts in line 32. Then the interrupt is in the fourth line of every row of characters.
 
@@ -213,13 +222,13 @@ With a normal display list (three times `$70`), mode 2 starts in line 32. Then t
 
 - **Never keep interrupts off for longer than 8 lines** (912 cycles). `SEI` and display list interrupts count too. Otherwise a sample is lost, and you hear a click. With the SID pulse the limit is 256 cycles, or the pitch of the lead crackles.
 - **Display list interrupts work.** They come through the vector at `$FFFA`, together with the vertical blank, so your handler has to look at `NMIST` (`$D40F`). Keep them short.
-- **`WSYNC` kernels:** a sample interrupt takes 46 cycles out of its line. Colour changes in that line can come too late. Plan the line in, or move the interrupts: with `SAMPLE_TIMER_START_VCOUNT = 127` at the top of the player they come two lines later (5, 13, 21 ...).
+- **`WSYNC` kernels:** a sample interrupt takes 46 cycles out of its line. Colour changes in that line can come too late. Plan the line in, or move the interrupts: with `SAMPLE_TIMER_START_VCOUNT = 127` at the top of the player they come two lines later (5, 13, 21 ...). This works only on PAL. On NTSC the lines change from frame to frame.
 - **No other IRQ.** The interrupt routine writes 0 and then 4 to `IRQEN`, so it switches off keyboard, serial and other timer interrupts. `IRQVEC` belongs to the player.
 - **Decimal mode:** if your program uses `SED`, put `CLD` at the start of your vertical blank handler. The 6502 does not clear it by itself.
 
 ## CPU time
 
-In cycles for one frame, over the full length of all 99 demo songs. A PAL frame has 35,568 cycles.
+In cycles for one frame, over the full length of all 99 demo songs. A PAL frame has 35,568 cycles. For NTSC see [PAL and NTSC](#pal-and-ntsc).
 
 | Player | `music_calculate_frame`, average / most | `music_output_frame`, most | Samples | Pulse, most | Everything, average | Everything, most |
 |---|---|---|---|---|---|---|
@@ -232,6 +241,44 @@ In cycles for one frame, over the full length of all 99 demo songs. A PAL frame 
 - With the screen on, ANTIC takes cycles away, and everything needs more lines.
 - The SID pulse costs most on high notes: every half wave is one interrupt.
 - **The cheapest song** has no SID pulse. The volume, the length and the number of notes do not matter.
+
+## PAL and NTSC
+
+The same program and the same tune run on both. `music_initialize` counts the lines of the screen and sets up the player. You call the three routines in the same way.
+
+| | PAL | NTSC |
+|---|---|---|
+| lines in a frame | 312 | 262 |
+| the next frame of the music comes | with every vertical blank | after every 39 samples |
+| frames of the music in a second | 49.9 | 50.4 |
+| lead | exact | 16 cents higher |
+| kick and bass | exact | 19 cents higher |
+| lines with a sample interrupt | always the same | 6 lines earlier in each frame |
+| cycles of a sample interrupt | 46, with the SID pulse 57 | 54, with the SID pulse 65 |
+
+262 lines are not a multiple of 8. So on NTSC the player counts the samples, and `music_output_frame` runs inside the interrupt; your call of it does nothing. `music_calculate_frame` has work in five of six frames, and returns at once in the sixth.
+
+**What this means for your program**
+
+| Name | Content |
+|---|---|
+| `music_runs_on_ntsc` | 1 = NTSC, 0 = PAL, after `music_initialize` |
+| `music_has_moved` | 1 = the last call of `music_calculate_frame` has calculated a new frame. PAL: always 1 |
+
+- **Effects on a beat:** in a frame in which the music has not moved, `current_step` and `step_frames_left` are still the same. Ask `music_has_moved` first, or the beat counts twice:
+
+```
+        lda music_has_moved
+        beq no_new_beat
+        lda step_frames_left
+        cmp #MUSIC_FRAMES_PER_STEP
+        bne no_new_beat
+```
+
+- **Call `music_calculate_frame` soon after the vertical blank.** It must be finished within about 50 lines, before the next frame of the music starts.
+- **Kernels that need exact lines** are disturbed on NTSC, because the sample interrupts are in other lines in every frame.
+- **Less time:** a frame has 29,868 cycles, and only 14 lines between the start of the vertical blank and line 0.
+- **Colours:** the same number is another colour on NTSC. The EU flag shows how to choose.
 
 ## POKEY
 
@@ -290,7 +337,7 @@ The sample interrupts go on, but play silence. Keep calling both routines.
         lda #0
         sta $D40E                   ; NMIEN: no vertical blank during the start
         sta IRQEN
-        jsr music_initialize        ; waits up to one frame
+        jsr music_initialize        ; waits up to three frames
         lda #4
         sta IRQEN
         cli
@@ -320,7 +367,7 @@ Do this in the main loop, not in the vertical blank.
         sta pokey_values_next_frame+5
 ```
 
-**Without the OPTION key.** OPTION switches the music off and on. If your program needs that key, delete the lines in `music_calculate_frame` from `lda CONSOL` to the line in front of the label `option_key_is_handled`. Then `CONSOL` need not be defined either.
+**Without the OPTION key.** OPTION switches the music off and on. If your program needs that key, delete the lines in `music_calculate_frame` from `lda CONSOL` to the line in front of the label `option_key_is_handled`. In `calculate_if_needed`, change `lda CONSOL` to `lda music_is_on`: this has to be the same instruction as the first one of `music_calculate_frame`. Then `CONSOL` need not be defined either.
 
 **Stop for good, for example to load from disk.** Interrupts off, 0 to `IRQEN` and `NMIEN`, 0 to `AUDC1` to `AUDC4` (`$D201`, `$D203`, `$D205`, `$D207`). If you want to use the OS again, you need its zero page back: save `$40`-`$47` before the first `music_initialize`.
 
@@ -328,7 +375,7 @@ Do this in the main loop, not in the vertical blank.
 
 | What | Why |
 |---|---|
-| **PAL only** | 39 samples of 8 lines fill the 312 lines of PAL. NTSC has 262 lines, which is not a multiple of 8 |
+| **NTSC is 1 % faster and a little higher** | the tune is made for PAL. The sample interrupts have no fixed lines there |
 | **XL/XE with 64 KB** | the ROM must be off for the vector at `$FFFE`. A 400/800 has no RAM there |
 | **No OS while the music plays** | no disk or cassette access, no OS keyboard, no OS vertical blank |
 | **All four channels are used** | sound effects only on channel 3, in place of the drums |
@@ -344,23 +391,25 @@ Do this in the main loop, not in the vertical blank.
 | No sound at all | Is 4 written to `IRQEN` after `music_initialize`, followed by `cli`? Is `music_is_on` 1? |
 | It crashes at once | Is the ROM off before the vectors are written? Does your program use `$40`-`$47`? |
 | Only one short sound, then nothing | Is `music_calculate_frame` called in every frame? |
-| Clicks | Is `music_output_frame` really first in the vertical blank? Is there a `cli` right behind it? Is a display list interrupt or a `sei` too long? |
+| Clicks | Is `music_output_frame` really first in the vertical blank? Is the `cli` right behind it, with the check of `$0104,x`? Is a display list interrupt or a `sei` too long? |
 | The lead crackles | SID pulse: something keeps interrupts off for more than 256 cycles |
 | The music slows down | `music_calculate_frame` misses frames, because the main loop takes too long. Call it in the vertical blank, behind the `cli` |
-| Too fast or out of tune | the emulator is set to NTSC |
+| A beat counts twice on NTSC | ask `music_has_moved` first |
 | Error `Undeclared label` for a `pulse_...` or `channel_3_...` name | player and tune are not from the same export |
 
 ## What was tested
 
-In Altirra, 800XL with PAL:
+In Altirra, 800XL, everything with PAL and with NTSC:
 
-- `eu_flag.xex` and `minimal.xex`: the same values as in the tracker, for 200 frames each.
+- `eu_flag.xex` and `minimal.xex`: the same values as in the tracker, for 250 to 300 frames each.
+- On NTSC: 32 or 33 samples in every frame, 32.75 on average, for 700 frames. That is exactly one sample every 8 lines.
 - The lines of the interrupts, also with `SAMPLE_TIMER_START_VCOUNT = 127`.
-- `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect, and the player without the OPTION key: the music has the right values in all of them.
-- Four display list interrupts in every frame, each with two `WSYNC`: all 39 samples were played in every frame.
+- `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect (PAL only), and the player without the OPTION key: the music has the right values in all of them.
+- Four display list interrupts in every frame, each with two `WSYNC`: no sample was lost.
+- EU flag: every star is drawn before the beam reaches it.
 
 In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too.
 
-**Not tested:** a real Atari, reading the keyboard, and going back to the OS. Those come from the hardware manual.
+**Not tested:** a real Atari, neither PAL nor NTSC, reading the keyboard, and going back to the OS. Those come from the hardware manual.
 
 How the player works inside, and all tables of the tune: [reference](../REFERENCE.md#how-the-player-works).

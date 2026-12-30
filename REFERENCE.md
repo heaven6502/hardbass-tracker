@@ -2,7 +2,7 @@
 
 Everything in detail. For a short overview see the [README](README.md).
 
-A music tracker for the Atari XL/XE (PAL, 64 KB) in one HTML file. It plays 4 bit kick and bass samples, a 16 bit lead and a noise or tone channel, and exports programs for the Atari.
+A music tracker for the Atari XL/XE (64 KB, PAL and NTSC) in one HTML file. It plays 4 bit kick and bass samples, a 16 bit lead and a noise or tone channel, and exports programs for the Atari.
 
 Vibe coded by Heaven based on HARD's hard bass routine.
 
@@ -231,10 +231,10 @@ The tracker chooses the smallest player that can play the song:
 
 | The song uses | Player | Extra raster time |
 |---|---|---|
-| neither SID pulse nor tones | 632 bytes | |
-| tones on channel 3 | 674 bytes | less than one line |
-| SID pulse | 962 bytes | see [SID pulse](#sid-pulse) |
-| both | 1,004 bytes | both |
+| neither SID pulse nor tones | 752 bytes | |
+| tones on channel 3 | 794 bytes | less than one line |
+| SID pulse | 1,082 bytes | see [SID pulse](#sid-pulse) |
+| both | 1,124 bytes | both |
 
 With the SID pulse, the `.xex` and `.asm` programs have 2 bytes more, for the counter of the raster time.
 
@@ -500,9 +500,9 @@ Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FF
 | `music_calculate_frame` | once in every frame after that: calculates the next frame |
 
 - **Names:** since 1.3.0042 the player and the tune have long names. The old names of the three routines and of the main variables (`minit`, `mout`, `mplay`, `mbar`, `mstp`, `mcnt`, `MSTEP` and others, see the head of the player file) still work. Always export both files together: an old tune does not fit a new player.
-- The ROM must be switched off, because the player uses the vector at `$FFFE`. After `music_initialize`, write 4 to `IRQEN` and allow interrupts with `cli`, as `host.asm` does.
+- The ROM must be switched off, because the player uses the vector at `$FFFE`. After `music_initialize`, write 4 to `IRQEN` and allow interrupts with `cli`, as `host.asm` does. In the vertical blank, `cli` is allowed only if the interrupted program had the interrupts on; `host.asm` shows the check.
 - Zero page: only `$40`-`$47`, four pointers. Everything else of the player is in its own code, since 1.3.0072; before that it used `$40`-`$7D`. Use the names, not addresses.
-- PAL only: 39 samples of 8 lines are exactly the 312 lines of a PAL frame.
+- PAL and NTSC: [how it works and what to look out for](programming/README.md#pal-and-ntsc).
 - The player uses all four channels, `AUDCTL`, `SKCTL`, `STIMER` and `IRQEN`.
 - OPTION switches the music off and on (`music_is_on`).
 - `current_bar`, `current_step` and `step_frames_left` are the bar, the step and the frames left in the step. Use them to synchronise effects. `pokey_values_next_frame+3` and `pokey_values_next_frame+5` are the volumes of lead and channel 3 with their waveform.
@@ -518,6 +518,8 @@ Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FF
 - ADSR is made by `adsrParts()`: attack, decay, sustain, `1`, release, `0`. Note off jumps to `instrument_release_position` of the instrument and on to the first value that is not louder than now. For a drawn curve `instrument_release_position` is its end.
 - Noise at the start is only another waveform in the first values.
 - Buzz uses the 4 bit pattern of POKEY. Its period must share no factor with 15, or the sound changes.
+
+**NTSC.** `music_initialize` looks how far `VCOUNT` goes and changes three places in the code: the end of the sample interrupt counts the samples (`samples_until_next_tick`), `music_output_frame` is only a `rts`, and `music_calculate_frame` jumps to `calculate_if_needed`. After 39 samples `start_next_tick` calls the rest of `music_output_frame`. Both changed routines lose their first instruction, so the NTSC part has a copy of it: change both together. On PAL nothing is changed and no cycle is lost.
 
 **SID pulse, `WITH_SID_PULSE = 1`.** A new AUDF value counts only from the next reload of the timer on. So timer 2 interrupts at every half wave and sets the length of the half wave after it. The hardware does the switching, and a late interrupt does not change the tone. `timer_interrupt_handler` asks which timer it was; `pulse_interrupt` serves timer 2, about 64 cycles each time. `timer_4_confirm_value_1` and `timer_4_confirm_value_2` are the two values that confirm timer 4: 0, 4 without a pulse, 2, 6 with one. So timer 2 interrupts only while a pulse is sounding. From a period under 768 on, the player goes back to a plain square.
 
@@ -569,11 +571,13 @@ Bytes in the patterns:
 | Number | Meaning |
 |---|---|
 | `player` | `music_calculate_frame`, measured in every frame, rounded up, with 2 lines for `music_output_frame` |
-| `digi` | the 39 sample interrupts, a constant: 17 lines, 21 with the SID pulse |
+| `digi` | the sample interrupts, 39 in a frame (NTSC: 33), a constant: 17 lines, 21 with the SID pulse |
 | `sum`, `most` | now, and the most until now |
 | `sid` | only with the SID pulse: its interrupts, counted in every frame |
 
 The yellow bar is `music_calculate_frame`; in this program it runs in the visible part. The red bars are the sample interrupts. The colours cost about 16 more lines, only in this program and not counted.
+
+With NTSC the screen says `of 262`. The time counts the frames of the music as on PAL, so it always fits the length of the song; a real clock is 1 % slower.
 
 Memory: program from `$2000`, font `$2800`, screen `$2C00`, tables `$2E00`-`$3FFF`, patterns `$4000`, sample addresses `$5000`, volume curves `$5200`, samples `$6200`. The `.asm` export leaves the fixed addresses out and uses the labels of the music file.
 
@@ -615,7 +619,10 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The player since 1.3.0072 (8 bytes of zero page) with all 99 demo songs in a 6502 simulator, with pulse widths | full length, 403,024 |
 | The same in Altirra: Ode an die Freude, Triumph of the legions, Night train, Nine moons (all four players), `.xex` and `.asm` | 1,500 and 700 each |
-| `programming/`: EU flag and minimal program, `.xex` | 200 each |
+| The player since 1.3.0073 (PAL and NTSC): all 99 demo songs in the simulator, with pulse widths | full length, 403,024 |
+| The same four songs in Altirra, `.xex`, PAL and NTSC, with pulse widths | 500 each |
+| Ode an die Freude and Nine moons as `.asm`, PAL and NTSC, with pulse widths | 400 each |
+| `programming/`: EU flag and minimal program, `.xex`, PAL and NTSC | 250 to 300 each |
 
 Also checked:
 
@@ -634,7 +641,7 @@ Changes of each release: [changelog](CHANGELOG.md).
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, player with only 8 bytes of zero page, programming guide, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, player with only 8 bytes of zero page, NTSC, programming guide, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

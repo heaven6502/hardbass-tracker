@@ -145,6 +145,15 @@ copy_font_loop
         lda #BACKGROUND_COLOR
         sta background_color_now
         jsr music_initialize
+        lda music_runs_on_ntsc
+        beq show_number_of_lines_is_done
+        ldx #2                                              ; NTSC: raster time in lines, of 262
+show_number_of_lines_loop
+        lda ntsc_line_count,x
+        sta INFO_SCREEN+151,x
+        dex
+        bpl show_number_of_lines_loop
+show_number_of_lines_is_done
 * ---- the samples as raster bars: the second half of the interrupt goes to colored_sample_interrupt
         lda #$4C
         sta sample_interrupt+4
@@ -274,8 +283,10 @@ main_loop
         .endif
         jsr show_two_digits
 
-* ---- time: 1314 / 65536 seconds for each frame
+* ---- time: 1314 / 65536 seconds for each frame of the music
         lda music_is_on
+        beq time_is_updated
+        lda music_has_moved                                 ; NTSC: the music does not move in every frame
         beq time_is_updated
         lda current_step                                    ; a new bar?
         bne add_frame_time
@@ -326,6 +337,7 @@ store_time_digit
         sta TIME_ON_SCREEN,y
 time_is_updated
         jmp main_loop
+ntsc_line_count                     .byte $12,$16,$12       ; 262
 time_digit_position                 .byte 0,1,3,4
 time_digit_limit                    .byte $1A,$1A,$16,$1A
 screen_bar_count                    .byte MUSIC_BAR_COUNT
@@ -420,8 +432,7 @@ colored_sample_interrupt
         sta COLBK
         lda #BACKGROUND_COLOR
         sta COLPF2
-        pla
-        rti
+        jmp end_of_sample_interrupt                         ; NTSC counts the samples there
 wait_17_cycles
         rts
 
@@ -432,7 +443,12 @@ vertical_blank_handler
         tya
         pha
         jsr music_output_frame
+        tsx                                                 ; cli, but only if the interrupted program had the interrupts on.
+        lda $0104,x                                         ; Otherwise a sample interrupt is still running, and it would start twice
+        and #4
+        bne interrupts_stay_off
         cli                                                 ; the samples go on during the rest
+interrupts_stay_off
         inc frame_has_started                               ; music_calculate_frame follows in the main loop
         pla
         tay

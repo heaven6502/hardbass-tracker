@@ -43,7 +43,7 @@ assert len(pics) <= 32; P = np.array(pics); edge = P[:, [0, -1], :]; print('pict
 # only bytes that are ever not blue are copied; the place in the table is the same for all stars
 cells = [(l, b) for l in range(2 * HALF) for b in range(4) if (P[:, l, b] != 0x55).any()]; own = {}
 o = open('eu_flag/draw_stars.inc', 'w', newline='\n'); o.write('* made by build.py\nHARD_SHAKE_FRAMES                   = %d\nSOFT_SHAKE_FRAMES                   = %d\ndraw_stars\n' % (HARD, SOFT))
-for i, (x, y) in enumerate(centre):
+for i, (x, y) in sorted(enumerate(centre), key=lambda q: q[1][1]):          # from top to bottom, so that the drawing stays ahead of the beam, also with NTSC
     o.write(f'        ldx star_picture_offset+{i & 1}\n')
     for n, (l, b) in enumerate(cells):
         at = (y - HALF + l, x // 4 - 2 + b)

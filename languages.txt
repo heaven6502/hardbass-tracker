@@ -2531,15 +2531,15 @@ sr: Atari program
 pl: Program na Atari
 cs: Program pro Atari
 
-en: Plays the tune with title, author and three stripes that move with it. For XL/XE with 64 KB, PAL. OPTION switches the music off and on.
-de: Spielt das Stück mit Titel, Autor und drei Streifen, die sich dazu bewegen. Für XL/XE mit 64 KB, PAL. OPTION schaltet die Musik aus und an.
-fr: Joue le morceau avec le titre, l'auteur et trois bandes qui bougent en rythme. Pour XL/XE avec 64 Ko, PAL. OPTION coupe et remet la musique.
-it: Suona il brano con titolo, autore e tre strisce che si muovono a tempo. Per XL/XE con 64 KB, PAL. OPTION spegne e riaccende la musica.
-es: Toca la canción con título, autor y tres franjas que se mueven con ella. Para XL/XE con 64 KB, PAL. OPTION apaga y enciende la música.
-hu: Lejátssza a zenét címmel, szerzővel és három együtt mozgó csíkkal. 64 KB-os XL/XE-re, PAL. Az OPTION ki- és bekapcsolja a zenét.
-sr: Svira melodiju sa naslovom, autorom i tri pruge koje se pomeraju uz nju. Za XL/XE sa 64 KB, PAL. OPTION isključuje i uključuje muziku.
-pl: Gra utwór z tytułem, autorem i trzema paskami, które poruszają się w jego rytm. Dla XL/XE z 64 KB, PAL. OPTION wyłącza i włącza muzykę.
-cs: Hraje skladbu s názvem, autorem a třemi pruhy, které se s ní pohybují. Pro XL/XE s 64 KB, PAL. OPTION hudbu vypíná a zapíná.
+en: Plays the tune with title, author and three stripes that move with it. For XL/XE with 64 KB, PAL / NTSC. OPTION switches the music off and on.
+de: Spielt das Stück mit Titel, Autor und drei Streifen, die sich dazu bewegen. Für XL/XE mit 64 KB, PAL / NTSC. OPTION schaltet die Musik aus und an.
+fr: Joue le morceau avec le titre, l'auteur et trois bandes qui bougent en rythme. Pour XL/XE avec 64 Ko, PAL / NTSC. OPTION coupe et remet la musique.
+it: Suona il brano con titolo, autore e tre strisce che si muovono a tempo. Per XL/XE con 64 KB, PAL / NTSC. OPTION spegne e riaccende la musica.
+es: Toca la canción con título, autor y tres franjas que se mueven con ella. Para XL/XE con 64 KB, PAL / NTSC. OPTION apaga y enciende la música.
+hu: Lejátssza a zenét címmel, szerzővel és három együtt mozgó csíkkal. 64 KB-os XL/XE-re, PAL / NTSC. Az OPTION ki- és bekapcsolja a zenét.
+sr: Svira melodiju sa naslovom, autorom i tri pruge koje se pomeraju uz nju. Za XL/XE sa 64 KB, PAL / NTSC. OPTION isključuje i uključuje muziku.
+pl: Gra utwór z tytułem, autorem i trzema paskami, które poruszają się w jego rytm. Dla XL/XE z 64 KB, PAL / NTSC. OPTION wyłącza i włącza muzykę.
+cs: Hraje skladbu s názvem, autorem a třemi pruhy, které se s ní pohybují. Pro XL/XE s 64 KB, PAL / NTSC. OPTION hudbu vypíná a zapíná.
 
 en: Export {0}
 de: {0} exportieren

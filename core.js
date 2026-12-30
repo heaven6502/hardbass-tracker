@@ -298,7 +298,7 @@ const playerFile = (D, src) => `WITH_SID_PULSE                      = ${D.sid ? 
 function asmFile(D, S, host, player) {
   const a = host.indexOf('* ---- the tune'), b = host.indexOf('frame_has_started                   ='), i = host.indexOf("        icl 'player.inc'"); if (a < 0 || b < a || i < b) throw Error('host.asm');
   const text = screenText(D, S).map(t => /['"]/.test(t) ? '        .byte ' + codes(t).join(',') + '\n' : `        dta d'${t}'\n`).join('');
-  return `* ${S.title.replace(/[^\x20-\x7e]/g, '?')} - whole program, made by hardbass_tracker.html ${VERSION}\n* mads <this file> -o:tune.xex        Atari XL/XE with 64 KB, PAL\n` + host.slice(host.indexOf('\n') + 1, a) + host.slice(b, i) + playerFile(D, player)
+  return `* ${S.title.replace(/[^\x20-\x7e]/g, '?')} - whole program, made by hardbass_tracker.html ${VERSION}\n* mads <this file> -o:tune.xex        Atari XL/XE with 64 KB, PAL and NTSC\n` + host.slice(host.indexOf('\n') + 1, a) + host.slice(b, i) + playerFile(D, player)
     + `        ert *>FONT_COPY\n\n        org INFO_SCREEN         ; title, author, time, raster time, stripes\n${text}        :120 .byte 0\n        .byte ${loopTime(D).join(',')}      ; time of the loop\n\n        org $3000               ; the tune\n` + incFile(D, S.title) + '        ert *>$CFFF\n        run program_start\n';
 }
 /* which of the four players */

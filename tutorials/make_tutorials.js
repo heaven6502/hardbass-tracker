@@ -182,7 +182,7 @@ T.push({ file: '10_song_and_atari', title: 'Tutorial 10 A whole song', goal: 'a 
 4. Click bar 04: the line above it shows the loop. After the last bar the song goes on here, so the intro plays only once. To set it, select a bar and click **Loop from here**.
 5. Make it your own: select bar 0B, click **Repeat bar** and give the new bar other patterns. Write your name into **Author**.
 6. Read the memory line at the bottom. As long as no message appears, the song fits into the player.
-7. Click **Save file**. Then click **Export** and **Export .xex**: this is a program for the Atari with title, playing time and raster time. Open it in an emulator such as Altirra (PAL), or copy it to a real machine.
+7. Click **Save file**. Then click **Export** and **Export .xex**: this is a program for the Atari with title, playing time and raster time. Open it in an emulator such as Altirra, or copy it to a real machine.
 8. For your own demo or game export the two **.inc** files instead. The [reference](../REFERENCE.md#player-in-your-own-program) shows how to call the player.`,
   tip: 'A good test: mute one channel after the other. If a part still sounds good with one channel less, it is well built.', kinds: ['bass', 'lead', 'drum'], list: true });
 

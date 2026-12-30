@@ -2,6 +2,16 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.3.0073 (2026-12-31)
+
+- **NTSC:** exported songs and the player run on PAL and NTSC now, from the same file. On NTSC the song is 1 % faster and 16 to 19 cents higher. Tested in the Altirra emulator, not yet on a real NTSC Atari.
+- **Fixed:** in songs with the SID pulse, a sample was sometimes played twice. The reason was the `cli` in the vertical blank handler.
+- The EU flag has its own gold colour for NTSC and draws its stars from top to bottom.
+- The player is 120 bytes longer: 752 to 1,124 bytes. On PAL it needs the same time as before, and still 8 bytes of zero page.
+- The programming guide has a new chapter about PAL and NTSC.
+
+**If you already use the player:** export player and tune again, both together. Change the `cli` in your vertical blank handler as in the [guide](programming/README.md#the-three-calls). For effects on a beat, ask `music_has_moved` first.
+
 ## 1.3.0072 (2026-12-30)
 
 - The player uses only 8 bytes of zero page (`$40`-`$47`) instead of 62. You can move each of the four pointers.

@@ -1,6 +1,6 @@
 * ============================================================================
 *  Example for the player: the flag of Europe. The stars shake with the kick and the snare of "Ode an die Freude"
-*  Atari XL/XE, 64 KB, PAL.        mads eu_flag.asm -o:eu_flag.xex
+*  Atari XL/XE, 64 KB, PAL and NTSC.        mads eu_flag.asm -o:eu_flag.xex
 *  All other files here are made by ../build.py. The guide is ../README.md
 * ============================================================================
 RTCLOK                              = 20
@@ -23,6 +23,7 @@ SCREEN_TOP_HALF                     = $9000                 ; lines 0-99, 40 byt
 SCREEN_BOTTOM_HALF                  = $A000                 ; lines 100-199
 COLOR_BLUE                          = $82                   ; nearest PAL colours to #003399 and #FFCC00
 COLOR_GOLD                          = $EC
+COLOR_GOLD_NTSC                     = $FC                   ; the same colour has another number on NTSC; the blue is the same
 COLOR_STAR_EDGE                     = $06                   ; edge of the stars
 * ---- zero page; the player has $40 to $47
 frame_has_started                   = $80
@@ -79,6 +80,11 @@ program_start
         lda #>flag_display_list
         sta DLISTL+1
         jsr music_initialize                                ; sets IRQVEC and POKEY, starts timer 4
+        lda music_runs_on_ntsc
+        beq colors_are_set
+        lda #COLOR_GOLD_NTSC
+        sta COLPF2
+colors_are_set
         lda #4                                              ; timer 4 may interrupt: the samples start
         sta IRQEN
         cli
@@ -101,6 +107,8 @@ main_loop
         beq *+4
         inc frames_since_beat
         lda music_is_on
+        beq choose_star_pictures
+        lda music_has_moved                                 ; NTSC: no new frame of the music? Then this beat was here before
         beq choose_star_pictures
         lda step_frames_left                                ; first frame of a step?
         cmp #MUSIC_FRAMES_PER_STEP
@@ -185,7 +193,12 @@ vertical_blank_handler
         tya
         pha
         jsr music_output_frame                              ; first thing in the vertical blank
+        tsx                                                 ; cli, but only if the interrupted program had the interrupts on.
+        lda $0104,x                                         ; Otherwise a sample interrupt is still running, and it would start twice
+        and #4
+        bne interrupts_stay_off
         cli                                                 ; the samples go on during the rest
+interrupts_stay_off
         inc frame_has_started
         pla
         tay

@@ -12,6 +12,8 @@ WITH_CHANNEL_3_TONES                = 0                     ; 1 = with tones on 
 *  WITH_SID_PULSE = 1 before this file: with the SID pulse (a second timer interrupt for every half wave of the lead). 0 = without, no byte more
 *  WITH_CHANNEL_3_TONES = 1 before this file: channel 3 also plays tones, with the 15.6 kHz clock. 0 = noise only, no byte more
 *  music_initialize once; then in every vertical blank first music_output_frame, cli, and later music_calculate_frame
+*  PAL and NTSC: music_initialize finds out which one it is. PAL: a frame of the music is a frame of the screen
+*  NTSC: 262 lines are not a multiple of 8, so the samples are counted. After 39 of them comes the next frame of the music, 50.4 times in a second
 * ============================================================================
 AUDF1                               = $D200
 AUDC4                               = $D207
@@ -53,8 +55,45 @@ timer_4_confirm_value_1             = *+1                   ; the two values tha
 timer_4_confirm_value_2             = *+1
         lda #4
         sta IRQEN
+end_of_sample_interrupt
+        pla                                                 ; NTSC: music_initialize writes dec samples_until_next_tick over these three bytes
+        rti
+        .byte 0
+        beq start_next_tick                                 ; from here on only NTSC, up to the variables
         pla
         rti
+start_next_tick
+        lda #39
+        sta samples_until_next_tick
+        txa
+        pha
+        .if WITH_CHANNEL_3_TONES
+        lda pokey_values_next_frame+5                       ; the first instruction of music_output_frame: there is a rts now
+        .else
+        lda next_sample_address_low
+        .endif
+        jsr music_output_frame+3
+        inc ticks_to_calculate
+        pla
+        tax
+        pla
+        rti
+calculate_if_needed
+        lda #0                                              ; music_calculate_frame jumps to here: there is work in five of six frames
+        sta music_has_moved
+        lda ticks_to_calculate
+        beq nothing_to_calculate
+        dec ticks_to_calculate
+        inc music_has_moved
+        lda CONSOL                                          ; the first instruction of music_calculate_frame: there is a jmp now
+        jmp music_calculate_frame+3
+nothing_to_calculate
+        rts
+samples_until_next_tick             .byte 39
+ticks_to_calculate                  .byte 0
+* ---- for your program
+music_runs_on_ntsc                  .byte 0                 ; 1 = NTSC
+music_has_moved                     .byte 1                 ; 1 = music_calculate_frame has calculated a new frame. PAL: always; NTSC: 0 in one of six frames
 * ---- variables of the player, 23 bytes
 note_frame_counter                  .byte 0                 ; frames since the note started
 step_frames_left                    .byte 0                 ; frames left in this step
@@ -171,6 +210,37 @@ clear_pokey_loop
         sta AUDCTL
         lda #7                                              ; timer 4: 8 scanlines
         sta AUDF1+6
+wait_for_last_lines_loop
+        lda VCOUNT                                          ; PAL or NTSC? VCOUNT goes up to 155 with PAL, only to 130 with NTSC
+        cmp #120
+        bcc wait_for_last_lines_loop
+find_tv_system_loop
+        lda VCOUNT
+        cmp #140
+        bcs tv_system_is_known                              ; PAL: nothing to change
+        cmp #100
+        bcs find_tv_system_loop
+        lda #$CE                                            ; dec samples_until_next_tick
+        sta end_of_sample_interrupt
+        lda #<samples_until_next_tick
+        sta end_of_sample_interrupt+1
+        lda #>samples_until_next_tick
+        sta end_of_sample_interrupt+2
+        lda #$60                                            ; rts
+        sta music_output_frame
+        lda #$4C                                            ; jmp calculate_if_needed
+        sta music_calculate_frame
+        lda #<calculate_if_needed
+        sta music_calculate_frame+1
+        lda #>calculate_if_needed
+        sta music_calculate_frame+2
+        lda #39
+        sta samples_until_next_tick
+        lda #0
+        sta ticks_to_calculate
+        lda #1
+        sta music_runs_on_ntsc
+tv_system_is_known
         lda #SAMPLE_TIMER_START_VCOUNT                      ; it starts at a fixed line, so it never meets the color changes
         cmp VCOUNT
         bne *-3

@@ -12,7 +12,7 @@ The [reference](REFERENCE.md) covers the inside: source files, the song format a
 
 ## What it is
 
-The tracker makes music for the Atari XL/XE (PAL, 64 KB) and plays it in the browser the way the Atari does. A song has three voices:
+The tracker makes music for the Atari XL/XE (64 KB, PAL and NTSC) and plays it in the browser the way a PAL Atari does. On NTSC the same song is 1 % faster and a little higher. A song has three voices:
 
 | Column | POKEY channel | What it plays |
 |---|---|---|
@@ -429,7 +429,7 @@ A module belongs to its author. Ask before you publish a converted song.
 
 The line at the bottom shows how much memory the song needs on the Atari: the player, the song (patterns and instruments) and the samples. "210 of 256 frames" is the room for kick and bass sounds. Messages about limits appear below it in red.
 
-The player grows only with what the song uses: 632 bytes, 674 with tones on channel 3, 962 with SID pulse, 1,004 with both. It uses only 8 bytes of the zero page.
+The player grows only with what the song uses: 752 bytes, 794 with tones on channel 3, 1,082 with SID pulse, 1,124 with both. It uses only 8 bytes of the zero page.
 
 ## Keyboard
 
@@ -514,5 +514,5 @@ The rarer limits are in the [reference](REFERENCE.md#limits).
 | **Root** | the bass note of a bar, with its pad notes |
 | **Pad** | soft chords in the background, here part of the bass samples |
 | **Arpeggio** | the notes of a chord in very fast change |
-| **Raster line** | the time the Atari needs to draw one line; 312 in a frame. The player needs about 22 to 25 of them |
+| **Raster line** | the time the Atari needs to draw one line; 312 in a PAL frame, 262 with NTSC. The player needs about 21 to 24 of them |
 | **Cent** | 1/100 of a half tone |
