@@ -1,4 +1,4 @@
-/* export_tune.js - takes "Ode an die Freude" out of the tracker, exactly as its export button does, and finds the numbers of the kick and the snare. Called by build.py */
+/* export_tune.js - takes "Ode an die Freude" out of the tracker, exactly as its export button does, and finds the numbers of the kick and the snare; then the five songs of five_songs/. Called by build.py */
 const fs = require('fs'), ROOT = __dirname + '/../', OUT = __dirname + '/eu_flag/', C = require(ROOT + 'core.js');
 const version = /const VERSION = '([\d.]+)'/.exec(fs.readFileSync(ROOT + 'hardbass_tracker.html', 'utf8'))[1];
 const S = C.migrate(JSON.parse(fs.readFileSync(ROOT + 'songs.json')).ode), D = C.compile(S); if (D.errors.length) throw Error(D.errors.join());
@@ -9,3 +9,7 @@ write('hardbass_music.inc', C.incFile(D, S.title)); write('hardbass_player.inc',
 write('sound_numbers.inc', `* made by build.py: the numbers of these sounds in the patterns of channel 4\nKICK_SOUND_NUMBER                   = ${number('Kick')}\nSNARE_SOUND_NUMBER                  = ${number('Snare')}\n`);
 const { file, header, ...song } = S; song.format = C.formatOf(S);
 write('ode_an_die_freude.json.hbs', JSON.stringify({ header: { type: 'Hardbass tracker song', format: song.format, tracker: version, title: S.title, author: S.author }, ...song }));
+for (const [key, name] of Object.entries({ coast: 'night_train', ode: 'ode_an_die_freude', breadbin: 'breadbin_heroes', arcade: 'arcade_rumble', moons: 'nine_moons' })) {
+  const song = C.migrate(JSON.parse(fs.readFileSync(ROOT + 'songs.json'))[key]), tune = C.compile(song); if (tune.errors.length) throw Error(tune.errors.join());
+  fs.writeFileSync(__dirname + `/five_songs/${name}_music.inc`, C.incFile(tune, song.title));
+}

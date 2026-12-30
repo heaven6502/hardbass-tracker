@@ -2,6 +2,12 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.3.0074 (2026-12-31)
+
+- New: a [player for several songs](programming/README.md#several-songs-with-one-player). One player in memory (929 to 1,325 bytes), and each further song needs only about 60 bytes besides its tune. For PAL and NTSC.
+- New example `five_songs`: five demo songs with one player. SELECT or the joystick changes the song.
+- The normal player and the exported songs work as before. Nothing to change in your programs.
+
 ## 1.3.0073 (2026-12-31)
 
 - **NTSC:** exported songs and the player run on PAL and NTSC now, from the same file. On NTSC the song is 1 % faster and 16 to 19 cents higher. Tested in the Altirra emulator, not yet on a real NTSC Atari.

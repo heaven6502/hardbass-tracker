@@ -11,6 +11,7 @@ WITH_CHANNEL_3_TONES                = 0                     ; 1 = with tones on 
 *  Channels 1+2 joined, 16 bit = lead: instruments with volume curve, waveform, arpeggio, glide, vibrato. Channel 3 = noise
 *  WITH_SID_PULSE = 1 before this file: with the SID pulse (a second timer interrupt for every half wave of the lead). 0 = without, no byte more
 *  WITH_CHANNEL_3_TONES = 1 before this file: channel 3 also plays tones, with the 15.6 kHz clock. 0 = noise only, no byte more
+*  This player is for one tune. Several songs with one player in memory: programming/shared_player
 *  music_initialize once; then in every vertical blank first music_output_frame, cli, and later music_calculate_frame
 *  PAL and NTSC: music_initialize finds out which one it is. PAL: a frame of the music is a frame of the screen
 *  NTSC: 262 lines are not a multiple of 8, so the samples are counted. After 39 of them comes the next frame of the music, 50.4 times in a second

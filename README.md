@@ -49,6 +49,7 @@ You can play your songs in your own program. The folder [programming](programmin
 | [Player](programming/player/hardbass_player.inc) | the source, for MADS |
 | [Minimal program](programming/minimal/minimal.asm) | the shortest program that plays a song |
 | [EU flag](programming/eu_flag/eu_flag.asm) | a complete example: the stars shake to the kick and the snare of "Ode an die Freude" |
+| [Five songs, one player](programming/README.md#several-songs-with-one-player) | a player for several songs in memory, with an example |
 
 [![The flag of Europe on the Atari](programming/eu_flag/eu_flag.png)](programming/README.md#example-eu-flag)
 

@@ -1,8 +1,9 @@
-"""build.py - makes everything in this folder that is not written by hand: the copy of the player, the tune and the stars of the flag, both programs.
+"""build.py - makes everything in this folder that is not written by hand: the copy of the player, the player for several songs, the tunes, the stars of the flag, all programs.
 Needs Python 3 with numpy, Node.js, and MADS as C:/coding/mads.exe.   python programming/build.py
 Not needed to use the player: all results are here."""
 import math, os, subprocess
 import numpy as np
+import make_shared_player
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 FLAGS = '''* The two switches. The tracker sets them in every export; here they are set only if your program has not done it
@@ -14,6 +15,7 @@ WITH_CHANNEL_3_TONES                = 0                     ; 1 = with tones on 
         .endif
 '''
 open('player/hardbass_player.inc', 'w', newline='\n').write(FLAGS + open('../player.inc', encoding='utf-8').read())
+make_shared_player.make(open('../player.inc', encoding='utf-8').read(), 'shared_player')
 subprocess.run(['node', 'export_tune.js'], check=True)
 
 # The flag: height 2, width 3. 12 stars on a circle of 1/3 of the height, each star inside a circle of 1/18 of the height, one point up.
@@ -52,5 +54,5 @@ for i, (x, y) in sorted(enumerate(centre), key=lambda q: q[1][1]):          # fr
 o.write('        rts\n        .align 32\nstar_picture_bytes\n')
 for l, b in cells: o.write('        .byte ' + ','.join(str(int(P[k, l, b])) if k < len(pics) else '85' for k in range(32)) + '\n')
 o.close(); print('bytes copied in a frame', len(cells) * 12)
-for folder, name in (('minimal', 'minimal'), ('eu_flag', 'eu_flag')):
+for folder, name in (('minimal', 'minimal'), ('eu_flag', 'eu_flag'), ('five_songs', 'five_songs')):
     m = subprocess.run(['C:/coding/mads.exe', name + '.asm', '-o:' + name + '.xex'], cwd=folder, capture_output=True, text=True); print(m.stdout.strip().split('\n')[-1]); assert not m.returncode, m.stdout

@@ -442,7 +442,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `README.md`, `REFERENCE.md`, `CHANGELOG.md` | the front page of the repository, this text, and what is new in each release |
 | `MANUAL.md`, `img/` | the manual and its pictures |
 | `manual.py`, `manual.html` | makes one web page out of the manual (and one out of the tutorials); do not edit the page |
-| `programming/` | the player for your own programs: guide, source, minimal program, and the EU flag as an example. `python programming/build.py` makes all of it that is not written by hand (needs numpy). Run it after a change of the player or of `ode` |
+| `programming/` | the player for your own programs: guide, source, minimal program, the EU flag as an example, and the player for several songs with its example. `make_shared_player.py` makes that one from `player.inc`, so change only `player.inc`. `python programming/build.py` makes all of it that is not written by hand (needs numpy). Run it after a change of the player or of `ode` |
 | `release.py` | packs tracker, manual, tutorials and `programming/` into `dist/` for a release |
 | `tutorials/` | ten tutorials with an example song each: `TUTORIALS.md`, `tutorials.html` and ten `.json.hbs` files, all made by `make_tutorials.js` and `manual.py` |
 
@@ -623,6 +623,8 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same four songs in Altirra, `.xex`, PAL and NTSC, with pulse widths | 500 each |
 | Ode an die Freude and Nine moons as `.asm`, PAL and NTSC, with pulse widths | 400 each |
 | `programming/`: EU flag and minimal program, `.xex`, PAL and NTSC | 250 to 300 each |
+| Shared player: all 99 demo songs in the simulator, three in memory each time, with pulse widths | full length, 403,024 |
+| `five_songs.xex` in Altirra, PAL and NTSC, 10 changes of the song | 160 after each |
 
 Also checked:
 

@@ -7,8 +7,10 @@ How to play a song of the Hardbass tracker in your own program for the Atari XL/
 | [player/](player/hardbass_player.inc) | the source of the player |
 | [minimal/](minimal/minimal.asm) | the smallest program that plays a song: one short file. Start here |
 | [eu_flag/](eu_flag/eu_flag.asm) | a complete example: the flag of Europe, with stars that shake to the kick and the snare |
+| [shared_player/](shared_player/hardbass_shared_player.inc) | the player for several songs: one player in memory, any number of tunes |
+| [five_songs/](five_songs/five_songs.asm) | the example for it: five songs, one player |
 
-**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [PAL and NTSC](#pal-and-ntsc) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
+**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Several songs with one player](#several-songs-with-one-player) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [PAL and NTSC](#pal-and-ntsc) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
 
 ## Quick start
 
@@ -158,6 +160,69 @@ Memory of the example:
 | `$25C2`-`$379B` | tune: tables, patterns, and samples from `$2D00` on | 4,570 |
 | `$379C`-`$583F` | code and pictures of the stars | 8,356 |
 | `$9000`-`$AF9F` | screen, two halves of 100 lines | 8,000 |
+
+## Several songs with one player
+
+![Five songs, one player](five_songs/five_songs.png)
+
+`five_songs.xex` is ready to run. SELECT or the joystick chooses another song, START begins again.
+
+The [shared player](shared_player/hardbass_shared_player.inc) is the normal player with one difference: `music_initialize` gets the number of the song in A and writes the addresses of its tables into the code. So playing takes as long as before.
+
+**1. Export** each song in the tracker. You need only `hardbass_music.inc`; give every song its own file name. The exported player is not needed.
+
+**2. Put player, list and songs into your program.** All tunes have the same labels, so each one gets a `.local` block of its own, with the file `hardbass_song_header.inc` behind the tune:
+
+```
+        icl 'hardbass_shared_player.inc'
+
+music_song_list
+        .word first_song.song_header,second_song.song_header
+
+        .local first_song
+        icl 'first_song_music.inc'
+        icl 'hardbass_song_header.inc'
+        .endl
+        .local second_song
+        icl 'second_song_music.inc'
+        icl 'hardbass_song_header.inc'
+        .endl
+```
+
+**3. Start a song, or change to another one.** The same lines do both, from the main loop:
+
+```
+        sei
+        lda #0
+        sta $D40E                   ; NMIEN: no vertical blank during the change
+        sta IRQEN
+        lda #1                      ; number of the song, 0 = the first one in the list
+        jsr music_initialize        ; changes A, X, Y; waits up to three frames
+        lda #4
+        sta IRQEN
+        cli
+        lda #$40                    ; $C0 with display list interrupts
+        sta $D40E
+```
+
+`music_output_frame` and `music_calculate_frame` stay as they are, and so does everything else in this guide.
+
+| Memory | Bytes |
+|---|---|
+| shared player, neither SID pulse nor tones | 929 |
+| with tones on channel 3 | 983 |
+| with the SID pulse | 1,271 |
+| with both | 1,325 |
+| for each song, besides its tune | 60: header and place in the list. Without SID pulse in the song, 1 more for each instrument |
+
+The five songs of the example would need 4,834 bytes for five normal players. With the shared player it is about 1,650.
+
+**Good to know**
+
+- **The two switches** are both 1 here. If none of your songs needs the SID pulse or tones on channel 3, set `WITH_SID_PULSE = 0` or `WITH_CHANNEL_3_TONES = 0` before the `icl` of the player. If a song needs more than the player has, MADS stops with `User error` in `hardbass_song_header.inc`.
+- **Up to 128 songs**, as far as the memory goes. All of them have to be in memory when they start. Songs from disk: load the new tune over an old one while the music is stopped.
+- **`MUSIC_FRAMES_PER_STEP` and the other three numbers** are different in every song now. Read them from the player: `load_frames_per_step+1`, `compare_with_bar_count+1` (number of bars), `load_loop_bar+1`.
+- **Songs do not share samples.** If two songs have the same kick, it is in memory twice.
 
 ## Memory
 
@@ -380,7 +445,7 @@ Do this in the main loop, not in the vertical blank.
 | **No OS while the music plays** | no disk or cassette access, no OS keyboard, no OS vertical blank |
 | **All four channels are used** | sound effects only on channel 3, in place of the drums |
 | **The lead has one voice** | channels 1 and 2 are joined for the exact pitch. Chords are quick arpeggios |
-| **One tune for each player** | all tunes have the same labels. For a second tune, load its player and tune over the old ones while the music is stopped, or assemble them as a program of their own |
+| **One tune for each normal player** | all tunes have the same labels. For more songs there is the [shared player](#several-songs-with-one-player) |
 | **Speed in whole frames** | 2 or more frames for a step, so only certain BPM: 4 = 187, 5 = 150, 6 = 125, 7 = 107 |
 | **Size of a song** | most: 255 bars, 256 patterns, 256 frames of samples. All limits are in the [reference](../REFERENCE.md#limits) |
 
@@ -406,9 +471,10 @@ In Altirra, 800XL, everything with PAL and with NTSC:
 - The lines of the interrupts, also with `SAMPLE_TIMER_START_VCOUNT = 127`.
 - `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect (PAL only), and the player without the OPTION key: the music has the right values in all of them.
 - Four display list interrupts in every frame, each with two `WSYNC`: no sample was lost.
+- `five_songs.xex`: all five songs, changed with the joystick, SELECT and START, 160 frames after each change: the same values as in the tracker.
 - EU flag: every star is drawn before the beam reaches it.
 
-In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too.
+In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too. The shared player went through the same test with all 99 songs, three in memory each time, with changes between them: no difference.
 
 **Not tested:** a real Atari, neither PAL nor NTSC, reading the keyboard, and going back to the OS. Those come from the hardware manual.
 
