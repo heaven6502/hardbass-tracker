@@ -2,7 +2,7 @@
 
 This manual explains every button, field and setting of the tracker. For version 1.3.
 
-The [README](README.md) covers the inside: source files, the player for your own program, the song format and the memory map.
+The [reference](REFERENCE.md) covers the inside: source files, the player for your own program, the song format and the memory map.
 
 **Start:** [What it is](#what-it-is) · [Your first song](#your-first-song) · [The window](#the-window)
 
@@ -396,7 +396,7 @@ It needs an instrument that is set to **Chords from the list**. New songs have o
 |---|---|
 | **Export .xex** | a program for the Atari. It shows title, author, time, bar and raster time. OPTION switches the music off and on |
 | **Export .asm** | the same program as MADS source. The window shows the command to assemble it |
-| **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [README](README.md#player-in-your-own-program) |
+| **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [reference](REFERENCE.md#player-in-your-own-program) |
 | **Export .wav** | the song once from start to end, 44.1 kHz |
 
 Every button opens the same dialog as **Save file**: choose the folder and the name. Do not rename the two `.inc` files unless your program includes them under the new names. Browsers without the dialog download the files.
@@ -421,7 +421,7 @@ Makes a song out of an Amiga module (`.mod`), a FastTracker 2 module (`.xm`) or 
 | **Make a song** | converts it. Undo brings back your song |
 | **Other file** | chooses another module |
 
-The window remembers the module: click the import button again to change the choices. What is kept and what is lost is listed in the [README](README.md#import-mod-xm-and-rmt-experimental).
+The window remembers the module: click the import button again to change the choices. What is kept and what is lost is listed in the [reference](REFERENCE.md#import-mod-xm-and-rmt-experimental).
 
 A module belongs to its author. Ask before you publish a converted song.
 
@@ -453,7 +453,7 @@ The player grows only with what the song uses: 535 bytes, 576 with tones on chan
 
 The keys do not work while the cursor is in a text field. Enter in the title or author field leaves it.
 
-## How do I ...
+## How do I
 
 | ... | Answer |
 |---|---|
@@ -466,7 +466,7 @@ The keys do not work while the cursor is in a text field. Enter in the title or 
 | make the bass and the kick play together? | They share a channel. Put the bass between the kicks, or use a guitar or voice with **Kick mixed in** |
 | make the song smaller? | Fewer different bass notes and shorter samples: they need most of the memory |
 | get only the melody as a sound file? | **Mute** the other two channels, then **Export .wav** |
-| use the music in my own program? | Export both `.inc` files and follow the [README](README.md#player-in-your-own-program) |
+| use the music in my own program? | Export both `.inc` files and follow the [reference](REFERENCE.md#player-in-your-own-program) |
 
 ## Messages and problems
 
@@ -501,7 +501,7 @@ The keys do not work while the cursor is in a text field. Enter in the title or 
 | SID width movements | 4 |
 | Sounds on channel 3 | 9 |
 
-The rarer limits are in the [README](README.md#limits).
+The rarer limits are in the [reference](REFERENCE.md#limits).
 
 ## Words
 

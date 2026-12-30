@@ -537,7 +537,7 @@ Each tutorial builds a short piece of music and explains one part of the tracker
 5. Make it your own: select bar 0B, click **Repeat bar** and give the new bar other patterns. Write your name into **Author**.
 6. Read the memory line at the bottom. As long as no message appears, the song fits into the player.
 7. Click **Save file**. Then click **Export** and **Export .xex**: this is a program for the Atari with title, playing time and raster time. Open it in an emulator such as Altirra (PAL), or copy it to a real machine.
-8. For your own demo or game export the two **.inc** files instead. The README of the tracker shows how to call the player.
+8. For your own demo or game export the two **.inc** files instead. The [reference](../REFERENCE.md#player-in-your-own-program) shows how to call the player.
 
 **Try this:** A good test: mute one channel after the other. If a part still sounds good with one channel less, it is well built.
 

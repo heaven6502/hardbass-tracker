@@ -49,6 +49,6 @@ if __name__ == '__main__':
     write('tutorials/tutorials.html', 'Hardbass tracker tutorials', out, toc)
     out, toc = convert(rd('MANUAL.md')); ids = set(re.findall(r' id="([^"]+)"', ''.join(out)))
     bad = [a for a in re.findall(r'href="#([^"]+)"', ''.join(out)) if a not in ids]; assert not bad, bad
-    heads = {slug(l.lstrip('# ')) for l in rd('README.md').split('\n') if l.startswith('#')}; bad = [a for a in re.findall(r'href="README.md#([^"]+)"', ''.join(out)) if a not in heads]; assert not bad, bad
+    heads = {slug(l.lstrip('# ')) for l in rd('REFERENCE.md').split('\n') if l.startswith('#')}; bad = [a for a in re.findall(r'href="REFERENCE.md#([^"]+)"', ''.join(out)) if a not in heads]; assert not bad, bad
     out = [q for q in out if 'href="#your-first-song"' not in q and not q.startswith(('<p><b>Functions:', '<p><b>Help:'))]
     write('manual.html', 'Hardbass tracker manual', out, toc)
