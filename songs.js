@@ -1079,6 +1079,183 @@ OUT.mirrors = song({ title: 'Hundred dancers (Indian film dance)', step: 7, loop
   drum: { z: 'Z - - - - - - - Z - - - - - - -', n: 'N - G - - N N - N - G - N N G -', a: 'N a G a N N a N G a N a N N G N', c: 'N c G a c N a N G a c a N c G c' },
   song: [['o', 't1 t2 t3 t4', 'z'], ['o', 's1 s2 s3 s4', 'n'], ['a', 's1 s2 s3 s4', 'a'], ['h a h e', 'b1 b2 b3 b4', 'a'], ['b b b e', 't1 t2 t3 t4', 'c'], ['h b h e', 's1 s2 s3 s4', 'c'], ['o', 'b1 b2 b3 b4', 'n'], ['a a a e', 'b1 b2 b3 b4', 'a'], ['h b h e', 's1 s2 s3 s4', 'c'], ['h b h e', 't1 t2 t3 t4', 'c']] });
 
+/* ---- far east: the music of karate and fighting games. Sakura is an old song, the other three are own tunes. More sounds for channel 3: taiko, wood block, gong ---- */
+Object.assign(HAT, {
+  W: hit('Taiko', 1, [[66, 15], [80, 14], [91, 12], [98, 10], [102, 8], [104, 6], [105, 4], [105, 2]]), U: hit('Wood block', 1, [[6, 11], [6, 6], [6, 2]]),
+  O: hit('Gong', 1, env([13, 3], [11, 5], [9, 6], [7, 8], [5, 8], [3, 8], [1, 6]).map((v, i) => [i % 2 ? 83 : 59, v])) });
+const koto = (o = {}) => ins('Koto string', env([14, 1], [11, 2], [9, 3], [7, 4], [5, 6], [4, 7], [3, 8], [2, 8], [1, 6]), { click: 1, ...o }), reed = (o = {}) => adsr('Shakuhachi', 5, 14, 10, 14, 12, { click: 3, vib: 240, delay: 14, ...o });
+const taiko = (o = {}) => kick({ name: 'Big taiko', f0: 52, sweep: 120, sweepFall: 24, decay: 9, noise: .05, noiseFall: 50, frames: 10, gain: 2, ...o });
+
+/* 150, A with the notes B C E F: Sakura, a song from old Japan (Edo period, author unknown). One bar = one pattern, 14 bars; the part w* is own */
+const petals = four('s', 16, ['A4 - - - A4 - - - B4 - - - - - - -', 'A4 - - - A4 - - - B4 - - - - - x -', 'A4 - - - B4 - - - C5 - - - B4 - - -', 'A4 - - - B4 - A4 - F4 - - - - - x -', 'E4 - - - C4 - - - E4 - - - F4 - - -', 'E4 - - - E4 - C4 - B3 - - - - - x -', 'E4 - - - F4 - - - B4 - A4 - F4 - - -', 'E4 - - - - - - - - - - - - - x -']);
+const petalRow = k => [1, 2, 3, 4, 5, 6, 3, 4, 5, 6, 1, 2, 7, 8].map(q => k + q).join(' '), petalRoot = [0, 0, 0, 1, 0, 2, 0, 1, 0, 2, 0, 0, 1, 2], fourteen = (a, b, e) => `${a} ${a} ${a} ${b} ${a} ${b} ${a} ${b} ${a} ${b} ${a} ${a} ${b} ${e}`;
+OUT.sakura = song({ title: 'Cherry blossoms (Sakura)', step: 5, loop: 14, kit: 'WUOhoc', vol: [15, 12, 12],
+  roots: [['A2', 'A3 E4 A4'], ['F2', 'A3 C4 F4'], ['E2', 'E3 B3 E4'], ['D2', 'A3 D4 F4']],
+  inst: [koto(), reed(), koto({ name: 'Koto pair', mode: 'arp', arp: [0, 12, 0, 12] }), pulse('Temple lead', 48, 24, 4, { q: [1, 13, 10, 10, 13], p: { click: 1, vib: 120, delay: 12 } })],
+  sounds: [kick({ frames: 7, gain: 2 }), bass('Garden bass', { saw: .6, sq: .2, top: 800, fall: 13, damp: .35, bend: 0, decay: 5, gain: 1.7, frames: 7 }), snare({ frames: 6, gain: 2 }), strings('Paper walls', 24), taiko()],
+  bass: { o: 'r3 - - - - - - - - - - - - - - -', t: 'r4 - - - - - r4 - r4 - - - - - - -', a: 'K - r - K - r - K - r - K - r -', b: 'K - r r K - r - K - r r K r r r', e: 'K - r r K - r - K - S - S S S S' },
+  lead: { ...petals, ...up(petals, 'h', 12), ...Object.fromEntries(Object.entries(up(petals, 'l', 12)).map(([k, [, t]]) => [k, [19, t]])), ...Object.fromEntries(Object.entries(petals).map(([k, [, t]]) => ['f' + k, [17, t]])),
+    ...four('w', 18, ['A4 - E5 A4 - E5 F5 - E5 - C5 B4 - C5 B4 -', 'A4 - C5 F4 - C5 E5 - F5 - E5 C5 - B4 C5 -', 'D5 - F5 A4 - F5 E5 - D5 - F5 E5 - C5 B4 -', 'E5 - B4 E4 - B4 C5 - B4 - A4 F4 E4 - x -']) },
+  drum: { g: 'O - - - - - - - - - - - - - - -', u: '- - - - - - - - - - - - U - - -', w: 'W - - - U - - - W - W - U - - -', h: 'h - o - c - o - h - o - c - o -', i: 'h h o h c h o h h h o h c U o U', f: 'W - W - W - W - W W W W W W W W' },
+  song: [[fourteen('o', 'o', 'o'), petalRow('s'), 'g 0 0 u 0 u 0 u 0 u g 0 0 u', petalRoot], [fourteen('t', 'o', 't'), petalRow('fs'), 'w w w w w w w w w w w w w f', petalRoot], [fourteen('a', 'b', 'e'), petalRow('hs'), fourteen('h', 'h', 'f'), petalRoot],
+    ['a a a b a a a e', 'w1 w2 w3 w4', 'i i i i i i i f', [0, 1, 3, 2]], [fourteen('b', 'b', 'e'), petalRow('ls'), fourteen('i', 'i', 'f'), petalRoot], ['t', 'w1 w2 w3 w4', 'w w w f', [0, 1, 3, 2]], [fourteen('b', 'b', 'e'), petalRow('hs'), fourteen('i', 'i', 'f'), petalRoot]] });
+
+/* 93, E with the notes F A B C: a garden of raked stones, two men who do not blink. Drums, a flute, silence; then the first blow */
+OUT.stones = song({ title: 'Bare feet on stone (karate game style)', step: 8, loop: 4, kit: 'WUOZhr', vol: [15, 12, 13],
+  roots: [['E2', 'E3 B3 E4'], ['F2', 'F3 C4 F4'], ['A2', 'E3 A3 C4'], ['B2', 'F3 A3 B3']],
+  inst: [reed(), koto(), koto({ name: 'Koto roll', env: roll(13, 26) }), pulse('Shamisen', 12, 30, 9, { e: env([15, 1], [11, 2], [8, 3], [6, 4], [4, 5], [2, 6]), p: { click: 1 } })],
+  sounds: [taiko(), bass('Bamboo bass', { saw: .35, sq: 0, sine: .8, top: 700, fall: 14, damp: .4, bend: .05, decay: 5, gain: 1.8, frames: 9 }), snare({ frames: 5, gain: 2, f0: 260, noise: .36 }), strings('Mist', 38), shout('Hey', 'Hey', 12, { kick: .6 })],
+  bass: { o: 'r3 - - - - - - - - - - - - - - -', p: 'K - - - - - K K - - - - K - - -', a: 'K - r - S - r K - K r - S - r -', b: 'K r - r S - K r - K r K S - r K', h: 'Hey - - - - - r K - K r K S - r -', e: 'K - K - S - K K S K S K S S S S' },
+  lead: { ...four('f', 16, ['E5 - - - - - F5 - E5 - - - - - x -', 'C5 - - - - - B4 - A4 - - - - - x -', 'A4 - - - B4 - C5 - E5 - - - - - C5 -', 'B4 - - - - - - - - - - - - - x -']),
+    ...four('k', 17, ['E4 - B4 - E5 - F5 E5 - - C5 - B4 - - -', 'F4 - C5 - F5 - E5 C5 - - B4 - A4 - - -', 'A4 - E5 - A5 - F5 E5 - - C5 - E5 - - -', 'B4 - F5 - B5 - A5 F5 - - E5 - C5 - B4 -']),
+    ...four('m', 19, ['E5 E5 F5 E5 - B4 C5 - E5 - F5 A5 F5 E5 C5 -', 'F5 F5 A5 F5 - C5 E5 - F5 - A5 B5 A5 F5 E5 -', 'A5 A5 B5 A5 - E5 F5 - A5 - C6 B5 A5 F5 E5 -', 'B5 A5 F5 E5 - C5 B4 - A4 B4 C5 E5 F5 - x -']), t: [18, 'B4 - - - - - - - E4 - - - - - x -'] },
+  drum: { g: 'O - - - - - - - - - - - - - - -', u: 'U - - - - - - - U - - - U - U U', a: 'W - U - W U - U W - U - W - U U', b: 'W h U h r h U W h W U h r W U U', f: 'W - - W - - W - W W W W W W W W' },
+  song: [['o', 'f1 f2 f3 f4', 'g 0 0 u', [0, 1, 2, 0]], ['p', 'k1 k2 k3 k4', 'g u u u', [0, 1, 2, 3]], ['a a a e', 'k1 k2 k3 k4', 'a a a f', [0, 1, 2, 3]], ['h b b e', 'm1 m2 m3 m4', 'b b b f', [0, 1, 2, 3]], ['a a a e', 'f1 f2 f3 f4', 'b b b f', [0, 1, 2, 0]], ['o', 't f2 t f4', 'g u 0 u', [0, 1, 2, 0]], ['h b h e', 'm1 m2 m3 m4', 'b b b f', [0, 1, 2, 3]], ['h b h e', 'k1 k2 k3 k4', 'b b b f', [0, 1, 2, 3]]] });
+
+/* 107, D with the notes E flat, G, A, B flat: a harbour, a red sun behind the bridge, best of three. A bass that runs all night, a long SID melody that takes its time */
+OUT.redsun = song({ title: 'Red sun, best of three (karate game style)', step: 7, loop: 4, kit: 'hocWUO', vol: [15, 11, 12],
+  roots: [['D2', 'G3 A3 D4'], ['D#2', 'G3 A#3 D#4'], ['G2', 'G3 A#3 D4'], ['A#2', 'F3 A#3 D4'], ['C2', 'G3 C4 D#4'], ['A2', 'E3 A3 D4']],
+  inst: [pulse('Sunset lead', 52, 18, 3, { q: [2, 16, 10, 14, 14], p: { vib: 150, delay: 14 } }), pulse('Bright koto', 10, 34, 8, { e: env([14, 1], [11, 2], [8, 4], [6, 5], [4, 6], [2, 8]), p: { click: 1 } }), adsr('Distant flute', 7, 14, 9, 18, 11, { vib: 200, delay: 14 })],
+  sounds: [kick({ frames: 7, gain: 2 }), bass('Runner bass', { saw: .8, sq: .3, top: 950, fall: 13, damp: .22, bend: 0, decay: 5, gain: 1.7, frames: 7 }), snare({ frames: 7, gain: 2.1 }), strings('Evening sky', 30)],
+  bass: { o: 'r3 - - - - - - - - - - - - - - -', i: 'r - r r r - r - r - r r r - r r', a: 'K - r r S - r r K r r - S - r r', b: 'K r r r S r r K - r K r S r r r', e: 'K - r r S - r r K - S - S S S S' },
+  lead: { ...four('p', 17, ['D4 A4 D5 D#5 D5 A4 G4 A4 D4 A4 D5 G5 D#5 D5 A4 G4', 'D#4 A#4 D#5 G5 D#5 A#4 G4 A#4 D#4 A#4 D#5 A5 G5 D#5 A#4 G4', 'G4 D5 G5 A5 G5 D5 A#4 D5 G4 D5 G5 A#5 A5 G5 D5 A#4', 'A4 D5 A5 A#5 A5 D5 A4 D5 A4 D5 G5 A5 G5 D#5 D5 A4']),
+    ...four('m', 16, ['A5 - - - - - G5 - A5 - - - D5 - - -', 'D#5 - - - - - G5 - A#5 - - - A5 - G5 -', 'D5 - - - - - - - G5 - A5 - A#5 - - -', 'A5 - - - - - - - - - - - - - x -']),
+    ...four('n', 16, ['D6 - - - A#5 - - - A5 - G5 - F5 - - -', 'D#5 - - - G5 - - - C6 - - - A#5 - G5 -', 'A#5 - A5 - G5 - - - D#5 - - - G5 - - -', 'A5 - - - - - G5 - E5 - - - A4 - x -']),
+    ...four('f', 18, ['D5 - - - - - D#5 - D5 - - - A4 - - -', 'G4 - - - - - - - A#4 - - - - - x -', 'A4 - - - A#4 - - - D5 - - - - - G5 -', 'A4 - - - - - - - - - - - - - x -']) },
+  drum: { g: 'O - - - - - - - - - - - - - - -', u: 'W - - - U - - - W - - W U - - -', a: 'h - h o c h h - h h h o c h o h', b: 'W h h o c h W h h h W o c h U U', f: 'W - W - W - W W W W W W W W W W' },
+  song: [['o', 'f1 f2 f3 f4', 'g 0 u u', [0, 1, 2, 5]], ['i', 'p1 p2 p3 p4', 'u', [0, 1, 2, 0]], ['a a a e', 'p1 p2 p3 p4', 'a a a f', [0, 1, 2, 0]], ['a a a e', 'm1 m2 m3 m4', 'a a a f', [0, 1, 2, 0]], ['b b b e', 'n1 n2 n3 n4', 'b b b f', [3, 4, 1, 5]], ['b b b e', 'm1 m2 m3 m4', 'b b b f', [0, 1, 2, 0]], ['o', 'f1 f2 f3 f4', 'g u u u', [0, 1, 2, 5]], ['b b b e', 'p1 p2 p3 p4', 'b b b f', [0, 1, 2, 0]], ['b b b e', 'n1 n2 n3 n4', 'b b b f', [3, 4, 1, 5]], ['b b b e', 'm1 m2 m3 m4', 'b b b f', [0, 1, 2, 0]]] });
+
+/* 150, G major with five notes (G A B D E): a market street, bicycles, a woman with very fast feet. Chinese, not Japanese: a lute in runs, a fiddle that sings, small gongs */
+OUT.market = song({ title: 'Market street kicks (Street Fighter style)', step: 5, loop: 4, kit: 'hocUOq', vol: [15, 11, 12],
+  roots: [['G2', 'G3 B3 D4'], ['E2', 'G3 B3 E4'], ['C3', 'G3 C4 E4'], ['D2', 'F#3 A3 D4'], ['A2', 'E3 A3 C4']],
+  inst: [pulse('Pipa', 14, 32, 10, { e: env([14, 1], [11, 2], [8, 3], [6, 4], [4, 5], [2, 6]), p: { click: 1 } }), adsr('Erhu', 3, 14, 11, 8, 13, { vib: 260, delay: 8 }), ins('Pipa tremolo', roll(13, 34)), adsr('Bamboo pipe', 1, 8, 9, 6, 12, { click: 2 })],
+  sounds: [kick({ frames: 6, gain: 2 }), bass('Quick bass', { saw: .7, sq: .2, top: 850, fall: 13, damp: .3, bend: .06, decay: 5, gain: 1.7, frames: 6 }), snare({ frames: 6, gain: 2.1 }), stab('Street hit', { frames: 7 }), shout('Hey', 'Hey', 12, { kick: .6 })],
+  bass: { s: 'r3 - - r3 - - r3 - - - r3 - r3 - - -', a: 'K - r - S - r r K - r r S - r -', b: 'K r r3 r S r r3 r K r r3 r S r r3 r', h: 'Hey - r - S - r r K - r r S - r r', e: 'K - r r S - r r K - S - S S S S' },
+  lead: { ...four('p', 16, ['D5 E5 G5 E5 D5 - B4 - D5 - E5 G5 A5 - G5 -', 'B5 A5 G5 A5 B5 - G5 - E5 - G5 E5 D5 - E5 -', 'G5 A5 G5 E5 C5 - E5 - G5 - A5 G5 E5 - C5 -', 'D5 E5 D5 B4 A4 - B4 - D5 - - - - - x -']),
+    ...four('e', 17, ['B5 - - - A5 - G5 - D5 - - - E5 - G5 -', 'E5 - - - - - G5 - B5 - - - A5 - G5 -', 'A5 - - - G5 - E5 - C5 - - - E5 - G5 -', 'A5 - - - - - B5 - A5 - - - - - x -']),
+    ...four('v', 17, ['D6 - - - B5 - A5 - G5 - - - B5 - D6 -', 'E6 - - - D6 - B5 - G5 - - - - - x -', 'C6 - - - A5 - E5 - G5 - - - A5 - G5 -', 'D5 - - - E5 - A5 - G5 - - - - - x -']),
+    ...four('t', 18, ['G5 - - - - - - - D5 - - - - - - -', 'E5 - - - - - - - B4 - - - - - - -', 'C5 - - - - - - - E5 - - - - - - -', 'D5 - - - - - - - A4 - - - - - x -']),
+    ...four('y', 19, ['G5 - x G5 - x G5 - A5 G5 E5 - D5 - x -', 'E5 - x E5 - x E5 - G5 E5 D5 - B4 - x -', 'C5 - x C5 - x E5 - G5 A5 G5 - E5 - x -', 'D5 - x D5 - x E5 - A5 G5 E5 - D5 - x -']) },
+  drum: { g: 'O - - - U - - U - - U - U - U -', a: 'h U o h c h o U h U o h c h o U', b: 'h h o q c h o h h q o h c q o U', f: 'U - U - U - U U U U U U q q q q' },
+  song: [['s', 't1 t2 t3 t4', 'g', [0, 1, 2, 3]], ['a a a e', 'p1 p2 p3 p4', 'a a a f', [0, 1, 2, 3]], ['h a h e', 'p1 p2 p3 p4', 'b b b f', [0, 1, 2, 3]], ['a a a e', 'e1 e2 e3 e4', 'a a a f', [0, 1, 4, 3]], ['b b b e', 'v1 v2 v3 v4', 'b b b f', [0, 1, 4, 0]], ['s', 'y1 y2 y3 y4', 'g', [0, 1, 2, 3]], ['h a h e', 'y1 y2 y3 y4', 'a a a f', [0, 1, 2, 3]], ['b b b e', 'p1 p2 p3 p4', 'b b b f', [0, 1, 2, 3]], ['a a a e', 'e1 e2 e3 e4', 'a a a f', [0, 1, 4, 3]], ['b b b e', 'v1 v2 v3 v4', 'b b b f', [0, 1, 4, 0]]] });
+
+/* ---- at the movies: own tunes in the manner of a kind of film (and of one game), then three old free pieces that films made famous ---- */
+
+/* 93, a waltz in D minor: a lemon garden, a long table, a car that waits with its lights off. A mandolin that trembles, a lonely trumpet, an accordion. 16 bars of 12 steps = 12 patterns; the text has eighths, . = the note goes on */
+const eighths = t => t.trim().split(/\s+/).map(q => (q === '.' ? '-' : q) + ' -').join(' '), lemon = eighths(`A4 . . . D5 E5  F5 . . . E5 D5  C#5 . . . E5 .  A4 . . . . x  A#4 . . . D5 F5  G5 . . . F5 D5  E5 . . . C#5 .  D5 . . . . x
+  F5 . . . G5 A5  A#5 . . . A5 G5  A5 . . . F5 .  D5 . . . . x  G5 . F5 . D5 .  E5 . . . A4 .  G5 . E5 . C#5 .  D5 . . . . x`);
+const lemonBass = 'DDAAGGADDGDDGAAD'.split(''), lemonLow = { D: 'D2', A: 'A2', G: 'G2' }, threeFour = f => lemonBass.map(c => f(lemonLow[c], { D: 'D3', A: 'E3', G: 'G3' }[c], { D: 'F3', A: 'C#3', G: 'A#3' }[c])).join(' ');
+OUT.lemons = song({ title: 'Lemon trees, black car (mafia film style)', step: 8, loop: 12, kit: 'hsBe', vol: [15, 12, 11],
+  roots: [['D2']],
+  inst: [ins('Mandolin tremolo', roll(13, 90)), adsr('Lonely trumpet', 3, 14, 11, 10, 13, { wave: 'buzz', vib: 150, delay: 16 }), pulse('Accordion', 50, 42, 2, { q: [2, 6, 11, 4, 12], p: { mode: 'arp', arp: [0, 12, 0, 0] } })],
+  sounds: [kick({ name: 'Foot', f0: 60, sweep: 80, decay: 14, frames: 6, gain: 1.7 }), wood('Double bass', { saw: .3, frames: 12, gain: 2.3 }), guitar('Guitar string', { chord: 'one', drive: 1.4, tone: 900, mute: .1, pick: .7, gain: 1.5, frames: 11 }), snare({ frames: 5, gain: 1.2, noise: .4 })],
+  bass: { ...cut('s', threeFour((a, b, c) => `${a}/1 - - - ${b}/2 - - - ${c}/2 - - -`)), ...cut('w', threeFour((a, b, c) => `K - ${a}/1 - ${b}/2 - - - ${c}/2 - ${b}/2 -`)) },
+  lead: { ...cut('m', lemon, 16), ...cut('t', lemon, 17), ...cut('a', lemon, 18) },
+  drum: { ...cut('d', '- - - - s - - - s - - - '.repeat(4).trim()), ...cut('e', 'e - - - s - s - s - - - '.repeat(4).trim()), b: 'B - - - - - - - - - - - - - - -' },
+  song: [[all24('s', 1, 12), all24('m', 1, 12), 'b 0 0 0 0 0 0 0 0 0 0 0', [0]], [all24('s', 1, 12), all24('t', 1, 12), 'd1 d2 d3', [0]], [all24('w', 1, 12), all24('a', 1, 12), 'e1 e2 e3', [0]], [all24('w', 1, 12), all24('m', 1, 12), 'e1 e2 e3', [0]]] });
+
+/* 187 in quarters, a slow waltz in D major: the title picture of an old space game, a small ship over a very big planet, somebody down there waits for it. No drums at all: long chords, a bass, broken chords on channel 3, a calm tune. 32 bars of 12 steps = 24 patterns; the text has quarters, . = the note goes on.
+   A chord stays two bars, so four bars (three patterns) have two chords; the bass note in the second pattern still belongs to the first one */
+const quarters = t => t.trim().split(/\s+/).map(q => (q === '.' ? '-' : q) + ' - - -').join(' ');
+const orbit = `A4 . D5  F#5 . .  G5 . F#5  D5 . B4  A4 . D5  F#5 . A5  B5 . A5  F#5 . .  G5 . B5  D6 . B5  A5 . F#5  D5 . .  E5 . G5  B5 . G5  A5 . .  E5 . C#5
+  B4 . D5  G5 . .  F#5 . E5  D5 . .  G5 . B5  E5 . .  F#5 . B5  D6 . .  B5 . D6  G5 . B5  A#5 . .  G5 . D5  F#5 . A5  F#5 . E5  D5 . .  . . x`;
+const orbitPairs = ['D G', 'D Bm', 'G D', 'Em A', 'G D', 'Em Bm', 'G Gm', 'D D'].map(q => q.split(' ')), orbitRoot = { D: 0, G: 1, Bm: 2, Em: 3, A: 4, Gm: 5 }, orbitLow = { D: 'D2', G: 'G1', Em: 'E2' };
+const orbitTones = { D: 'A3 D4 F#4', G: 'B3 D4 G4', Bm: 'B3 D4 F#4', Em: 'G3 B3 E4', A: 'A3 C#4 E4', Gm: 'A#3 D4 G4' };
+const orbitBroken = orbitPairs.flat().map(c => { const [a, b, d] = orbitTones[c].split(' '); return `${a}/v - - - ${b}/v - - - ${d}/v - - - ${a}/v - - - ${d}/v - - - ${b}/v - - -`; }).join(' ');
+const orbitEcho = quarters(orbit).split(' ').map((q, i, a) => q === '-' && i % 12 === 4 && /^[A-G]/.test(a[i - 4]) ? C.nname(n(a[i - 4]) - 12) + '/13' : q).join(' ');   // the second beat repeats a long note an octave lower
+OUT.moons = song({ title: 'Nine moons, one rebel (Fractalus style)', step: 4, loop: 24, kit: 'hocv', vol: [15, 12, 9],
+  roots: [['D2', 'F#3 A3 D4'], ['G1', 'G3 B3 D4'], ['B1', 'F#3 B3 D4'], ['E2', 'G3 B3 E4'], ['A1', 'E3 A3 C#4'], ['G1', 'G3 A#3 D4']],
+  inst: [adsr('Calm flute', 4, 20, 10, 16, 12, { vib: 90, delay: 20 }), pulse('Rescue horn', 50, 34, 3, { q: [3, 20, 11, 14, 13], p: { vib: 100, delay: 18 } }), pulse('Wide horn', 50, 26, 3, { q: [2, 20, 12, 12, 14], p: { vib: 110, delay: 16 } }), adsr('Low answer', 2, 14, 7, 10, 10)],
+  sounds: [kick(), strings('Planet strings', 32, { padLevel: 1.2, gain: 1.4 }), round({ name: 'Deep note', frames: 16, gain: 1.9, top: 500, decay: 3 })],
+  bass: { p: 'r - - - - - - - r - - - r - - -', ...Object.fromEntries(Object.entries(orbitLow).map(([k, t]) => ['q' + k, `- - - - ${t}/2 - - - r - - - - - - -`])), s: 'r - - - r - - - - - - - r - - -' },
+  lead: { ...cut('a', quarters(orbit), 16), ...cut('b', quarters(orbit), 17), ...cut('c', orbitEcho, 18) },
+  drum: cut('d', orbitBroken),
+  song: [['a', '0', '0'], ['b', all24('b'), all24('d')], ['c', all24('c'), all24('d')]].map(([k, l, d]) => [orbitPairs.map(([x]) => `p q${x} s`).join(' '), k === 'a' ? all24('a') : l, k === 'a' ? '0' : d, orbitPairs.flatMap(([x, y]) => [orbitRoot[x], orbitRoot[y], orbitRoot[y]])]) });
+
+/* 107, D major, the last part in E: the legions come home, dust, eagles, flowers from the windows. One rhythm rules everything: ta ta ta ta ta-taaa, tatata ta taaa. Trumpets, a second trumpet on channel 3 in the same rhythm, the low brass as chords in the samples, field drums and kettledrums in the gaps */
+HAT.R = { name: 'Second trumpet', ...C.TONES['Held tone'], data: env([9, 2], [8, 4], [7, 8], [6, 12]).map(v => [0, v]) };
+const legion = { ...four('f', 16, ['D5 - D5 - D5 - D5 - E5 F#5 - - - - x -', 'F#5 F#5 F#5 - E5 - A5 - - - - - - - x -', 'F5 - F5 - F5 - F5 - G5 A#5 - - - - x -', 'G5 G5 G5 - A5 - C6 - - - - - - - x -', 'F#5 F#5 F#5 - E5 - D5 - - - - - - - x -']),
+  ...four('a', 16, ['A4 - - A4 D5 - D5 - F#5 - F#5 F#5 A5 - - -', 'F#5 - D5 D5 F#5 - A5 - F#5 - - - - - x -', 'G5 - - G5 B5 - B5 - D6 - - - B5 - G5 -', 'A5 - A5 A5 G5 - F#5 - E5 - - - - - x -', 'A4 - - A4 D5 - D5 - F#5 - F#5 F#5 A5 - - -', 'A#5 - A#5 A#5 A5 - G5 - F5 - - - D5 - F5 -', 'G5 - G5 G5 C6 - - - A5 - G5 - E5 - G5 -', 'F#5 F#5 F#5 - E5 - D5 - - - - - - - x -']) };
+const second = { h1: 'F#4/R - F#4/R - F#4/R - F#4/R - A4/R A4/R - - F F F F', h2: 'C#4/R C#4/R C#4/R - C#4/R - E4/R - - - P - F F P P', h3: 'D4/R - D4/R - D4/R - D4/R - D4/R D4/R - - F F F F', h4: 'E4/R E4/R E4/R - E4/R - G4/R - - - P - F F P P', h5: 'A4/R A4/R A4/R - G4/R - F#4/R - - - P - F F P P' };
+const secondHigh = Object.fromEntries(Object.entries(second).map(([k, t]) => ['H' + k, t.replace(/[A-G]#?\d(?=\/R)/g, m => C.nname(n(m) + 2))]));
+OUT.triumph = song({ title: 'Triumph of the legions (Roman fanfare)', step: 7, loop: 4, kit: 'PFAR', vol: [15, 12, 13],
+  roots: [['D2', 'F#3 A3 D4'], ['A1', 'E3 A3 C#4'], ['A#1', 'F3 A#3 D4'], ['C2', 'G3 C4 E4'], ['G1', 'G3 B3 D4'], ['E2', 'G#3 B3 E4'], ['B1', 'F#3 B3 D#4']],
+  inst: [adsr('Roman trumpets', 0, 7, 11, 4, 14, { wave: 'buzz' }), pulse('Lone trumpet', 40, 24, 5, { q: [1, 8, 11, 6, 13], p: {} }), pulse('Golden horn', 50, 26, 4, { q: [2, 18, 12, 10, 14], p: { vib: 100, delay: 14 } })],
+  sounds: [taiko({ name: 'War drum', frames: 8 }), stab('Legion brass', { saw: .7, sine: .5, top: 1200, fall: 10, padLevel: 1.7, frames: 7 }), strings('Eagle brass', 21, { saw: .8, top: 900, padLevel: 1.4, attack: 1000, gain: 1.3 }), snare({ frames: 6, gain: 2, noise: .4 })],
+  bass: { t: 'r - r - r - r - r r2 - - - - K K', u: 'r r r - r - r2 - - - K - S S K K', d: 'K - - - - - K - - - - - K - K K', m: 'K - r - S - r r K - r - S - S S', n: 'K - r r S - r - K - r r S S S S', z: 'r r r - r - r2 - - - - - K - K -', w: 'r2 - - - - - r r r2 - - - - - r r' },
+  lead: { ...legion, ...up(legion, 'E', 2), ...Object.fromEntries(['f1', 'f2', 'f3', 'f4'].map(k => ['s' + k, [17, legion[k][1]]])),
+    ...four('b', 18, ['B5 - - - - - A5 - G5 - - - D5 - - -', 'F#5 - - - - - E5 - D5 - - - A4 - - -', 'D5 - - - F5 - - - A#5 - - - - - A5 -', 'G5 - - - - - E5 - G5 - - - - - x -', 'B5 - - - - - C6 - D6 - - - B5 - G5 -', 'A5 - - - - - F#5 - D5 - - - F#5 - A5 -', 'A5 - - - B5 - - - C#6 - - - - - - -', 'E6 - - - C#6 - - - A5 - - - - - x -']) },
+  drum: { ...second, ...secondHigh, q: '- - - - - - - - - - P - F F P P', a: 'F - F F F - F - F - F F F F F F', b: 'P - F F P - F - P - F F P F F F', x: 'A - - - - - F F P - F F P - F F', r: 'F F F F F F F F P - P - P P P P' },
+  song: [['0 0 0 d', 'sf1 sf2 sf3 sf4', 'q q q r', [0, 1, 2, 3]], ['t u t u', 'f1 f2 f3 f4', 'h1 h2 h3 h4', [0, 1, 2, 3]], ['t u t z', 'f1 f2 f3 f5', 'h1 h2 h3 h5', [0, 1, 2, 0]],
+    ['m n m n m n m z', 'a1 a2 a3 a4 a5 a6 a7 a8', 'x b a b a b a h5', [0, 0, 4, 1, 0, 2, 3, 0]], ['t u t u t u t u', 'b1 b2 b3 b4 b5 b6 b7 b8', 'x b b b b b b r', [4, 0, 2, 3, 4, 0, 1, 1]],
+    ['t u t u', 'f1 f2 f3 f4', 'h1 h2 h3 h4', [0, 1, 2, 3]], ['m n m n m n m z', 'Ea1 Ea2 Ea3 Ea4 Ea5 Ea6 Ea7 Ea8', 'x b a b a b a Hh5', [5, 5, 1, 6, 5, 3, 0, 5]], ['t u t z', 'Ef1 Ef2 Ef3 Ef5', 'Hh1 Hh2 Hh3 Hh5', [5, 6, 3, 5]], ['t u t z', 'Ef1 Ef2 Ef3 Ef5', 'Hh1 Hh2 Hh3 Hh5', [5, 6, 3, 5]]] });
+
+/* 107, A minor: a white dinner jacket, a casino, somebody in the wardrobe. A guitar with much twang, brass that jumps out from behind the door, bongos */
+OUT.olive = song({ title: 'Ice, no olive (spy film style)', step: 7, loop: 4, kit: 'rhqkACj', vol: [15, 12, 12],
+  roots: [['A2', 'G3 C4 E4'], ['F2', 'A3 C4 D#4'], ['D2', 'F3 A3 C4'], ['E2', 'G#3 D4 G4'], ['C3', 'G3 C4 E4'], ['A#2', 'F3 A#3 D4']],
+  inst: [pulse('Twang guitar', 16, 30, 8, { e: env([14, 2], [11, 4], [9, 6], [7, 8], [5, 10], [3, 10], [1, 6]), p: { click: 1, vib: 170, delay: 6 } }), adsr('Loud brass', 0, 6, 12, 5, 14, { wave: 'buzz' }), adsr('Cold strings', 6, 14, 10, 14, 12, { vib: 160, delay: 14 }), adsr('Vibes', 0, 18, 0, 10, 11, { vib: 120, delay: 2 })],
+  sounds: [kick({ frames: 6, gain: 1.9 }), wood('Secret bass', { saw: .3, frames: 8, gain: 2 }), snare({ frames: 6, gain: 2 }), stab('Brass section', { saw: .7, top: 1200, frames: 8, padLevel: 1.7 })],
+  bass: { w: 'r - - r - - r - r - - r - - r -', a: 'K - r - S - r r K - r - S - r -', b: 'K - r r S - r3 - K - r r S r3 - r', h: 'r3 - - - - - r3 - - - - - r3 - r3 -', e: 'K - r r S - r r r3 - S - r3 - S S' },
+  lead: { ...four('g', 16, ['E4 - A4 - C5 - - B4 - - G#4 - A4 - - -', 'F4 - A4 - D#5 - - D5 - - C5 - A4 - - -', 'D4 - F4 - C5 - - B4 - - A4 - F4 - - -', 'E4 - G#4 - D5 - - C5 - - B4 - G#4 - E4 -']),
+    ...four('b', 17, ['A5 x - G5 A5 x - - - - C6 - x - A5 x', 'A5 x - G5 A5 x - - - - D#5 - x - F5 x', 'F5 x - E5 F5 x - - - - A5 - x - C6 x', 'B5 - - - x - G#5 x B5 x D6 - - - x -']),
+    ...four('s', 18, ['C6 - - - - - B5 - G5 - - - E5 - - -', 'F5 - - - - - G5 - A#5 - - - A5 - G5 -', 'A5 - - - - - F5 - D5 - - - F5 - A5 -', 'G#5 - - - - - B5 - E5 - - - - - x -']),
+    ...four('v', 19, ['A4 - C5 - E5 - G5 - - - E5 - - - C5 -', 'A4 - C5 - D#5 - G5 - - - D#5 - - - C5 -', 'A4 - C5 - F5 - E5 - - - C5 - - - A4 -', 'G#4 - D5 - G5 - E5 - - - D5 - - - B4 -']) },
+  drum: { j: 'r - - - j - - r - - r - j - - -', q: 'r - q q j - k - r q - q j - k k', a: 'r - h r j - h r r - h r j - h r', x: 'C - - r j - h r r - h r j - h r', f: 'r - q q j - k k q q k k q q k k' },
+  song: [['w', 'v1 v2 v3 v4', 'j', [0, 1, 2, 3]], ['w w w e', 'g1 g2 g3 g4', 'q q q f', [0, 1, 2, 3]], ['a a a e', 'g1 g2 g3 g4', 'a a a f', [0, 1, 2, 3]], ['b b b e', 'b1 b2 b3 b4', 'x a a f', [0, 1, 2, 3]], ['a a a e', 's1 s2 s3 s4', 'a a a f', [4, 5, 2, 3]], ['h', 'v1 v2 v3 v4', 'q', [0, 1, 2, 3]], ['a a a e', 'g1 g2 g3 g4', 'q q q f', [0, 1, 2, 3]], ['b b b e', 's1 s2 s3 s4', 'x a a f', [4, 5, 2, 3]], ['b b b e', 'b1 b2 b3 b4', 'x a a f', [0, 1, 2, 3]]] });
+
+/* 150, A minor: noon, two shadows, a door that squeaks. A whistle, a guitar at a gallop, a church bell, men who shout one word */
+OUT.shadows = song({ title: 'Two shadows at noon (spaghetti western style)', step: 5, loop: 4, kit: 'BhoFPC', vol: [15, 12, 12],
+  roots: [['A2'], ['G2'], ['F2'], ['E2'], ['C3'], ['D2']],
+  inst: [adsr('Whistle', 3, 8, 11, 8, 12, { vib: 200, delay: 12 }), pulse('Desert guitar', 14, 28, 8, { e: env([15, 1], [12, 3], [9, 5], [7, 7], [5, 8], [3, 8]), p: { click: 1, vib: 140, delay: 6 } }), adsr('Border trumpet', 1, 12, 11, 8, 14, { wave: 'buzz', vib: 110, delay: 14 })],
+  sounds: [kick({ frames: 6, gain: 2 }), guitar('Gallop guitar', { chord: 'one', drive: 2, tone: 900, mute: .45, pick: .7, gain: 1.6, frames: 6 }), snare({ frames: 6, gain: 2.1 }), guitar('Open guitar', { chord: 'octave', drive: 4, tone: 850, mute: 0, pick: .6, gain: 1.4, frames: 36 }), shout('Hey', 'Hey', 12, { kick: .7 })],
+  bass: { o: 'r3 - - - - - - - - - - - - - - -', g: 'r - r r r - r r r - r r r - r r', a: 'K - r r S - r r K - r r S - r r', h: 'Hey - - r S - r r K - r r S - r r', b: 'K r r r S r r r K r r r S r r r', e: 'K - r r S - r r K - S - S S S S' },
+  lead: { ...four('w', 16, ['E5 - - - - - C5 - A4 - - - C5 - D5 -', 'B4 - - - - - - - G4 - - - - - x -', 'A4 - - - C5 - - - F5 - - - E5 - C5 -', 'B4 - - - G#4 - B4 - E5 - - - - - x -']),
+    ...four('v', 16, ['G5 - - - - - E5 - C5 - - - E5 - G5 -', 'F5 - - - D5 - - - B4 - - - - - x -', 'A5 - - - - - G5 - F5 - - - D5 - - -', 'E5 - - - D5 - B4 - G#4 - - - - - x -']),
+    ...four('g', 17, ['A4 - - A4 - - C5 - A4 - - - E4 - G4 -', 'G4 - - G4 - - B4 - G4 - - - D4 - E4 -', 'F4 - - F4 - - A4 - C5 - - - A4 - F4 -', 'E4 - - G#4 - - B4 - E5 - - - B4 - x -']),
+    ...four('t', 18, ['A5 - - - - - G5 A5 E5 - - - A5 - C6 -', 'B5 - - - - - A5 G5 D5 - - - G5 - B5 -', 'C6 - - - - - A5 - F5 - - - A5 - C6 -', 'B5 - - - C6 - B5 - G#5 - - - E5 - x -']) },
+  drum: { B: 'B - - - - - - - - - - - - - - -', f: 'F - F F F - F F F - F F F - F F', a: 'h - h h F - h h h - h h F - o -', c: 'C - - - F - h h P - h h F - o -', r: 'F - F F F - F F P - P - P P P P' },
+  song: [['o', 'w1 w2 w3 w4', 'B', [0, 1, 2, 3]], ['g', 'g1 g2 g3 g4', 'B 0 f f', [0, 1, 2, 3]], ['a a a e', 'w1 w2 w3 w4', 'a a a r', [0, 1, 2, 3]], ['h a h e', 'v1 v2 v3 v4', 'c a a r', [4, 1, 5, 3]], ['h b h e', 't1 t2 t3 t4', 'c a a r', [0, 1, 2, 3]], ['o', 'g1 g2 g3 g4', 'B', [0, 1, 2, 3]], ['h b h e', 'v1 v2 v3 v4', 'c a a r', [4, 1, 5, 3]], ['h b h e', 't1 t2 t3 t4', 'c a a r', [0, 1, 2, 3]], ['h b h e', 'w1 w2 w3 w4', 'c a a r', [0, 1, 2, 3]]] });
+
+/* 125, C: the sunrise from Also sprach Zarathustra (Richard Strauss, 1896), known from 2001. The first twelve bars are the old piece in short; then the three notes become an own dance, and major and minor go on fighting */
+OUT.sunrise = song({ title: 'Sunrise in space (Zarathustra)', step: 6, loop: 16, kit: 'PAhoc', vol: [15, 12, 13],
+  roots: [['C2', 'G3 C4 E4'], ['C2', 'G3 C4 D#4'], ['F2', 'A3 C4 F4'], ['G2', 'G3 B3 D4'], ['A2', 'A3 C4 E4'], ['G#2', 'G#3 C4 D#4']],
+  inst: [adsr('Solar trumpet', 2, 20, 12, 14, 14, { wave: 'buzz' }), pulse('Monolith lead', 50, 20, 4, { q: [1, 14, 10, 10, 14], p: { vib: 110, delay: 12 } }), adsr('Orbit run', 0, 9, 2, 6, 12)],
+  sounds: [kick({ frames: 7, gain: 2 }), bass('Gravity bass', { saw: .7, sq: .3, top: 850, fall: 14, damp: .3, bend: 0, decay: 5, gain: 1.7, frames: 7 }), snare({ frames: 6, gain: 2 }), strings('Full orchestra', 28), kick({ name: 'Timpani', f0: 65, sweep: 30, sweepFall: 40, decay: 8, noise: .03, frames: 9, gain: 1.9 }), bass('Organ pedal', { saw: .4, sq: .2, sine: .8, top: 500, fall: 2, damp: .2, bend: 0, decay: 0.5, gain: 1.5, frames: 34 })],
+  bass: { d: 'r5 - - - - - r5 - - - - - r5 - - -', o: 'r3 - - - - - r3 - - - - - r3 - - -', t: 'C3/4 - G2/4 - C3/4 - G2/4 - C3/4 - G2/4 - C3/4 - G2/4 -', T: 'C3/4 - - - - - - - - - - - - - - -', a: 'K - r - S - r r K - r - S - r r', b: 'K r r3 r S - r r K r r3 r S - r r', e: 'K - r r S - r r K - S - S S S S' },
+  lead: { r: [16, 'C4 - - - - - - - G4 - - - - - - -'], n: [16, 'C5 - - - - - - - - - - - - x E5 -'], j: [16, 'C5 - - - - - - - - - - - - x D#5 -'], N: [16, 'D#5 - - - - - - - - - - - - - x -'], J: [16, 'E5 - - - - - - - - - - - - - x -'],
+    z: [16, 'G5 - - - - - - - A5 - - - B5 - - -'], Z: [16, 'C6 - - - - - - - - - - - - - x -'],
+    ...four('m', 17, ['C5 - G5 - C6 - - - - - E6 - D#6 - - -', 'C5 - G5 - C6 - - - - - D#6 - D6 - C6 -', 'F5 - C6 - F5 - - - - - A5 - C6 - - -', 'G5 - D6 - B5 - - - G5 - - - - - x -']), ...four('k', 17, ['C6 - - - B5 - G5 - E5 - - - G5 - - -', 'C6 - - - A#5 - G#5 - D#5 - - - G#5 - - -', 'A5 - - - G5 - F5 - C5 - - - F5 - A5 -', 'G5 - - - B5 - - - D6 - - - - - x -']),
+    ...spin('s', 18, '0123212301232123', ['C4 G4 C5 E5', 'C4 G4 C5 D#5', 'F4 A4 C5 F5', 'G4 B4 D5 G5']) },
+  drum: { c: 'A - - - - - - - - - - - - - - -', p: 'P - P - P - P - P - P - P - P -', a: 'h h o h c h o h h h o h c h o h', x: 'A - - - c h o h h h o h c h o h', f: 'P - P - P - P - P P P P P P P P' },
+  song: [['d d o t d d o t d d o o', '0 r n N 0 r j J r n z Z', '0 0 0 c 0 0 0 c 0 0 0 c', [0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 3, 0]], ['t t t T', 's1 s2 s3 s4', 'p p p f', [0, 1, 2, 3]], ['a a a e', 's1 s2 s3 s4', 'x a a f', [0, 1, 2, 3]], ['a a a e', 'm1 m2 m3 m4', 'x a a f', [0, 1, 2, 3]], ['b b b e', 'k1 k2 k3 k4', 'x a a f', [0, 5, 2, 3]], ['b b b e', 'm1 m2 m3 m4', 'x a a f', [0, 1, 2, 3]],
+    ['o o o t', 'r J r N', 'c 0 c f', [0, 0, 1, 1]], ['b b b e', 's1 s2 s3 s4', 'x a a f', [0, 1, 2, 3]], ['b b b e', 'k1 k2 k3 k4', 'x a a f', [0, 5, 2, 3]], ['b b b e', 'm1 m2 m3 m4', 'x a a f', [0, 1, 2, 3]]] });
+
+/* 9/8, B minor: the Ride of the Valkyries (Wagner, 1856), known from Apocalypse Now. 18 steps are a bar, 8 bars = 9 patterns; the part s* between is own */
+const riders = [['B4', 'F#4', 'B4', 'D5', 'B4'], ['D5', 'B4', 'D5', 'F#5', 'D5'], ['F#5', 'D5', 'F#5', 'A5', 'A4'], ['D5', 'A4', 'D5', 'F#5'], ['F#5', 'D5', 'F#5', 'A5', 'F#5'], ['A5', 'F#5', 'A5', 'C#6', 'C#5'], ['F#5', 'C#5', 'F#5', 'A#5'], ['F#5', 'C#5', 'F#5', 'A#5']].map(([a, b, c, d, e]) => `${a} - - ${b} ${c} - ${d} - - - - - ${e || '-'} - - - ${e ? '- -' : 'x -'}`).join(' ');
+const ridersRoot = ['B2', 'B2', 'D3', 'D3', 'D3', 'A2', 'F#2', 'F#2'], ridersOwn = ['B2', 'G2', 'E2', 'F#2', 'B2', 'G2', 'E2', 'F#2'], nine = (r, f) => r.map((q, i) => f(q, i)).join(' '), row9 = k => all24(k, 1, 9);
+const ridersSong = [['B5', 'A5', 'F#5'], ['G5', 'F#5', 'D5'], ['E5', 'F#5', 'G5'], ['F#5', 'E5', 'C#5'], ['D5', 'F#5', 'B5'], ['D6', 'B5', 'G5'], ['B5', 'G5', 'E5'], ['C#6', 'A#5', 'F#5']].map(([a, b, c]) => `${a} - - - - - ${b} - - - - - ${c} - - - - -`).join(' ');
+const flurry = [['B4', 'D5', 'F#5'], ['B4', 'D5', 'G5'], ['B4', 'E5', 'G5'], ['A#4', 'C#5', 'F#5']].concat([['B4', 'D5', 'F#5'], ['B4', 'D5', 'G5'], ['B4', 'E5', 'G5'], ['A#4', 'C#5', 'F#5']]).map(([a, b, c]) => `${c} ${b} ${a} ${b} ${c} - `.repeat(3).trim()).join(' ');
+OUT.riders = song({ title: 'Helicopters at dawn (Ride of the Valkyries)', step: 5, loop: 9, kit: 'PFAho', vol: [15, 11, 13],
+  roots: [['B2']],
+  inst: [adsr('Valkyrie brass', 1, 14, 12, 6, 14, { wave: 'buzz' }), pulse('Rotor lead', 48, 24, 5, { q: [1, 14, 11, 8, 14], p: { vib: 100, delay: 14 } }), adsr('Wind strings', 0, 8, 3, 5, 12)],
+  sounds: [kick({ frames: 7, gain: 2 }), bass('Horse bass', { saw: .7, sq: .3, top: 850, fall: 14, damp: .32, bend: 0, decay: 5, gain: 1.7, frames: 7 }), snare({ frames: 6, gain: 2 }), bass('Cello', { saw: .6, sq: .1, top: 700, fall: 8, damp: .4, bend: 0, decay: 3, gain: 1.6, frames: 20 })],
+  bass: { ...cut('j', nine(ridersRoot, r => `${r}/3 - - ${r}/1 ${r}/1 - `.repeat(3).trim())), ...cut('i', nine(ridersOwn, r => `${r}/3 - - ${r}/1 ${r}/1 - `.repeat(3).trim())), ...cut('a', nine(ridersRoot, r => `K - ${r}/1 - ${r}/1 - `.repeat(3).trim())), ...cut('b', nine(ridersRoot, (r, i) => `K - ${r}/1 ${r}/1 ${r}/1 - K - ${r}/1 ${r}/1 ${r}/1 - ` + (i % 4 === 3 ? 'S - S S S S' : `S - ${r}/1 ${r}/1 ${r}/1 -`))), ...cut('c', nine(ridersOwn, r => `K - ${r}/1 - ${r}/1 - K - ${r}/1 - ${r}/1 - S - ${r}/1 - ${r}/1 -`)) },
+  lead: { ...cut('m', riders, 16), ...cut('n', riders, 17), ...cut('s', ridersSong, 17), ...cut('f', flurry, 18) },
+  drum: { ...cut('p', nine(ridersRoot, () => 'P - - F F - F - - F F - P - - P P -')), ...cut('h', nine(ridersRoot, (r, i) => (i % 4 ? 'h - ' : 'A - ') + 'o - h - h - o - h - P - o - P -')) },
+  song: [[row9('i'), row9('f'), row9('p'), [0]], [row9('j'), row9('m'), row9('p'), [0]], [row9('a'), row9('m'), row9('h'), [0]], [row9('c'), row9('s'), row9('h'), [0]], [row9('b'), row9('n'), row9('h'), [0]], [row9('c'), row9('f'), row9('h'), [0]], [row9('b'), row9('m'), row9('h'), [0]]] });
+
+/* 150, E major: the gallop from the overture to William Tell (Rossini, 1829), known from the Lone Ranger and A Clockwork Orange. One pattern = two bars; the part in C sharp minor is own */
+const gallopTune = four('g', 16, ['B4 - B4 B4 B4 - B4 B4 E5 - F#5 - G#5 - B4 B4', 'B4 - B4 B4 B4 - E5 G#5 F#5 - D#5 - B4 - B4 B4', 'B4 - B4 B4 B4 - B4 B4 E5 - F#5 - G#5 - E5 G#5', 'B5 - - - B5 A5 G#5 F#5 E5 - G#5 - E5 - B4 B4', 'B5 - - - B5 A5 G#5 F#5 E5 - G#5 - E5 - x -']);
+OUT.apple = song({ title: 'Mask, horse, apple (William Tell gallop)', step: 5, loop: 4, kit: 'hoFPC', vol: [15, 12, 12],
+  roots: [['E2'], ['B2'], ['C#2'], ['G#2'], ['A2']],
+  inst: [adsr('Cavalry trumpet', 0, 8, 9, 3, 14, { wave: 'buzz' }), pulse('Bright gallop', 46, 22, 7, { q: [0, 9, 9, 4, 14], p: { click: 1 } }), adsr('Saddle strings', 2, 14, 10, 8, 13, { vib: 130, delay: 12 })],
+  sounds: [kick({ frames: 6, gain: 2 }), bass('Saddle bass', { saw: .7, sq: .2, top: 850, fall: 14, damp: .3, bend: 0, decay: 5, gain: 1.7, frames: 6 }), snare({ frames: 6, gain: 2.1 })],
+  bass: { i: 'r - r r r - r r r - r r r - r r', a: 'K - r - K - r - K - r - K - r -', q: 'K - r - K - r - K - B2/1 - K - B2/1 -', z: 'K - B2/1 - K - B2/1 - K - r - K - r -', b: 'K - r r S - r r K - r r S - r r', Q: 'K - r r S - r r K - B2/1 B2/1 S - B2/1 B2/1', Z: 'K - B2/1 B2/1 S - B2/1 B2/1 K - r r S - S S', e: 'K - r r S - r r K - S - S S S S' },
+  lead: { f1: [16, 'E4 - E4 E4 E4 - E4 E4 E4 - E4 - E4 - x -'], f2: [16, 'B4 - B4 B4 B4 - B4 B4 B4 - B4 - B4 - x -'], f3: [16, 'E5 - E5 E5 E5 - E5 E5 E5 - E5 - E5 - x -'], f4: [16, 'B4 - - - - - - - - - - - x - B4 B4'], ...gallopTune, ...Object.fromEntries(Object.entries(gallopTune).map(([k, [, t]]) => ['b' + k, [17, t]])),
+    ...four('c', 18, ['G#5 - - - E5 - - - C#5 - - - E5 - G#5 -', 'A5 - - - G#5 - F#5 - E5 - - - C#5 - - -', 'D#5 - - - G#5 - - - B#5 - - - G#5 - D#5 -'.replace(/B#5/g, 'C6'), 'C#6 - - - G#5 - - - E5 - - - - - x -', 'B5 - - - A5 - F#5 - D#5 - - - x - B4 B4']) },
+  drum: { f: 'F - F F F - F F F - F - F - F F', a: 'h - o - h - o - h - o - h - o -', b: 'h h o h F h o h h h o h F h o h', x: 'C - - - F h o h h h o h F h o h', r: 'F - F F F - F F P - P - P P P P' },
+  song: [['i', 'f1 f2 f3 f4', 'f f f r', [0, 1, 0, 1]], ['a q a z', 'g1 g2 g3 g4', 'a', [0]], ['b Q b Z', 'g1 g2 g3 g5', 'x b b r', [0]], ['b b b e', 'c1 c2 c3 c4', 'x b b b', [2, 4, 3, 2]], ['b b b e', 'c1 c2 c3 c5', 'b b b r', [2, 4, 3, 1]], ['b Q b Z', 'bg1 bg2 bg3 bg4', 'x b b b', [0]], ['b Q b Z', 'bg1 bg2 bg3 bg5', 'b b b r', [0]], ['i', 'f1 f2 f3 f4', 'f f f r', [0, 1, 0, 1]], ['b Q b Z', 'g1 g2 g3 g4', 'x b b b', [0]], ['b Q b Z', 'bg1 bg2 bg3 bg5', 'x b b r', [0]]] });
+
 /* held voices with ADSR, only where a note got clearly quieter or ended before the next one: song, instrument, attack, decay, sustain, release, highest level.
    Long notes get a note off before the next one, so that the release is heard: 2 steps from 8 steps on, 1 step from 4 on; gliding voices stay tied under 8 */
 const HOLD = { neon: [[6, 2, 20, 8, 24, 9]], nightbus: [[2, 4, 30, 6, 40, 8], [7, 4, 30, 7, 45, 9]], acid: [[7, 6, 20, 8, 30, 9], [13, 3, 20, 8, 24, 9]], concrete: [[4, 2, 24, 7, 20, 9]], tunnel: [[2, 4, 20, 7, 20, 8]],

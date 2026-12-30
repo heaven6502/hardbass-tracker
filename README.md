@@ -17,7 +17,7 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 | **Kick and bass** | 4 bit samples, calculated from your settings: kicks, filtered basses, pads, distorted guitars, voices, or your own WAV |
 | **Lead** | one voice with exact 16 bit pitch: arpeggios, chords, glide, vibrato, ADSR, and a pulse sound like the C64's SID |
 | **Drums** | hats, claps and toms, or a second melody |
-| **Demo songs** | 82, from hard trance to metal and Latin |
+| **Demo songs** | 94, from hard trance to metal, Latin, karate games and film music |
 | **Export** | `.xex` for the Atari, `.asm` for MADS, two include files for your own program, `.wav` |
 | **Import** | Amiga `.mod`, FastTracker `.xm` and RMT songs (experimental: an arrangement, not a copy) |
 | **Page** | nine languages, [seven colour themes](#colour-themes), tooltips, also for phones and tablets |

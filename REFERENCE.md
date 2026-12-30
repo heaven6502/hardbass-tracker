@@ -393,6 +393,18 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | Silver boots landing (synth funk) | 93 | rubber synth bass, wide claps, a high wobbling lead, "Oh" and "Yeah" (184 frames of samples); an own tune |
 | Lamps in the alley (oriental dance) | 125 | scale with a flat second (hijaz), maqsum rhythm on a goblet drum, oud, ney, zurna, finger cymbals; an own tune |
 | Hundred dancers (Indian film dance) | 107 | sitar over a drone, tabla, dhol, bamboo flute, santoor, "Hey"; an own tune |
+| Cherry blossoms (Sakura) | 150 | old Japanese song, author unknown: koto, shakuhachi, taiko, wood block; 14 bars, the middle part is own |
+| Bare feet on stone (karate game style) | 93 | taiko and wood blocks, shakuhachi, koto, shamisen (SID), "Hey" (169 frames of samples); an own tune |
+| Red sun, best of three (karate game style) | 107 | a running bass, a long SID lead, a scale with a flat second (177 frames of samples); an own tune |
+| Market street kicks (Street Fighter style) | 150 | Chinese, five notes: pipa, erhu, wood blocks, "Hey"; an own tune |
+| Lemon trees, black car (mafia film style) | 93 | a waltz in 12 patterns for 16 bars: mandolin tremolo, trumpet, accordion; an own tune |
+| Nine moons, one rebel (Fractalus style) | 187 | a slow waltz in 24 patterns for 32 bars, in the manner of an old space game title: no drums, long chords as samples, broken chords on channel 3 (241 frames of samples); an own tune |
+| Triumph of the legions (Roman fanfare) | 107 | one fanfare rhythm in all voices: trumpets, a second trumpet on channel 3, brass chords as samples, field drum and kettledrum; the last part goes up a whole tone (211 frames of samples); an own tune |
+| Ice, no olive (spy film style) | 107 | twang guitar (SID), brass stabs, vibes, bongos; an own tune |
+| Two shadows at noon (spaghetti western style) | 150 | whistle, galloping guitar as samples, church bell, "Hey" (205 frames of samples); an own tune |
+| Sunrise in space (Zarathustra) | 125 | the beginning of Also sprach Zarathustra by Richard Strauss, 1896, shortened, known from 2001; the dance after it is own (225 frames of samples) |
+| Helicopters at dawn (Ride of the Valkyries) | 150 | Wagner, 1856, known from Apocalypse Now; 9/8, 9 patterns for 8 bars, the middle part is own |
+| Mask, horse, apple (William Tell gallop) | 150 | Rossini, 1829, known from the Lone Ranger; two bars in a pattern, the middle part is own |
 | Hardbass | 150 | the first song of the tracker |
 | Gated trance | 125 | chopped pads |
 | Calm trance | 125 | long pads |
@@ -414,7 +426,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
-| `songs.js`, `songs.json` | 78 of the 82 demo songs: text patterns, and the result |
+| `songs.js`, `songs.json` | 90 of the 94 demo songs: text patterns, and the result |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
 | `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian, Serbian, Polish and Czech |
@@ -507,7 +519,7 @@ Your program has to define `CONSOL` (`$D01F`), `IRQEN` (`$D20E`), `IRQVEC` (`$FF
 
 ## Tables of the music file
 
-`MUSIC_BAR_COUNT` = number of bars, `MUSIC_LOOP_BAR` = bar after the end, `MUSIC_FRAMES_PER_STEP` = frames for each step, `SILENT_NOISE_POSITION` = silent entry of the noise table.
+`MUSIC_BAR_COUNT` = number of bars, `MUSIC_LOOP_BAR` = bar after the end, `MUSIC_273_PER_STEP` = frames for each step, `SILENT_NOISE_POSITION` = silent entry of the noise table.
 
 | Table | Content |
 |---|---|
@@ -584,6 +596,8 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | The same as `.asm`, with pulse widths | 1,200 each |
 | The six metal, funk and oriental songs, `.xex` | full length |
 | The same as `.asm`, with pulse widths | 1,200 each |
+| The twelve fighting game and film songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 2,930 to 6,610 each |
+| The same as `.asm`, with pulse widths | 1,200 each |
 | The five heroic Amiga style songs, `.xex`, with pulse widths | full length and into the loop, without the first 4 seconds, 3,890 to 4,978 each |
 | The same as `.asm`, with pulse widths | 1,200 each |
 
@@ -591,7 +605,7 @@ Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones give the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs). The program without the SID pulse is the same as before the SID pulse was added.
-- All 82 songs assemble as `.asm`.
+- All 94 songs assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
 - Saving and opening gives the same song again (22 songs, version 1.1).
@@ -602,7 +616,7 @@ Also checked:
 
 | Version | Date | New |
 |---|---|---|
-| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
+| 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |
 | 1.0 | 2026-12-29 | file name next to the time, version number |

@@ -103,7 +103,7 @@ You can change anything while the song plays; you hear it from the next step on.
 |---|---|
 | **New song** | four bars with kick, bass and roots; lead and drums are empty. The sounds of the first demo song are there |
 | **Clear song** | empties the song and keeps its sounds: one empty bar is left. All kicks, basses, instruments and drums stay, also roots, chords, speed, volumes and the author. The title is reset and the file name becomes `noname`, so that saving does not replace the old file. Undo brings the song back |
-| **Open demo songs** | a menu with 82 songs and their BPM. You can change them and save them as your own file |
+| **Open demo songs** | a menu with 94 songs and their BPM. You can change them and save them as your own file |
 | **Open file** | opens a song (`.json.hbs`, older ones `.json`). A `.mod`, `.xm` or `.rmt` file goes to the [import](#import) |
 | **Import MOD/XM/RMT (experimental)** | makes a song out of a module, see [Import](#import) |
 | **Save file** | opens a dialog for the folder and the name; the name next to the time is the suggestion. If you choose another name, the song keeps it. An existing file is only replaced after a question. Browsers without this dialog (Firefox, Safari, phones) download the file instead |
