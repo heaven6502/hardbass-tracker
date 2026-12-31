@@ -2,6 +2,14 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.3.0075 (2026-12-31)
+
+- New: [five compilations](programming/README.md#compilations) with 87 of the 99 demo songs, each a single file for 64 KB: trance and rave, games and Amiga, disco and pop, hard and guitar, film and world. With raster bars that follow the music, and shaded text lines. For PAL and NTSC.
+- `pack_songs.py` makes a compilation of your own songs.
+- `five_songs`: the keys 1 to 5 choose the song too.
+- `five_songs`: song 4 is Iron planet (Turrican style) now, song 5 is Above the clouds (dream trance).
+- Tracker and players work as before.
+
 ## 1.3.0074 (2026-12-31)
 
 - New: a [player for several songs](programming/README.md#several-songs-with-one-player). One player in memory (929 to 1,325 bytes), and each further song needs only about 60 bytes besides its tune. For PAL and NTSC.

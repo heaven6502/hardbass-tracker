@@ -9,8 +9,9 @@ How to play a song of the Hardbass tracker in your own program for the Atari XL/
 | [eu_flag/](eu_flag/eu_flag.asm) | a complete example: the flag of Europe, with stars that shake to the kick and the snare |
 | [shared_player/](shared_player/hardbass_shared_player.inc) | the player for several songs: one player in memory, any number of tunes |
 | [five_songs/](five_songs/five_songs.asm) | the example for it: five songs, one player |
+| [compilations/](#compilations) | five programs with 87 packed songs, raster bars and shaded text lines |
 
-**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Several songs with one player](#several-songs-with-one-player) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [PAL and NTSC](#pal-and-ntsc) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
+**Contents:** [Quick start](#quick-start) · [The three calls](#the-three-calls) · [Example: EU flag](#example-eu-flag) · [Several songs with one player](#several-songs-with-one-player) · [Compilations](#compilations) · [Memory](#memory) · [Interrupts](#interrupts) · [CPU time](#cpu-time) · [PAL and NTSC](#pal-and-ntsc) · [POKEY](#pokey) · [Effects in time with the music](#effects-in-time-with-the-music) · [Recipes](#recipes) · [Limitations](#limitations) · [When something goes wrong](#when-something-goes-wrong) · [What was tested](#what-was-tested)
 
 ## Quick start
 
@@ -165,7 +166,7 @@ Memory of the example:
 
 ![Five songs, one player](five_songs/five_songs.png)
 
-`five_songs.xex` is ready to run. SELECT or the joystick chooses another song, START begins again.
+`five_songs.xex` is ready to run. The keys 1 to 5, SELECT or the joystick choose another song, START begins again. Start it without BASIC (hold OPTION while you switch on), because the songs need the memory up to `$9CD5`.
 
 The [shared player](shared_player/hardbass_shared_player.inc) is the normal player with one difference: `music_initialize` gets the number of the song in A and writes the addresses of its tables into the code. So playing takes as long as before.
 
@@ -215,14 +216,70 @@ music_song_list
 | with both | 1,325 |
 | for each song, besides its tune | 60: header and place in the list. Without SID pulse in the song, 1 more for each instrument |
 
-The five songs of the example would need 4,834 bytes for five normal players. With the shared player it is about 1,650.
+The five songs of the example would need 5,080 bytes for five normal players. With the shared player it is about 1,600.
 
 **Good to know**
 
-- **The two switches** are both 1 here. If none of your songs needs the SID pulse or tones on channel 3, set `WITH_SID_PULSE = 0` or `WITH_CHANNEL_3_TONES = 0` before the `icl` of the player. If a song needs more than the player has, MADS stops with `User error` in `hardbass_song_header.inc`.
+- **The two switches** are both 1 if you do not set them. If none of your songs needs the SID pulse or tones on channel 3, set `WITH_SID_PULSE = 0` or `WITH_CHANNEL_3_TONES = 0` before the `icl` of the player, as `five_songs.asm` does it for the tones. If a song needs more than the player has, MADS stops with `User error` in `hardbass_song_header.inc`.
 - **Up to 128 songs**, as far as the memory goes. All of them have to be in memory when they start. Songs from disk: load the new tune over an old one while the music is stopped.
 - **`MUSIC_FRAMES_PER_STEP` and the other three numbers** are different in every song now. Read them from the player: `load_frames_per_step+1`, `compare_with_bar_count+1` (number of bars), `load_loop_bar+1`.
 - **Songs do not share samples.** If two songs have the same kick, it is in memory twice.
+
+## Compilations
+
+![Trance and rave](compilations/trance_and_rave.png) ![Games and Amiga](compilations/games_and_amiga.png)
+
+Five programs with 87 of the 99 demo songs. Each one is a single file for 64 KB, with the shared player, raster bars and shaded text lines:
+
+| Program | Songs | |
+|---|---|---|
+| [trance_and_rave.xex](compilations/trance_and_rave.xex) | 18 | Night train along the coast, Above the clouds, Sea of tranquility, Launch window, Escape velocity, Far side, no signal, Acid cellar, Jack the silver box, Calm trance, Calm trance, Gated trance, Dream, Harbour of glass, Lighthouse at four, Slow satellites, Filled vectors, Tunnel runner, Moon base disco |
+| [games_and_amiga.xex](compilations/games_and_amiga.xex) | 20 | Breadbin heroes, Iron planet, Hangar of teeth, Market street kicks, Red sun, best of three, Bare feet on stone, Fists of jade, Mountain king, Falling blocks, Lava castle, Moonlit rooftops, Inside the hive, Bullet curtain, Squadron at dawn, Wings of steel, Fleet leaving orbit, Copper sunrise, Docking waltz, Bubble reef, Boss at the gate |
+| [disco_and_pop.xex](compilations/disco_and_pop.xex) | 16 | Paper hearts, Candy floss pier, Sunday piano, Strobe heart, Taxi to the disco, Red lamp turning, Ferry to Rimini, Grey cathedral, Sunset grid 1986, Rain on the phone box, Neon coast road, Mirror ball loop, Velvet cellar, Top deck, back seat, Dub under the bridge, Last night bus |
+| [hard_and_guitar.xex](compilations/hard_and_guitar.xex) | 17 | Hardbass, Ode an die Freude, Hey oh yeah, Sugar rush, Zuckerwatte-Rakete, Three stripes, Too much coffee, Concrete giants, Village wedding, Breathing machine, Greetings scroller, Big hat, busy thumb, Silver boots landing, Garage thunder, Stadium lights, Iron foundry, Procession of rust |
+| [film_and_world.xex](compilations/film_and_world.xex) | 16 | Nine moons, one rebel, Two shadows at noon, Sunrise in space, Helicopters at dawn, Ice, no olive, Lemon trees, black car, Mask, horse, apple, Lamps in the alley, Hundred dancers, Cherry blossoms, First float at sunrise, Balcony with sea view, Fire on the corner, Old wood, red dress, Hot asphalt, Carousel after midnight |
+
+The keys on the screen choose a song, and so do SELECT and the joystick. START plays it from the start, OPTION switches the music off and on. While a song is unpacked, there is no music: up to one second.
+
+**Memory.** Only the song that plays is unpacked, in two parts:
+
+| Part | Buffer | Size |
+|---|---|---|
+| tables and patterns | `$0600`-`$10FF`, where DOS was | up to 2,816 bytes |
+| samples | `$D800`-`$FFF9`, the RAM under the OS ROM | up to 10,234 bytes |
+
+Every one of the 99 demo songs fits into these buffers. The ROM is off anyway while the music plays; the program copies the letters of the OS to `$1C00` first.
+
+A sample has only 16 levels, so two of them go into one byte. Then Exomizer packs them. All 99 songs need about 250,000 bytes this way, and five programs have room for 220,000. So 12 songs are missing: the five with the cowbell, and some that are similar to others.
+
+**The colors.** One display list interrupt starts at the top of the screen and stays until the last line of text. For every line it takes the color of the letters and of the background from two tables. The sample interrupts go on meanwhile (`cli`), so no sample is lost.
+
+- **Shaded lines:** the background is lighter in the middle of each line of text, and the letters get darker from top to bottom.
+- **Bars:** one for the lead, one for channel 3, one for kick and bass. The louder the voice, the brighter its bar.
+- **One detail:** if a sample interrupt falls exactly on a change of color, that change comes a little late, and the left end of one line has the old color. The list is placed so that this is rare: at most one line per picture on average, measured with the first song of each program. Songs with the SID pulse have more interrupts, so it can happen more often there.
+- **CPU time:** while the interrupt runs, your program gets no time. It has the rest: the vertical blank and the lines above and below the text. `music_calculate_frame` and the bars need only a part of that.
+
+**Your own compilation**
+
+1. Export `hardbass_music.inc` for each song, each under its own file name.
+2. Pack them. You need Python 3, MADS and Exomizer 3, which is in the MADS package under `examples/compression/exomizer/pc`. The two paths are at the top of `pack_songs.py`, or in the environment variables `MADS` and `EXOMIZER`.
+3. Assemble the program:
+
+```
+cd compilations
+python pack_songs.py "MY SONGS" my_songs first_music.inc second_music.inc third_music.inc
+mads compilation.asm -i:my_songs -o:my_songs.xex
+```
+
+`pack_songs.py` tells you how much memory is left, and stops if the songs are too big. Up to 21 songs fit on the screen. `-d:FIRST_HUE=80` changes the colors (0, 16, 32 ... 240).
+
+**In your own program** you need `unpack_song`, `exodecrunch3.inc` and the files `packed_song_tables.inc` and `packed_songs_1.bin`. The order for a change is always: interrupts off, `unpack_song`, `music_initialize` with A = 0, interrupts on. `start_song` shows it.
+
+**Good to know**
+
+- **Loading:** a part of the songs ends up under the ROM, at `$C000`-`$CFFF`. It is loaded to `$2000` first and copied while the file loads. Your loader must not use the RAM under the ROM itself, as SpartaDOS X does.
+- **BASIC** is switched off by the program itself.
+- The unpacker is by Magnus Lind, from the examples of MADS, slightly changed. Its license is in [exodecrunch3.inc](compilations/exodecrunch3.inc).
 
 ## Memory
 
@@ -361,7 +418,7 @@ The player uses all four channels. It plays on the first POKEY of a stereo machi
 
 You can still read `RANDOM` and the paddles.
 
-**Keyboard:** the keyboard interrupt is off, so ask the hardware: bit 2 of `SKSTAT` (`$D20F`) is 0 while a key is down, and `KBCODE` (`$D209`) has its code. Joysticks and console keys work as always.
+**Keyboard:** the keyboard interrupt is off, so ask the hardware: bit 2 of `SKSTAT` (`$D20F`) is 0 while a key is down, and `KBCODE` (`$D209`) has its code. `read_number_keys` in [five_songs.asm](five_songs/five_songs.asm) shows it. `music_initialize` resets the keyboard for a moment, so a key that is still down looks like a new one afterwards. Joysticks and console keys work as always.
 
 ## Effects in time with the music
 
@@ -471,11 +528,13 @@ In Altirra, 800XL, everything with PAL and with NTSC:
 - The lines of the interrupts, also with `SAMPLE_TIMER_START_VCOUNT = 127`.
 - `music_calculate_frame` in the vertical blank, starting again (also with the SID pulse), the sound effect (PAL only), and the player without the OPTION key: the music has the right values in all of them.
 - Four display list interrupts in every frame, each with two `WSYNC`: no sample was lost.
-- `five_songs.xex`: all five songs, changed with the joystick, SELECT and START, 160 frames after each change: the same values as in the tracker.
+- `five_songs.xex`: all five songs, changed with the keys 1 to 5, the joystick, SELECT and START, 160 frames after each change: the same values as in the tracker.
+- The five compilations: all 87 songs, chosen with their keys (simulated key registers), 100 frames after each change, and changes with the joystick, SELECT and START: the same values as in the tracker, on PAL and NTSC. Also started with BASIC on.
+- Reading the keyboard, in two parts, because the test tool can press keys only while the keyboard interrupt is on: the program with simulated key registers, and a test copy with that interrupt on and real key presses of the emulator.
 - EU flag: every star is drawn before the beam reaches it.
 
-In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too. The shared player went through the same test with all 99 songs, three in memory each time, with changes between them: no difference.
+In a simulator of the 6502 that counts cycles: the player with all 99 demo songs over their full length, 403,024 frames. It gives the numbers under [CPU time](#cpu-time), and volume, pitch, samples and pulse widths were the same as in the tracker in every frame. Jumping to a bar was tested there too. The shared player went through the same test with all 99 songs, three in memory each time, with changes between them: no difference. The 87 songs of the compilations were also unpacked by the finished programs and played to the end: no difference.
 
-**Not tested:** a real Atari, neither PAL nor NTSC, reading the keyboard, and going back to the OS. Those come from the hardware manual.
+**Not tested:** a real Atari, neither PAL nor NTSC, and going back to the OS. Those come from the hardware manual.
 
 How the player works inside, and all tables of the tune: [reference](../REFERENCE.md#how-the-player-works).

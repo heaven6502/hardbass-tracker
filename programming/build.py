@@ -1,7 +1,7 @@
 """build.py - makes everything in this folder that is not written by hand: the copy of the player, the player for several songs, the tunes, the stars of the flag, all programs.
 Needs Python 3 with numpy, Node.js, and MADS as C:/coding/mads.exe.   python programming/build.py
 Not needed to use the player: all results are here."""
-import math, os, subprocess
+import concurrent.futures, math, os, subprocess, sys, tempfile
 import numpy as np
 import make_shared_player
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +17,23 @@ WITH_CHANNEL_3_TONES                = 0                     ; 1 = with tones on 
 open('player/hardbass_player.inc', 'w', newline='\n').write(FLAGS + open('../player.inc', encoding='utf-8').read())
 make_shared_player.make(open('../player.inc', encoding='utf-8').read(), 'shared_player')
 subprocess.run(['node', 'export_tune.js'], check=True)
+# the five compilations: file name, title on the screen, first hue, songs
+COMPILATIONS = [
+    ('trance_and_rave', 'TRANCE AND RAVE', 0x50, 'coast clouds lunar launch escape farside acid silver trance calmsid gated dream harbour lighthouse satellites vectors tunnel moon'),
+    ('games_and_amiga', 'GAMES AND AMIGA', 0x20, 'breadbin iron hangar market redsun stones fists cavern blocks lava rooftop hive curtain squadron wings fleet copper docking reef boss'),
+    ('disco_and_pop', 'DISCO AND POP', 0x30, 'hearts pier sunday strobe taxi redlamp rimini cathedral grid phonebox neon mirror cellar twostep dub nightbus'),
+    ('hard_and_guitar', 'HARD AND GUITAR', 0x00, 'hardbass ode shout sugar candy tracksuit kettle concrete wedding breath cracktro thumbs boots garage stadium foundry rust'),
+    ('film_and_world', 'FILM AND WORLD', 0x90, 'moons shadows sunrise riders olive lemons apple lamps mirrors sakura samba balcony corner tango asphalt carousel')]
+def compilation(c):
+    name, title, hue, songs = c
+    with tempfile.TemporaryDirectory() as t:
+        subprocess.run(['node', 'export_tune.js', t] + songs.split(), check=True)
+        r = subprocess.run([sys.executable, 'compilations/pack_songs.py', title, t + '/packed'] + [f'{t}/{k}_music.inc' for k in songs.split()], capture_output=True, text=True, encoding='utf-8'); assert not r.returncode, r.stdout + r.stderr
+        m = subprocess.run(['C:/coding/mads.exe', 'compilation.asm', '-i:' + t + '/packed', f'-d:FIRST_HUE={hue}', f'-o:{name}.xex'] + ([f'-t:{LABELS}/{name}.lab'] if LABELS else []), cwd='compilations', capture_output=True, text=True); assert not m.returncode, m.stdout
+    return name + ': ' + r.stdout.strip().split('\n')[-1]
+LABELS = os.environ.get('LABELS')       # a folder for the label files, for the tests
+if __name__ == '__main__':
+    with concurrent.futures.ThreadPoolExecutor(3) as pool: print(*pool.map(compilation, COMPILATIONS), sep='\n')
 
 # The flag: height 2, width 3. 12 stars on a circle of 1/3 of the height, each star inside a circle of 1/18 of the height, one point up.
 H = 200                                 # lines

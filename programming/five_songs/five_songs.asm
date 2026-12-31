@@ -1,7 +1,7 @@
 * ============================================================================
 *  Five songs, one player
 *  Atari XL/XE, 64 KB, PAL and NTSC.        mads five_songs.asm -o:five_songs.xex
-*  SELECT or joystick down = next song, joystick up = the one before, START = from the start, OPTION = music off and on
+*  Keys 1 to 5 = this song, SELECT or joystick down = next song, joystick up = the one before, START = from the start, OPTION = music off and on
 * ============================================================================
 RTCLOK                              = 20
 SDMCTL                              = $022F
@@ -13,6 +13,8 @@ CONSOL                              = $D01F                 ; the player needs t
 IRQEN                               = $D20E
 VCOUNT                              = $D40B
 IRQVEC                              = $FFFE
+KBCODE                              = $D209
+SKSTAT                              = $D20F
 PORTA                               = $D300
 PORTB                               = $D301
 DMACTL                              = $D400
@@ -94,6 +96,8 @@ main_loop
         sta frame_has_started
         jsr music_calculate_frame                           ; first the music: on NTSC it must be early
         jsr show_music
+        jsr read_number_keys
+        bcs store_song_number
         jsr read_buttons
         lda new_buttons
         lsr @                                               ; START
@@ -157,6 +161,30 @@ store_letter
         lda bars_of_this_song
         ldy #bar_count_text-bar_number_text
         jmp show_number
+
+* ---- is one of the keys 1 to 5 down? Then carry = 1 and X = the number of its song.
+* The keyboard interrupt is off, because the player needs IRQEN for itself. So look at the keyboard directly
+read_number_keys
+        lda SKSTAT                                          ; bit 2 = 0 while a key is down
+        and #4
+        bne no_number_key
+        lda KBCODE
+        and #$3F                                            ; without SHIFT and CONTROL
+        ldx #SONG_COUNT-1
+find_number_key_loop
+        cmp number_key_codes,x
+        beq number_key_is_down
+        dex
+        bpl find_number_key_loop
+no_number_key
+        clc
+        rts
+number_key_is_down
+        cpx song_number                                     ; this song is already playing: do nothing, or it would start again and again while the key is down
+        beq no_number_key
+        sec
+        rts
+number_key_codes                    .byte $1F,$1E,$1A,$18,$1D       ; 1 2 3 4 5
 
 * ---- which buttons were just pressed?
 read_buttons
@@ -277,8 +305,8 @@ song_lines
         dta d'  1  Night train along the coast        '
         dta d'  2  Ode an die Freude (Hardcore)       '
         dta d'  3  Breadbin heroes (SID)              '
-        dta d'  4  Arcade rumble (3rd voice)          '
-        dta d'  5  Nine moons, one rebel              '
+        dta d'  4  Iron planet (Turrican style)       '
+        dta d'  5  Above the clouds (dream trance)    '
         dta d'  bar '
 bar_number_text
         dta d'000 of '
@@ -293,7 +321,7 @@ channel_3_meter
         dta d'  kick, bass   '
 sample_meter
         dta d'                         '
-        dta d'  SELECT, joystick   another song       '
+        dta d'  1-5, SELECT, stick another song       '
         dta d'  START              from the start     '
         dta d'  OPTION             music off, on      '
 song_line_low
@@ -302,11 +330,12 @@ song_line_high
         :SONG_COUNT .byte >[song_lines+#*40]
 
 * ---- one player ...
+WITH_CHANNEL_3_TONES                = 0                     ; none of these five songs has tones on channel 3
         icl '../shared_player/hardbass_shared_player.inc'
 bars_of_this_song                   = compare_with_bar_count+1
 * ---- ... and the songs: each one in a block of its own, because all tunes have the same labels
 music_song_list
-        .word night_train.song_header,ode_an_die_freude.song_header,breadbin_heroes.song_header,arcade_rumble.song_header,nine_moons.song_header
+        .word night_train.song_header,ode_an_die_freude.song_header,breadbin_heroes.song_header,iron_planet.song_header,above_the_clouds.song_header
 
         .local night_train
         icl 'night_train_music.inc'
@@ -320,12 +349,12 @@ music_song_list
         icl 'breadbin_heroes_music.inc'
         icl '../shared_player/hardbass_song_header.inc'
         .endl
-        .local arcade_rumble
-        icl 'arcade_rumble_music.inc'
+        .local iron_planet
+        icl 'iron_planet_music.inc'
         icl '../shared_player/hardbass_song_header.inc'
         .endl
-        .local nine_moons
-        icl 'nine_moons_music.inc'
+        .local above_the_clouds
+        icl 'above_the_clouds_music.inc'
         icl '../shared_player/hardbass_song_header.inc'
         .endl
 end_of_songs
