@@ -23,14 +23,16 @@ How to play a song of the Hardbass tracker in your own program for the Atari XL/
 mads minimal.asm -o:minimal.xex
 ```
 
-**Always export both files together.** The first lines of the exported player switch two parts on or off, just as the tune needs them:
+**Always export both files together.** The first lines of the exported player switch its parts on or off, just as the tune needs them:
 
 ```
 WITH_SID_PULSE                      = 0                    ; 1 = with the SID pulse
 WITH_CHANNEL_3_TONES                = 0                    ; 1 = with tones on channel 3
 ```
 
-The file in `player/` is the same source with both switches at 0. It is there for reading and changing. With a tune that needs a switch, set it to 1 before the `icl` of the player.
+A tune with the filter bass has a third line, `WITH_FILTER_BASS = 1`. See [Filter bass](#filter-bass).
+
+The file in `player/` is the same source with all switches at 0. It is there for reading and changing. With a tune that needs a switch, set it to 1 before the `icl` of the player.
 
 ## The three calls
 
@@ -70,7 +72,7 @@ The start, in this order:
         lda #>vertical_blank_handler
         sta $FFFB
         jsr music_initialize        ; sets IRQVEC and POKEY, starts timer 4
-        lda #4                      ; timer 4 may interrupt
+        lda #SAMPLE_TIMER_INTERRUPT ; the timer of the samples may interrupt: 4, or 1 with the filter bass
         sta IRQEN
         cli
         lda #$40                    ; vertical blank on
@@ -220,6 +222,7 @@ The five songs of the example would need 5,080 bytes for five normal players. Wi
 
 **Good to know**
 
+- **No filter bass:** the shared player cannot play songs with the filter bass. MADS stops with an error if you use one.
 - **The two switches** are both 1 if you do not set them. If none of your songs needs the SID pulse or tones on channel 3, set `WITH_SID_PULSE = 0` or `WITH_CHANNEL_3_TONES = 0` before the `icl` of the player, as `five_songs.asm` does it for the tones. If a song needs more than the player has, MADS stops with `User error` in `hardbass_song_header.inc`.
 - **Up to 128 songs**, as far as the memory goes. All of them have to be in memory when they start. Songs from disk: load the new tune over an old one while the music is stopped.
 - **`MUSIC_FRAMES_PER_STEP` and the other three numbers** are different in every song now. Read them from the player: `load_frames_per_step+1`, `compare_with_bar_count+1` (number of bars), `load_loop_bar+1`.
@@ -363,6 +366,23 @@ In cycles for one frame, over the full length of all 99 demo songs. A PAL frame 
 - With the screen on, ANTIC takes cycles away, and everything needs more lines.
 - The SID pulse costs most on high notes: every half wave is one interrupt.
 - **The cheapest song** has no SID pulse. The volume, the length and the number of notes do not matter.
+
+## Filter bass
+
+Since version 1.4. In such a tune the lead is a bass on channels 2+4, and the samples are on channel 1. The three calls are the same. What is different:
+
+| | Normal | Filter bass |
+|---|---|---|
+| Samples | `AUDC4`, timer 4 | `AUDC1`, timer 1 |
+| `IRQEN`, the name is `SAMPLE_TIMER_INTERRUPT` | 4 | 1 |
+| `AUDCTL`, in frames with a tone on channel 3 | `$71`, `$51` | `$23`, `$03` |
+| Values for the next frame, `pokey_values_next_frame` | 6, for `AUDF1` to `AUDC3` | 8. The first two are only for the calculation, +2 to +7 go to `AUDF2` to `AUDC4` |
+| Player in bytes, without and with tones | 752, 794 | 866, 908 |
+
+- It does not work together with the SID pulse.
+- The length of a sample interrupt is the same: 46 cycles.
+- `minimal.asm` works with both kinds of tunes.
+- The tune has three more tables: `instrument_filter_settings`, `filter_pulse_distance` and `filter_square_distance`.
 
 ## PAL and NTSC
 
@@ -510,7 +530,7 @@ Do this in the main loop, not in the vertical blank.
 
 | What you notice | Look here |
 |---|---|
-| No sound at all | Is 4 written to `IRQEN` after `music_initialize`, followed by `cli`? Is `music_is_on` 1? |
+| No sound at all | Is `SAMPLE_TIMER_INTERRUPT` written to `IRQEN` after `music_initialize`, followed by `cli`? Is `music_is_on` 1? |
 | It crashes at once | Is the ROM off before the vectors are written? Does your program use `$40`-`$47`? |
 | Only one short sound, then nothing | Is `music_calculate_frame` called in every frame? |
 | Clicks | Is `music_output_frame` really first in the vertical blank? Is the `cli` right behind it, with the check of `$0104,x`? Is a display list interrupt or a `sei` too long? |

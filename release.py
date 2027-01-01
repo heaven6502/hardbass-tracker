@@ -1,4 +1,4 @@
-"""release.py - packs everything a user needs into dist/hardbass_tracker_1_3_NNNN.zip: tracker, manual, tutorials, player with guide and example.   python release.py"""
+"""release.py - packs everything a user needs into dist/hardbass_tracker_1_4_NNNN.zip: tracker, manual, tutorials, player with guide and example.   python release.py"""
 import glob, os, re, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 version = re.search(r"const VERSION = '([\d.]+)'", open('hardbass_tracker.html', encoding='utf-8').read())[1]; name = 'hardbass_tracker_' + version.replace('.', '_')

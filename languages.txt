@@ -171,16 +171,6 @@ sr: Prazni sve taktove i paterne. Zvuci, instrumenti, bubnjevi, osnovni tonovi, 
 pl: Opróżnia wszystkie takty i patterny. Dźwięki, instrumenty, perkusja, prymy, akordy, tempo i głośności zostają
 cs: Vyprázdní všechny takty a patterny. Zvuky, nástroje, bicí, základní tóny, akordy, tempo a hlasitosti zůstanou
 
-en: Open demo songs
-de: Demosongs öffnen
-fr: Ouvrir une démo
-it: Apri brani demo
-es: Abrir demos
-hu: Demódalok megnyitása
-sr: Otvori demo pesme
-pl: Otwórz utwór demo
-cs: Otevřít demo skladbu
-
 en: Open file
 de: Datei öffnen
 fr: Ouvrir un fichier
@@ -3781,16 +3771,6 @@ sr: Počinje novu pesmu sa četiri takta, bas bubnjem i basom. Poništavanje vra
 pl: Zaczyna nowy utwór z czterema taktami, stopą i basem. Cofnij przywraca poprzedni utwór
 cs: Začne novou skladbu se čtyřmi takty, kopákem a basem. Zpět vrátí předchozí skladbu
 
-en: Finished songs to listen to and to change. Undo brings your song back
-de: Fertige Songs zum Anhören und Verändern. Rückgängig holt deinen Song zurück
-fr: Des morceaux finis à écouter et à modifier. Annuler rétablit le vôtre
-it: Brani pronti da ascoltare e modificare. Annulla riporta il tuo brano
-es: Canciones terminadas para escuchar y cambiar. Deshacer recupera la tuya
-hu: Kész dalok hallgatásra és módosításra. A visszavonás visszahozza a saját dalodat
-sr: Gotove pesme za slušanje i menjanje. Poništavanje vraća tvoju pesmu
-pl: Gotowe utwory do słuchania i zmieniania. Cofnij przywraca twój utwór
-cs: Hotové skladby k poslechu a úpravám. Zpět vrátí vaši skladbu
-
 en: Opens a song of this tracker (.json.hbs), or a MOD, XM or RMT file
 de: Öffnet einen Song dieses Trackers (.json.hbs) oder eine MOD-, XM- oder RMT-Datei
 fr: Ouvre un morceau de ce tracker (.json.hbs) ou un fichier MOD, XM ou RMT
@@ -4460,3 +4440,483 @@ hu: Kattintás: beírja a hangot a lépésbe. Jobb kattintás: csak meghallgatá
 sr: Klik: upisuje notu u korak. Desni klik: samo slušanje
 pl: Kliknięcie: wpisuje nutę do kroku. Prawy przycisk myszy: tylko odsłuch
 cs: Kliknutí: zapíše notu do kroku. Pravé tlačítko myši: jen poslech
+
+en: A short click makes every note start clearly
+de: Ein kurzer Klick lässt jede Note deutlich beginnen
+fr: Un clic court donne un début net à chaque note
+it: Un breve clic fa iniziare bene ogni nota
+es: Un clic corto hace que cada nota empiece con claridad
+hu: Egy rövid kattanástól minden hang határozottan indul
+sr: Kratak klik daje svakoj noti jasan početak
+pl: Krótkie kliknięcie wyraźnie zaczyna każdą nutę
+cs: Krátké cvaknutí dá každé notě jasný začátek
+
+en: Amiga and demo scene
+de: Amiga und Demoszene
+fr: Amiga et scène démo
+it: Amiga e demoscena
+es: Amiga y demoscene
+hu: Amiga és demoszcéna
+sr: Amiga i demo scena
+pl: Amiga i demoscena
+cs: Amiga a demoscéna
+
+en: Around the world
+de: Rund um die Welt
+fr: Autour du monde
+it: Intorno al mondo
+es: Alrededor del mundo
+hu: A világ körül
+sr: Oko sveta
+pl: Dookoła świata
+cs: Kolem světa
+
+en: Big beat and breakbeat
+de: Big Beat und Breakbeat
+fr: Big beat et breakbeat
+it: Big beat e breakbeat
+es: Big beat y breakbeat
+hu: Big beat és breakbeat
+sr: Big beat i breakbeat
+pl: Big beat i breakbeat
+cs: Big beat a breakbeat
+
+en: Channels
+de: Kanäle
+fr: Canaux
+it: Canali
+es: Canales
+hu: Csatornák
+sr: Kanali
+pl: Kanały
+cs: Kanály
+
+en: Click at start
+de: Klick am Anfang
+fr: Clic au début
+it: Clic all'inizio
+es: Clic al principio
+hu: Kattanás az elején
+sr: Klik na početku
+pl: Kliknięcie na początku
+cs: Cvaknutí na začátku
+
+en: Computer games
+de: Computerspiele
+fr: Jeux vidéo
+it: Videogiochi
+es: Videojuegos
+hu: Számítógépes játékok
+sr: Kompjuterske igre
+pl: Gry komputerowe
+cs: Počítačové hry
+
+en: Deep growl
+de: Tiefes Knurren
+fr: Grognement grave
+it: Ringhio profondo
+es: Gruñido profundo
+hu: Mély morgás
+sr: Duboko režanje
+pl: Głębokie warczenie
+cs: Hluboké vrčení
+
+en: Deep square
+de: Tiefes Rechteck
+fr: Carré grave
+it: Quadra profonda
+es: Cuadrada profunda
+hu: Mély négyszög
+sr: Duboki kvadrat
+pl: Głęboki prostokąt
+cs: Hluboký obdélník
+
+en: Demo songs
+de: Demosongs
+fr: Morceaux de démo
+it: Brani demo
+es: Canciones de demo
+hu: Demódalok
+sr: Demo pesme
+pl: Utwory demo
+cs: Ukázkové skladby
+
+en: Eurodance, disco and pop
+de: Eurodance, Disco und Pop
+fr: Eurodance, disco et pop
+it: Eurodance, disco e pop
+es: Eurodance, disco y pop
+hu: Eurodance, diszkó és pop
+sr: Eurodens, disko i pop
+pl: Eurodance, disco i pop
+cs: Eurodance, disko a pop
+
+en: Fast sweep
+de: Schneller Verlauf
+fr: Balayage rapide
+it: Scorrimento veloce
+es: Barrido rápido
+hu: Gyors pásztázás
+sr: Brzi prelaz
+pl: Szybkie przemiatanie
+cs: Rychlý přeběh
+
+en: Film and classics
+de: Film und Klassik
+fr: Film et classique
+it: Film e classica
+es: Cine y clásica
+hu: Film és klasszikus
+sr: Film i klasika
+pl: Film i klasyka
+cs: Film a klasika
+
+en: Filter bass
+de: Filterbass
+fr: Basse filtrée
+it: Basso filtrato
+es: Bajo con filtro
+hu: Szűrős basszus
+sr: Filter bas
+pl: Bas z filtrem
+cs: Filtrovaný bas
+
+en: Filter bass on 2+4, samples on 1
+de: Filterbass auf 2+4, Samples auf 1
+fr: Basse filtrée sur 2+4, samples sur 1
+it: Basso filtrato su 2+4, campioni su 1
+es: Bajo con filtro en 2+4, muestras en 1
+hu: Szűrős basszus a 2+4-en, minták az 1-en
+sr: Filter bas na 2+4, semplovi na 1
+pl: Bas z filtrem na 2+4, sample na 1
+cs: Filtrovaný bas na 2+4, samply na 1
+
+en: Finished songs in groups, to listen to and to change. Undo brings your song back
+de: Fertige Songs in Gruppen, zum Anhören und Ändern. Rückgängig holt deinen Song zurück
+fr: Morceaux prêts, par groupes, à écouter et à modifier. Annuler ramène ton morceau
+it: Brani pronti in gruppi, da ascoltare e modificare. Annulla riporta il tuo brano
+es: Canciones listas en grupos, para escuchar y cambiar. Deshacer recupera tu canción
+hu: Kész dalok csoportokban, meghallgatásra és átírásra. A visszavonás visszahozza a dalodat
+sr: Gotove pesme po grupama, za slušanje i menjanje. Opozivanje vraća tvoju pesmu
+pl: Gotowe utwory w grupach, do słuchania i zmieniania. Cofnięcie przywraca twój utwór
+cs: Hotové skladby ve skupinách, k poslechu i úpravám. Krok zpět vrátí tvou skladbu
+
+en: For the whole song. With the filter bass the lead pattern plays a bass that goes on under the kick
+de: Für den ganzen Song. Mit dem Filterbass spielt das Lead-Pattern einen Bass, der unter der Kick weiterklingt
+fr: Pour tout le morceau. Avec la basse filtrée, le pattern lead joue une basse qui continue sous le kick
+it: Per tutto il brano. Con il basso filtrato il pattern lead suona un basso che continua sotto la cassa
+es: Para toda la canción. Con el bajo con filtro, el patrón lead toca un bajo que sigue bajo el bombo
+hu: Az egész dalra érvényes. A szűrős basszussal a szólóminta olyan basszust játszik, amely a lábdob alatt is szól
+sr: Za celu pesmu. Sa filter basom lead patern svira bas koji se čuje i ispod kika
+pl: Dla całego utworu. Z basem z filtrem pattern lead gra bas, który brzmi dalej pod stopą
+cs: Pro celou skladbu. S filtrovaným basem hraje lead pattern bas, který zní dál i pod kopákem
+
+en: Full volume
+de: Volle Lautstärke
+fr: Volume entier
+it: Volume pieno
+es: Volumen completo
+hu: Teljes hangerő
+sr: Puna jačina
+pl: Pełna głośność
+cs: Plná hlasitost
+
+en: Growl
+de: Knurren
+fr: Grognement
+it: Ringhio
+es: Gruñido
+hu: Morgás
+sr: Režanje
+pl: Warczenie
+cs: Vrčení
+
+en: Half volume
+de: Halbe Lautstärke
+fr: Demi-volume
+it: Metà volume
+es: Medio volumen
+hu: Fél hangerő
+sr: Pola jačine
+pl: Połowa głośności
+cs: Poloviční hlasitost
+
+en: Hardbass and hardcore
+de: Hardbass und Hardcore
+fr: Hardbass et hardcore
+it: Hardbass e hardcore
+es: Hardbass y hardcore
+hu: Hardbass és hardcore
+sr: Hardbas i hardkor
+pl: Hardbass i hardcore
+cs: Hardbass a hardcore
+
+en: House and late night
+de: House und späte Nacht
+fr: House et fin de nuit
+it: House e notte fonda
+es: House y madrugada
+hu: House és késő éjszaka
+sr: Haus i kasna noć
+pl: House i późna noc
+cs: House a pozdní noc
+
+en: How the width of the pulse moves while the note sounds
+de: Wie sich die Pulsbreite bewegt, während die Note klingt
+fr: Comment la largeur de l'impulsion bouge pendant la note
+it: Come si muove la larghezza dell'impulso mentre la nota suona
+es: Cómo se mueve el ancho del pulso mientras suena la nota
+hu: Hogyan mozog az impulzus szélessége, amíg a hang szól
+sr: Kako se širina impulsa menja dok nota traje
+pl: Jak zmienia się szerokość impulsu, gdy nuta brzmi
+cs: Jak se mění šířka pulzu, když nota zní
+
+en: Instruments of the filter bass on POKEY channels 2+4
+de: Instrumente des Filterbasses auf den POKEY-Kanälen 2+4
+fr: Instruments de la basse filtrée sur les canaux POKEY 2+4
+it: Strumenti del basso filtrato sui canali POKEY 2+4
+es: Instrumentos del bajo con filtro en los canales 2+4 del POKEY
+hu: A szűrős basszus hangszerei a POKEY 2+4-es csatornáin
+sr: Instrumenti filter basa na POKEY kanalima 2+4
+pl: Instrumenty basu z filtrem na kanałach POKEY 2+4
+cs: Nástroje filtrovaného basu na kanálech POKEY 2+4
+
+en: Kicks, snares, basses, guitars and voices: samples on POKEY channel 1
+de: Kicks, Snares, Bässe, Gitarren und Stimmen: Samples auf POKEY-Kanal 1
+fr: Kicks, caisses claires, basses, guitares et voix : samples sur le canal POKEY 1
+it: Casse, rullanti, bassi, chitarre e voci: campioni sul canale POKEY 1
+es: Bombos, cajas, bajos, guitarras y voces: muestras en el canal 1 del POKEY
+hu: Lábdobok, pergők, basszusok, gitárok és hangok: minták a POKEY 1-es csatornáján
+sr: Kikovi, snerovi, basovi, gitare i glasovi: semplovi na POKEY kanalu 1
+pl: Stopy, werble, basy, gitary i głosy: sample na kanale POKEY 1
+cs: Kopáky, virbly, basy, kytary a hlasy: samply na kanálu POKEY 1
+
+en: Lead on 1+2, samples on 4
+de: Lead auf 1+2, Samples auf 4
+fr: Lead sur 1+2, samples sur 4
+it: Lead su 1+2, campioni su 4
+es: Lead en 1+2, muestras en 4
+hu: Szóló az 1+2-n, minták a 4-en
+sr: Lead na 1+2, semplovi na 4
+pl: Lead na 1+2, sample na 4
+cs: Lead na 1+2, samply na 4
+
+en: Listen to {0}
+de: {0} anhören
+fr: Écouter {0}
+it: Ascolta {0}
+es: Escuchar {0}
+hu: {0} meghallgatása
+sr: Slušaj {0}
+pl: Posłuchaj {0}
+cs: Poslechnout {0}
+
+en: Movement
+de: Bewegung
+fr: Mouvement
+it: Movimento
+es: Movimiento
+hu: Mozgás
+sr: Kretanje
+pl: Ruch
+cs: Pohyb
+
+en: No song found. Try a part of a title, a style or a speed like 125.
+de: Kein Song gefunden. Versuche einen Teil des Titels, einen Stil oder ein Tempo wie 125.
+fr: Aucun morceau trouvé. Essaie une partie du titre, un style ou un tempo comme 125.
+it: Nessun brano trovato. Prova una parte del titolo, uno stile o una velocità come 125.
+es: No se encontró ninguna canción. Prueba una parte del título, un estilo o un tempo como 125.
+hu: Nincs találat. Próbáld a cím egy részét, egy stílust vagy egy tempót, például 125.
+sr: Nema takve pesme. Probaj deo naslova, stil ili tempo kao 125.
+pl: Nie znaleziono utworu. Spróbuj części tytułu, stylu albo tempa, na przykład 125.
+cs: Žádná skladba nenalezena. Zkus část názvu, styl nebo tempo jako 125.
+
+en: Off
+de: Aus
+fr: Non
+it: No
+es: No
+hu: Ki
+sr: Isključeno
+pl: Wyłączone
+cs: Vypnuto
+
+en: One frame of noise
+de: Ein Frame Rauschen
+fr: Une trame de bruit
+it: Un frame di rumore
+es: Un frame de ruido
+hu: Egy képkocka zaj
+sr: Jedan frejm šuma
+pl: Jedna ramka szumu
+cs: Jeden snímek šumu
+
+en: Open or close all groups
+de: Alle Gruppen auf- oder zuklappen
+fr: Ouvrir ou fermer tous les groupes
+it: Apri o chiudi tutti i gruppi
+es: Abrir o cerrar todos los grupos
+hu: Minden csoport nyitása vagy zárása
+sr: Otvori ili zatvori sve grupe
+pl: Otwórz lub zamknij wszystkie grupy
+cs: Otevřít nebo zavřít všechny skupiny
+
+en: POKEY 1: digi, 4 bit
+de: POKEY 1: Digi, 4 Bit
+fr: POKEY 1 : digi, 4 bits
+it: POKEY 1: digi, 4 bit
+es: POKEY 1: digi, 4 bits
+hu: POKEY 1: digi, 4 bites
+sr: POKEY 1: digi, 4 bita
+pl: POKEY 1: digi, 4 bity
+cs: POKEY 1: digi, 4 bity
+
+en: POKEY 2+4: filter bass
+de: POKEY 2+4: Filterbass
+fr: POKEY 2+4 : basse filtrée
+it: POKEY 2+4: basso filtrato
+es: POKEY 2+4: bajo con filtro
+hu: POKEY 2+4: szűrős basszus
+sr: POKEY 2+4: filter bas
+pl: POKEY 2+4: bas z filtrem
+cs: POKEY 2+4: filtrovaný bas
+
+en: Play this group
+de: Diese Gruppe abspielen
+fr: Jouer ce groupe
+it: Suona questo gruppo
+es: Reproducir este grupo
+hu: Csoport lejátszása
+sr: Pusti ovu grupu
+pl: Odtwórz tę grupę
+cs: Přehrát tuto skupinu
+
+en: Player with filter bass
+de: Player mit Filterbass
+fr: Player avec basse filtrée
+it: Player con basso filtrato
+es: Player con bajo con filtro
+hu: Lejátszó szűrős basszussal
+sr: Plejer sa filter basom
+pl: Player z basem z filtrem
+cs: Přehrávač s filtrovaným basem
+
+en: Player with filter bass and tones
+de: Player mit Filterbass und Tönen
+fr: Player avec basse filtrée et sons
+it: Player con basso filtrato e toni
+es: Player con bajo con filtro y tonos
+hu: Lejátszó szűrős basszussal és hangokkal
+sr: Plejer sa filter basom i tonovima
+pl: Player z basem z filtrem i tonami
+cs: Přehrávač s filtrovaným basem a tóny
+
+en: Rock, metal and funk
+de: Rock, Metal und Funk
+fr: Rock, metal et funk
+it: Rock, metal e funk
+es: Rock, metal y funk
+hu: Rock, metál és funk
+sr: Rok, metal i fank
+pl: Rock, metal i funk
+cs: Rock, metal a funk
+
+en: Search title, style or speed
+de: Titel, Stil oder Tempo suchen
+fr: Chercher titre, style ou tempo
+it: Cerca titolo, stile o velocità
+es: Buscar título, estilo o tempo
+hu: Cím, stílus vagy tempó keresése
+sr: Traži naslov, stil ili tempo
+pl: Szukaj tytułu, stylu lub tempa
+cs: Hledat název, styl nebo tempo
+
+en: Slow sweep
+de: Langsamer Verlauf
+fr: Balayage lent
+it: Scorrimento lento
+es: Barrido lento
+hu: Lassú pásztázás
+sr: Spori prelaz
+pl: Wolne przemiatanie
+cs: Pomalý přeběh
+
+en: Still
+de: Unbewegt
+fr: Immobile
+it: Fermo
+es: Quieto
+hu: Mozdulatlan
+sr: Mirno
+pl: Bez ruchu
+cs: Bez pohybu
+
+en: Sweep
+de: Verlauf
+fr: Balayage
+it: Scorrimento
+es: Barrido
+hu: Pásztázás
+sr: Prelaz
+pl: Przemiatanie
+cs: Přeběh
+
+en: The bass sounds best from C-1 to E-3. Higher notes are out of tune, because this clock has only coarse steps. Play melodies on channel 3.
+de: Am besten klingt der Bass von C-1 bis E-3. Höhere Noten werden ungenau, weil dieser Takt nur grobe Stufen hat. Melodien spielst du auf Kanal 3.
+fr: La basse sonne le mieux de C-1 à E-3. Plus haut, les notes sont moins justes, car cette horloge n'a que des pas grossiers. Joue les mélodies sur le canal 3.
+it: Il basso suona meglio da C-1 a E-3. Le note più alte sono imprecise, perché questo clock ha solo passi grossi. Suona le melodie sul canale 3.
+es: El bajo suena mejor de C-1 a E-3. Las notas más altas son imprecisas, porque este reloj solo tiene pasos gruesos. Toca las melodías en el canal 3.
+hu: A basszus C-1 és E-3 között szól a legjobban. A magasabb hangok pontatlanok, mert ennek az órajelnek csak durva lépései vannak. A dallamot a 3-as csatornán játszd.
+sr: Bas najbolje zvuči od C-1 do E-3. Više note su neprecizne, jer ovaj takt ima samo grube korake. Melodije sviraj na kanalu 3.
+pl: Bas brzmi najlepiej od C-1 do E-3. Wyższe nuty są niedokładne, bo ten zegar ma tylko grube kroki. Melodie graj na kanale 3.
+cs: Bas zní nejlépe od C-1 do E-3. Vyšší noty jsou nepřesné, protože tyto hodiny mají jen hrubé kroky. Melodie hraj na kanálu 3.
+
+en: Trance and rave
+de: Trance und Rave
+fr: Trance et rave
+it: Trance e rave
+es: Trance y rave
+hu: Trance és rave
+sr: Trans i rejv
+pl: Trance i rave
+cs: Trance a rave
+
+en: Volume of channel 4, one octave below the pulse. It makes the bass deep
+de: Lautstärke von Kanal 4, eine Oktave unter dem Puls. Sie macht den Bass tief
+fr: Volume du canal 4, une octave sous l'impulsion. Il rend la basse profonde
+it: Volume del canale 4, un'ottava sotto l'impulso. Rende profondo il basso
+es: Volumen del canal 4, una octava por debajo del pulso. Hace profundo el bajo
+hu: A 4-es csatorna hangereje, egy oktávval az impulzus alatt. Ettől mély a basszus
+sr: Jačina kanala 4, oktavu ispod impulsa. Ona čini bas dubokim
+pl: Głośność kanału 4, oktawę poniżej impulsu. To ona daje głębię basu
+cs: Hlasitost kanálu 4, oktávu pod pulzem. Dělá bas hlubokým
+
+en: {0} songs found
+de: {0} Songs gefunden
+fr: {0} morceaux trouvés
+it: {0} brani trovati
+es: {0} canciones encontradas
+hu: {0} dal található
+sr: Pronađeno pesama: {0}
+pl: Znalezione utwory: {0}
+cs: Nalezené skladby: {0}
+
+en: {0} songs in {1} groups
+de: {0} Songs in {1} Gruppen
+fr: {0} morceaux dans {1} groupes
+it: {0} brani in {1} gruppi
+es: {0} canciones en {1} grupos
+hu: {0} dal {1} csoportban
+sr: Pesme: {0}, grupe: {1}
+pl: Utwory: {0}, grupy: {1}
+cs: Skladby: {0}, skupiny: {1}
+
+en: Theme:
+de: Thema:
+fr: Thème :
+it: Tema:
+es: Tema:
+hu: Téma:
+sr: Tema:
+pl: Motyw:
+cs: Motiv:

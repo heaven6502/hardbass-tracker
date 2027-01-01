@@ -21,8 +21,9 @@ def used():
     for tag in ('td', 'p'): found |= {q.strip() for q in re.findall(rf'(?s)<{tag}(?: [^>]*)?>(.*?)</{tag}>', page) if word(q)}; page = re.sub(rf'(?s)<{tag}(?: [^>]*)?>.*?</{tag}>', '', page)
     found |= {q.strip() for q in re.findall(r'>([^<>]+)<', page) if word(q)}
     found |= {plain(q) for q in re.findall(r'\b_t\(' + STR, code)} | {plain(q) for m in re.findall(r'\b_t\([\w.]+(?:===\w+)?\?' + STR + ':' + STR, code) for q in m} | {plain(q) for q in re.findall(r"_t\(D\.sid\?[^)]*\)", code) for q in re.findall(STR, q)}
-    for name in ('SCHEMA', 'TABS', 'THEMES', 'CN', 'PK', 'TIPS'):
+    for name in ('SCHEMA', 'TABS', 'THEMES', 'CN', 'PK', 'TIPS', 'GROUPS'):
         m = re.search(rf'(?s)\b{name}=([\[{{].*?[\]}}])(?:;|,[A-Z]+=)', ui); found |= {q for q in re.findall(STR, m[1]) if re.match(r'[A-Z0-9]', q)}
+    found |= set(re.findall(r"\['([A-Z][^']*)', (?:\[|Array)", re.search(r'(?s)const FILTER_MOVES = (.*?);\n', rd('core.js'))[1]))
     found |= set(re.findall(STR, re.search(r"const ROLES = \{(.*?)\}", rd('mod.js'))[1])) | {'Play from start', 'Play from here', 'Loop this bar', 'Play all demo songs'} | set(re.findall(r'_t\("([^"]*)"', ui))
     for f in ('core.js', 'mod.js', 'rmt.js'):
         for call in re.findall(r"(?:errors\.push|notes\.push|Error)\((.*?)\)(?:;|,| \}|\})", re.sub(r'\$\{[^}]*\}', '${}', rd(f))):

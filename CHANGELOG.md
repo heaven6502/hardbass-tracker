@@ -2,6 +2,17 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.4.0006 (2027-01-01)
+
+- New: the [filter bass](MANUAL.md#filter-bass), a deep, growling bass that plays on under the kick. It uses POKEY channels 2+4, and the samples move to channel 1. Switch it on for a song with **Channels**, the first line of the Lead tab. It works in all exports, on PAL and NTSC.
+- New: a [window for the demo songs](MANUAL.md#demo-songs) with 11 groups and a search for title, style and speed. Listen to a song without closing the window, or play a whole group.
+- 12 new demo songs, 111 in all: six with the filter bass, five with big beat and breakbeat, and Fractured, made from the Amiga module by Azazel.
+- The theme menu has a label, and on phones the menus of the sounds use the full width.
+- Fixed: a saved file of the demo song "Red sun, best of three" could not be opened again.
+- The manual has new sections and new pictures.
+- For programmers: start the samples with `SAMPLE_TIMER_INTERRUPT` instead of 4 if your tune has the filter bass, see the [programming guide](programming/README.md#filter-bass). The player for several songs cannot play the filter bass. Players and exports of other songs work as before.
+- Songs with the filter bass need tracker 1.4 or newer.
+
 ## 1.3.0075 (2026-12-31)
 
 - New: [five compilations](programming/README.md#compilations) with 87 of the 99 demo songs, each a single file for 64 KB: trance and rave, games and Amiga, disco and pop, hard and guitar, film and world. With raster bars that follow the music, and shaded text lines. For PAL and NTSC.

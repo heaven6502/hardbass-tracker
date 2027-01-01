@@ -1,4 +1,4 @@
-* Ode an die Freude (Hardcore) - made by hardbass_tracker.html 1.3
+* Ode an die Freude (Hardcore) - made by hardbass_tracker.html 1.4
 MUSIC_BAR_COUNT                     = 80
 MUSIC_LOOP_BAR                      = 12
 MUSIC_FRAMES_PER_STEP               = 4

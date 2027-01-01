@@ -1,4 +1,4 @@
-* Night train along the coast (calm trance) - made by hardbass_tracker.html 1.3
+* Night train along the coast (calm trance) - made by hardbass_tracker.html 1.4
 MUSIC_BAR_COUNT                     = 52
 MUSIC_LOOP_BAR                      = 4
 MUSIC_FRAMES_PER_STEP               = 6

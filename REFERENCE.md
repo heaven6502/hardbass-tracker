@@ -10,7 +10,7 @@ Vibe coded by Heaven based on HARD's hard bass routine.
 
 Open `hardbass_tracker.html` in a browser. There is nothing to install. The other files are only needed to change the tracker.
 
-Version 1.3. The version, with a build number (`1.3.0001`), is shown under the name.
+Version 1.4. The version, with a build number (`1.4.0001`), is shown under the name.
 
 **Part 1, using it:** [Quick start](#quick-start) · [Channels](#channels) · [Window](#window) · [Keyboard shortcuts](#keyboard-shortcuts) · [Kick and bass](#kick-and-bass) · [Lead](#lead) · [Drums and tones](#drums-and-tones) · [Roots and chords](#roots-and-chords) · [Files](#files) · [Export](#export) · [Import MOD, XM and RMT](#import-mod-xm-and-rmt-experimental) · [Limits](#limits) · [Demo songs](#demo-songs)
 
@@ -22,7 +22,7 @@ Version 1.3. The version, with a build number (`1.3.0001`), is shown under the n
 
 ## Quick start
 
-1. On the first start the demo song Breadbin heroes is open, ready to play. Choose another one under **Open demo songs**, or click **New song**.
+1. On the first start the demo song Breadbin heroes is open, ready to play. Choose another one under **Demo songs**, or click **New song**.
 2. Click **Play from start**, or press Space to play from the cursor. **Play all demo songs** plays them all in a row and starts over.
 3. Click a step in the pattern and play notes with the keyboard or the piano.
 4. Write **Title** and **Author** above the song list.
@@ -40,7 +40,17 @@ The browser remembers the current song. Save a file anyway: clearing the browser
 | Lead | 1+2 joined | one voice, 16 bit pitch, so every note is in tune |
 | Drums | 3 | noise (hats, clap), or since 1.3 a tone with 8 bit pitch |
 
-Why there is no fourth voice: the lead needs two channels for exact pitches, and channel 4 is both the loudspeaker of the samples and their timer.
+**Filter bass**, since 1.4, a switch for the whole song (**Channels** in the Lead tab):
+
+| Column | POKEY channel | What it plays |
+|---|---|---|
+| Kick and bass | 1 | the same samples |
+| Lead | 2+4 | channel 4 is a square. Every tick of its timer also sets the high pass filter of channel 2, so channel 2 is a pulse one octave higher. The two are 0 to 4 steps apart, and the distance changes in every frame: that moves the width of the pulse |
+| Drums | 3 | the same noises and tones |
+
+Channels 1, 2 and 4 use the 15.6 kHz clock, so the bass has 8 bit pitch: within 8 cents for deep notes, coarse for high ones. Formula: 1,773,447 / 228 / (AUDF4 + 1) Hz on PAL.
+
+Why there is no fourth voice: in a song with a normal lead, the lead needs two channels for exact pitches, and channel 4 is both the loudspeaker of the samples and their timer.
 
 **Vol** under each channel is its master volume, 0 to 15. Every volume in the song is multiplied by it / 15, so nothing gets louder than this value. A new song has 15, 10, 15. It is part of the song, works in all exports and costs no time on the Atari. **Mute** only works in the tracker.
 
@@ -54,7 +64,7 @@ On phones and other touch screens the volumes and **Mute** stand in their own bl
 - **Speed**: frames for each step, 2 to 12. A smaller number is faster. BPM = 748 / speed, shown behind it.
 - **Play all demo songs**: every demo song once, then from the beginning again, also in a background tab. **Next song** skips one. Stop and Undo bring back your own song; a demo song that you changed meanwhile is in Undo too.
 - **Time**: position / length. The file name is next to it.
-- **Colours**, left of Undo: Tracksuit blue, Concrete, 800XL brown, Green screen, Workbench grey, Daylight, High contrast. The choice is kept in the browser, not in the song.
+- **Theme:**, left of the language: Tracksuit blue, Concrete, 800XL brown, Green screen, Workbench grey, Daylight, High contrast. The choice is kept in the browser, not in the song.
 - **Tooltips:** hold the mouse over a button or a setting, and a short text explains it, in the language of the page.
 - **Language**, next to the colours: EN, DE, FR, IT, ES, HU, SR (Serbian in Latin script), PL, CS (Czech). Buttons, tips, messages and the help window change at once; song, undo and playing stay as they are. The page starts in English and keeps the choice in the browser. Names of songs, sounds and instruments, note names, exported sources and the manual are always English.
 - **Memory**, at the bottom: player, song and samples.
@@ -205,6 +215,7 @@ Songs are saved as `.json.hbs` (hard bass song). It is a text file in JSON. It b
 
 - `tracker` is the version that saved the file, `format` the version of the data, `saved` the time in UTC.
 - The header is information only. The tracker reads the song from the fields behind it and writes a new header with every save.
+- Songs with the filter bass have the format `hardbass-6`. Trackers before 1.4 do not open them and say so.
 - Files from version 1.0 and before, with the ending `.json` and without a header, can still be opened.
 - If a file needs a newer tracker, the tracker says so and keeps the current song.
 
@@ -412,6 +423,18 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | Harbour of glass (calm trance) | 125 | the same sounds, a narrow SID lead like a reed; an own tune |
 | Lighthouse at four (calm trance) | 125 | the same sounds, a SID lead that breathes slowly, bass in 16ths in two parts; an own tune |
 | Slow satellites (calm trance) | 125 | the same sounds, a SID lead and a second one chopped into eighths; an own tune |
+| Bass bin demolition (big beat) | 107 | a distorted bass guitar with the kick in it is the tune; broken beat with quiet ghost snares, siren, organ, scratches, "Yeah" (222 frames of samples); an own tune |
+| Fuse box (breakbeat punk) | 150 | power chords with the kick in them, a snarling SID lead, an alarm, "Hey" (167 frames of samples); an own tune |
+| Field behind the motorway (breakbeat) | 150 | hoover, piano, a squeaky voice, "Ah" as a stab; an own tune |
+| Something in the drains (dark breaks) | 125 | growling bass on a scale with a flat second, water drops, a slow breath (155 frames of samples); an own tune |
+| Four crates of records (big beat) | 107 | slapped bass, brass, electric piano, scratches, "Oh" and "Yeah" (166 frames of samples); an own tune |
+| Humming transformer (filter bass) | 125 | the growling bass of the first test, chord stabs, "Hey", a plucked tune on channel 3; an own tune |
+| Lift to the cellar (filter hardbass) | 150 | a donk on the off beat and the filter bass under it, "Hey" and "Oh"; an own tune |
+| Magnet tunnel (filter psytrance) | 150 | kick and three short basses after it, 16 frames of samples; an own tune |
+| Loose floorboards (filter breakbeat) | 125 | a broken beat with ghost snares and scratches, "Yeah"; an own tune |
+| Solder and chrome (filter electro) | 125 | octaves with a fast sweep, chords as samples; an own tune |
+| Night shift, forty dials (filter bass) | 93 | slow, the pulse sweeps all the time; an own tune |
+| Fractured (Amiga module) | 150 | made from the MOD by Azazel: SID lead, the sung voice as a melody, arpeggio stabs, chords under the bass; without the telephone intro |
 | Hardbass | 150 | the first song of the tracker |
 | Gated trance | 125 | chopped pads |
 | Calm trance | 125 | long pads |
@@ -433,7 +456,7 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
-| `songs.js`, `songs.json` | 95 of the 99 demo songs: text patterns, and the result |
+| `songs.js`, `songs.json` | 107 of the 111 demo songs: text patterns, and the result. Fractured comes from `modules/`. A new song also needs a place in `GROUPS` in `ui.template`; `build.py` checks it |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
 | `languages.txt` | all texts of the page in English, German, French, Italian, Spanish, Hungarian, Serbian, Polish and Czech |
@@ -627,12 +650,15 @@ Compared were the values for POKEY and the 39 sample bytes in every frame, Atari
 | `five_songs.xex` in Altirra, PAL and NTSC, all ways to change the song | 160 after each |
 | The 87 songs of the five compilations, unpacked by the finished programs, in the simulator | full length |
 | The five compilations in Altirra, PAL and NTSC, all 87 songs | 100 after each change |
+| The six filter bass songs as `.asm` in Altirra, PAL and NTSC, with the values of channels 2 and 4 | full length and into the loop, every 7th frame, 644 to 935 each |
+| Two of them as `.xex`, and one without tones, PAL | the same, 644 to 708 each |
 
 Also checked:
 
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones gave the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs), until the player got its new zero page in 1.3.0072. The program without the SID pulse is the same as before the SID pulse was added.
-- All 99 songs assemble as `.asm`.
+- 1.4 gives the same `.xex`, the same tune and the same calculated sound as 1.3.0078 for the 105 songs from before (the first 9,000 frames at most). The four players without the filter bass are the same, byte for byte.
+- All 99 songs of 1.3.0075 assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.
 - Saving and opening gives the same song again (22 songs, version 1.1).
@@ -645,6 +671,7 @@ Changes of each release: [changelog](CHANGELOG.md).
 
 | Version | Date | New |
 |---|---|---|
+| 1.4 | 2027-01-01 | filter bass on channels 2+4 with six songs, five breakbeat songs, Fractured, a window for the demo songs with groups and search |
 | 1.3 | 2026-12-29 | tones and notes on channel 3, demo song Arcade rumble. From 1.3.0001 on with a build number; Moon base disco has a SID pulse lead, colour themes, 16 game songs, four Amiga style songs, five trance songs, five songs in the style of the eighties, five eurodance songs, five house and five Latin songs, two songs each for metal, funk and orient, five heroic Amiga style songs, four songs in the manner of karate and fighting games, eight of film music, five calm trance songs, player with only 8 bytes of zero page, NTSC, programming guide, MOD, XM and RMT import (experimental), voice samples, guitars, Play all demo songs, Clear song, manual, long names in the exported sources, page in nine languages; include files are called `hardbass_*.inc` |
 | 1.2 | 2026-12-29 | title and author in the main window |
 | 1.1 | 2026-12-29 | song files `.json.hbs` with a header |

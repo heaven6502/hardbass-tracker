@@ -1,4 +1,4 @@
-* Breadbin heroes (SID) - made by hardbass_tracker.html 1.3
+* Breadbin heroes (SID) - made by hardbass_tracker.html 1.4
 MUSIC_BAR_COUNT                     = 44
 MUSIC_LOOP_BAR                      = 4
 MUSIC_FRAMES_PER_STEP               = 6

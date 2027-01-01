@@ -6,6 +6,8 @@ WITH_CHANNEL_3_TONES                = 0                    ; 1 = with tones on c
 *  Channels 1+2 joined, 16 bit = lead: instruments with volume curve, waveform, arpeggio, glide, vibrato. Channel 3 = noise
 *  WITH_SID_PULSE = 1 before this file: with the SID pulse (a second timer interrupt for every half wave of the lead). 0 = without, no byte more
 *  WITH_CHANNEL_3_TONES = 1 before this file: channel 3 also plays tones, with the 15.6 kHz clock. 0 = noise only, no byte more
+*  WITH_FILTER_BASS = 1 before this file: the lead is a bass on channels 2+4, and the samples are on channel 1. Not together with the SID pulse. 0 = without, no byte more
+*    Channel 4 = square; every tick of its timer also sets channel 2 back (high pass filter), so channel 2 is a pulse one octave higher. Its width moves because the two are 0-2 steps apart
 *  This player is for one tune. Several songs with one player in memory: programming/shared_player, with the example programming/five_songs
 *  music_initialize once; then in every vertical blank first music_output_frame, cli, and later music_calculate_frame
 *  PAL and NTSC: music_initialize finds out which one it is. PAL: a frame of the music is a frame of the screen
@@ -17,6 +19,19 @@ AUDCTL                              = $D208
 STIMER                              = $D209
 SKCTL                               = $D20F
 SAMPLE_TIMER_START_VCOUNT           = 126                   ; line / 2 where timer 4 starts
+        .ifndef WITH_FILTER_BASS
+WITH_FILTER_BASS                    = 0
+        .endif
+        .if WITH_FILTER_BASS
+        ert WITH_SID_PULSE                                  ; both need the same channels
+SAMPLE_OUTPUT                       = $D201                 ; AUDC1
+SAMPLE_TIMER_PITCH                  = $D200                 ; AUDF1
+SAMPLE_TIMER_INTERRUPT              = 1                     ; the value for IRQEN that starts the samples
+        .else
+SAMPLE_OUTPUT                       = $D207                 ; AUDC4
+SAMPLE_TIMER_PITCH                  = $D206                 ; AUDF4
+SAMPLE_TIMER_INTERRUPT              = 4
+        .endif
 * ---- short names from versions before 1.3.0042, so that programs written for them still assemble
 MBARS                               = MUSIC_BAR_COUNT
 MLOOP                               = MUSIC_LOOP_BAR
@@ -43,13 +58,13 @@ sample_interrupt
         pha                                                 ; every 8 scanlines, 46 cycles
 sample_address                      = *+1                   ; word inside of the code: address of the next sample
         lda $FFFF                                           ; it changes all the time
-        sta AUDC4                                           ; volume only: the value goes straight to the loudspeaker
+        sta SAMPLE_OUTPUT                                   ; volume only: the value goes straight to the loudspeaker
         inc sample_address                                  ; the 39 samples of a frame never cross a page
-timer_4_confirm_value_1             = *+1                   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
+timer_4_confirm_value_1             = *+1                   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6. Filter bass: timer 1, 0, 1
         lda #0                                              ; confirm the interrupt
         sta IRQEN
 timer_4_confirm_value_2             = *+1
-        lda #4
+        lda #SAMPLE_TIMER_INTERRUPT
         sta IRQEN
 end_of_sample_interrupt
         pla                                                 ; NTSC: music_initialize writes dec samples_until_next_tick over these three bytes
@@ -101,6 +116,11 @@ lead_pitch_index                    .byte 0                 ; place in the pitch
 volume_curve_position               .byte 0                 ; place in the volume curve
 noise_table_position                .byte 0                 ; place in the noise table
 pokey_values_next_frame             .byte 0,0,0,0,0,0       ; 6 values for AUDF1..AUDC3 in the next frame
+        .if WITH_FILTER_BASS
+                                    .byte 0,0               ; and AUDF4, AUDC4
+filter_movement_position            .byte 0                 ; place in the movement of the width, 0-15
+previous_pulse_volume               .byte 0                 ; the square is one frame behind the pulse
+        .endif
 next_sample_address_low             .byte 0                 ; samples of the next frame
 next_sample_address_high            .byte 0
 music_is_on                         .byte 0                 ; 1 = music on
@@ -202,10 +222,14 @@ clear_pokey_loop
         bpl clear_pokey_loop
         lda #3
         sta SKCTL
+        .if WITH_FILTER_BASS
+        lda #$23                                            ; 3 with 1.77 MHz, the others with 15.6 kHz = one step per scanline, 2 filtered by 4
+        .else
         lda #$71                                            ; 1 and 3 with 1.77 MHz, 1+2 joined, 4 with 15.6 kHz = one step per scanline
+        .endif
         sta AUDCTL
-        lda #7                                              ; timer 4: 8 scanlines
-        sta AUDF1+6
+        lda #7                                              ; timer 4 (filter bass: 1): 8 scanlines
+        sta SAMPLE_TIMER_PITCH
 wait_for_last_lines_loop
         lda VCOUNT                                          ; PAL or NTSC? VCOUNT goes up to 155 with PAL, only to 130 with NTSC
         cmp #120
@@ -251,7 +275,11 @@ music_output_frame
         .if WITH_CHANNEL_3_TONES
         lda pokey_values_next_frame+5                       ; tone = slow clock for channel 3, noise = fast clock
         and #$20
+        .if WITH_FILTER_BASS
+        eor #$23
+        .else
         eor #$71
+        .endif
         sta AUDCTL
         .endif
         lda next_sample_address_low
@@ -298,12 +326,22 @@ output_without_pulse
         sta timer_4_confirm_value_2
         sta IRQEN
         .endif
+        .if WITH_FILTER_BASS
+        ldx #7                                              ; channel 1 belongs to the samples
+output_all_channels_loop
+        lda pokey_values_next_frame,x
+        sta AUDF1,x
+        dex
+        cpx #1
+        bne output_all_channels_loop
+        .else
         ldx #5
 output_all_channels_loop
         lda pokey_values_next_frame,x
         sta AUDF1,x
         dex
         bpl output_all_channels_loop
+        .endif
         rts
 
 * ---- and then calculate the next frame
@@ -323,6 +361,9 @@ option_key_is_handled
         bne count_step_frames
         sta pokey_values_next_frame+3                       ; off
         sta pokey_values_next_frame+5
+        .if WITH_FILTER_BASS
+        sta pokey_values_next_frame+7
+        .endif
         .if WITH_SID_PULSE
         lda #$FF
         sta next_half_waves+1
@@ -388,6 +429,9 @@ read_lead_event
         .if WITH_SID_PULSE
         sty pulse_movement_position
         .endif
+        .if WITH_FILTER_BASS
+        sty filter_movement_position
+        .endif
         lda lead_event_note-1,x
         sta lead_pitch_index
         ldy lead_event_instrument-1,x
@@ -443,6 +487,10 @@ hold_volume
         dey
         lda (volume_curve_pointer),y
 store_lead_volume
+        .if WITH_FILTER_BASS
+        ldx pokey_values_next_frame+3
+        stx previous_pulse_volume
+        .endif
         sta pokey_values_next_frame+3
         ldy lead_instrument
         ldx lead_pitch_index
@@ -587,6 +635,52 @@ store_first_half_wave
         sbc next_half_waves+1
         sta next_half_waves+3
 pulse_is_calculated
+        .endif
+        .if WITH_FILTER_BASS
+        ldy lead_instrument
+        lda instrument_filter_settings,y                    ; square: 0 = off, 1 = half, 2 = full volume; 16 * movement; 128 = click
+        and #$70
+        ora filter_movement_position
+        tax
+        lda pokey_values_next_frame                         ; both channels: the pitch + a small distance
+        clc
+        adc filter_square_distance,x
+        sta pokey_values_next_frame+6
+        lda pokey_values_next_frame
+        clc
+        adc filter_pulse_distance,x
+        sta pokey_values_next_frame+2
+        lda filter_movement_position
+        bne take_previous_volume
+        lda instrument_filter_settings,y                    ; first frame of a note
+        bpl take_volume_of_this_frame
+        lda pokey_values_next_frame+3
+        beq store_square_volume
+        lda #0                                              ; click: one frame of noise, as high as possible
+        sta pokey_values_next_frame+6
+        lda #$83
+        bne store_square_volume                             ; always
+take_volume_of_this_frame
+        lda pokey_values_next_frame+3
+        sta previous_pulse_volume
+take_previous_volume
+        lda instrument_filter_settings,y
+        and #3
+        beq store_square_volume                             ; no square
+        lsr @
+        lda previous_pulse_volume
+        bcc store_square_volume                             ; full
+        and #15
+        lsr @
+        ora #$A0
+store_square_volume
+        sta pokey_values_next_frame+7
+        ldx filter_movement_position                        ; 0-15, and then 8-15 again and again
+        inx
+        cpx #16
+        bcc *+4
+        ldx #8
+        stx filter_movement_position
         .endif
         inc note_frame_counter
         lda note_frame_counter

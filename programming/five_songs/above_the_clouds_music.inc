@@ -1,4 +1,4 @@
-* Above the clouds (dream trance) - made by hardbass_tracker.html 1.3
+* Above the clouds (dream trance) - made by hardbass_tracker.html 1.4
 MUSIC_BAR_COUNT                     = 48
 MUSIC_LOOP_BAR                      = 8
 MUSIC_FRAMES_PER_STEP               = 6

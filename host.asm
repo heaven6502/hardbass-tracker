@@ -41,8 +41,12 @@ instrument_vibrato_table            = $37C0
 instrument_release_position         = $2E00
 instrument_pulse_movement           = $2E30
 pulse_width_table                   = $2F00
+instrument_filter_settings          = $2E30                 ; only with the filter bass: then there is no SID pulse
+filter_pulse_distance               = $2F00
+filter_square_distance              = $2F80
 WITH_SID_PULSE                      = 0
 WITH_CHANNEL_3_TONES                = 0
+WITH_FILTER_BASS                    = 0
         .if WITH_CHANNEL_3_TONES
 channel_3_event_start               = $2E60                 ; more of them: one for each pair of drum and note
         .else
@@ -171,7 +175,7 @@ show_number_of_lines_is_done
         dex
         bne *-1
         sta STIMER
-        lda #4
+        lda #SAMPLE_TIMER_INTERRUPT
         sta IRQEN
         cli
         lda VCOUNT
@@ -410,7 +414,7 @@ write_tens_and_ones
 
 * red for 46 cycles, as long as the interrupt of the player takes without the colours
 colored_sample_interrupt
-        sta AUDC4
+        sta SAMPLE_OUTPUT
         lda #INTERRUPT_COLOR
         sta COLBK
         sta COLPF2
@@ -422,7 +426,7 @@ colored_sample_interrupt
         .else
         lda #0
         sta IRQEN
-        lda #4
+        lda #SAMPLE_TIMER_INTERRUPT
         .endif
         sta IRQEN
         jsr wait_17_cycles                                  ; 17 cycles

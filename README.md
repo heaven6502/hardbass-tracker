@@ -15,9 +15,9 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 | | |
 |---|---|
 | **Kick and bass** | 4 bit samples, calculated from your settings: kicks, filtered basses, pads, distorted guitars, voices, or your own WAV |
-| **Lead** | one voice with exact 16 bit pitch: arpeggios, chords, glide, vibrato, ADSR, and a pulse sound like the C64's SID |
+| **Lead** | one voice with exact 16 bit pitch: arpeggios, chords, glide, vibrato, ADSR, and a pulse sound like the C64's SID. Or a deep [filter bass](MANUAL.md#filter-bass) that plays on under the kick |
 | **Drums** | hats, claps and toms, or a second melody |
-| **Demo songs** | 99, from hard trance to metal, Latin, karate games and film music |
+| **Demo songs** | 111 in 11 groups with a search, from hard trance to metal, Latin, karate games and film music |
 | **Export** | `.xex` for the Atari, `.asm` for MADS, two include files for your own program, `.wav` |
 | **Import** | Amiga `.mod`, FastTracker `.xm` and RMT songs (experimental: an arrangement, not a copy) |
 | **Page** | nine languages, [seven colour themes](#colour-themes), tooltips, also for phones and tablets |
@@ -28,7 +28,7 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 |---|---|
 | **800XL brown**<br>![The tracker in the theme 800XL brown](img/theme_xl.png) | **Green screen**<br>![The tracker in the theme Green screen](img/theme_green.png) |
 | **Workbench grey**<br>![The tracker in the theme Workbench grey](img/theme_workbench.png) | **Daylight**<br>![The tracker in the theme Daylight](img/theme_daylight.png) |
-| **High contrast**<br>![The tracker in the theme High contrast](img/theme_contrast.png) | Choose a theme in the menu left of the language. The browser remembers it. |
+| **High contrast**<br>![The tracker in the theme High contrast](img/theme_contrast.png) | Choose it in the menu **Theme:**. The browser remembers it. |
 
 ## On the Atari
 

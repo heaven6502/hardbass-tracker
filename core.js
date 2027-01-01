@@ -1,6 +1,6 @@
 /* Hardbass core: sounds -> samples, song -> numbers, the player routine, POKEY, exports.
    Player.frame() does what music_calculate_frame in player.inc does, frame by frame. */
-const VERSION = '1.3';   // build.py adds the build number: 1.3.0001; shown in the tracker and written into the exported source files
+const VERSION = '1.4';   // build.py adds the build number: 1.4.0001; shown in the tracker and written into the exported source files
 const CLK = 1773447, FCYC = 312 * 114, RATE = CLK / 912, FRAME = 39, OVER = 16;
 const NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const nname = m => NN[m % 12] + (Math.floor(m / 12) - 1);
@@ -121,7 +121,7 @@ function adsrParts({ a, d, s, r, v }) {
 const adsrCurve = q => { const { up, h, rel } = adsrParts(q); return h ? [...up, ...new Array(24).fill(h), ...rel.slice(q.v - h)] : up; };   // what the page shows
 const VOL = [15, 10, 15];   // master volumes of a song that has none: bass, lead, drums
 function migrate(s) {
-  if (s && /^hardbass-[345]$/.test(s.format)) s = { ...s, format: 'hardbass-2' };   // 3 = 2 with tones or note off on channel 3, so that trackers before 1.3 do not open it; 4 = with samples, for trackers before 1.3.0030; 5 = with guitars, before 1.3.0033
+  if (s && /^hardbass-[3456]$/.test(s.format)) s = { ...s, format: 'hardbass-2' };   // 3 = 2 with tones or note off on channel 3, so that trackers before 1.3 do not open it; 4 = with samples, for trackers before 1.3.0030; 5 = with guitars, before 1.3.0033; 6 = with the filter bass, before 1.4
   if (s && s.format === 'hardbass-2' && s.vol === undefined) return { ...s, vol: VOL.slice() };
   if (!s || s.format !== 'hardbass-1' || !s.env) return s; const e = s.env, { env, ...o } = s;
   return { vol: VOL.slice(), ...o, format: 'hardbass-2', inst: [INST('Plucked', e.pluck), INST('Echo', e.echo), INST('Long', e.long, { vib: 100 }), INST('Chord', e.chord, { mode: 'chord' }), ...LIBRARY()] };
@@ -136,6 +136,12 @@ const WAVE = { pure: 0xA0, buzz: 0xC0, noise: 0x80, sid: 0xA0 };
 /* SID pulse: width in percent moves between from and to and back; speed = steps of 1/256 of the way in a frame. 64 values: 0 = 50 percent */
 const SIDP = { from: [5, 50], to: [5, 50], speed: [0, 31] }, widths = q => Array.from({ length: 64 }, (_, i) => clamp(rnd(256 * (1 - (q.from + (q.to - q.from) * (i < 32 ? i : 64 - i) / 32) / 50)), 0, 240));
 
+/* filter bass (S.filter): the lead pattern plays channels 2+4, both with the 15.6 kHz clock. 4 is a square, its timer sets channel 2 back: a pulse one octave higher. The samples go to channel 1.
+   movement: distance of both from the pitch in every frame, 16 frames, the last 8 again and again. Different distances = the width of the pulse moves. square: 0 off, 1 half, 2 full. click: a frame of noise at the start */
+const FILTER_MOVES = [['Growl', [1, 1, 0, 0, -1, -1, -1, -1, 0, 1, 1, 0, 0, -1, -1, 0], [0, -1, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, -1, -1]], ['Deep growl', [2, 2, 0, 0, -2, -2, -1, -1, 0, 2, 2, 0, 0, -2, -2, 0], [0, -2, -2, -1, 0, 0, 1, 1, 0, 0, 2, 2, 0, 0, -2, -2]],
+  ['Slow sweep', [0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0], Array(16).fill(0)], ['Sweep', [0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1, 0], [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]], ['Fast sweep', Array(16).fill(-1), Array(16).fill(0)], ['Still', Array(16).fill(0), Array(16).fill(0)]];
+const FILTER = { move: 0, square: 2, click: true }, filterF = m => clamp(rnd(CLK / 228 / hz(m)) - 1, 7, 248);
+
 /* ---- song -> numbers. Cells: bass 0 | 'x' | [sound, note or 0 = root]; lead 0 | 'x' | [instrument, note or chord]; drum 0 | number ---- */
 const clamp = (v, a, b) => max(a, min(b, v)), cut = a => { const i = a.indexOf(0); return i < 0 ? a.slice() : a.slice(0, i); };
 /* master volume of a channel (0 bass, 1 lead, 2 drums), 0-15: every volume is multiplied by it / 15. So nothing gets louder than it, and what sounds stays at least 1 */
@@ -146,10 +152,10 @@ const drumNo = c => Array.isArray(c) ? c[0] : c;
 const TONES = { Tom: { data: [[33, 12], [37, 11], [42, 10], [48, 8], [55, 7], [63, 5], [72, 4], [82, 2]], tone: { note: false, click: 1, hold: false } }, Zap: { data: [[4, 11], [6, 10], [9, 9], [14, 8], [21, 6], [32, 4], [48, 2]], tone: { note: false, click: 0, hold: false } },
   Laser: { data: [[5, 9], [6, 9], [7, 8], [9, 8], [11, 8], [14, 7], [17, 7], [21, 6], [26, 6], [32, 5], [40, 4], [50, 3], [62, 2]], tone: { note: false, click: 0, hold: false } }, Cowbell: { data: [[9, 6], [9, 9], [14, 7], [14, 4], [14, 2], [14, 1]], tone: { note: false, click: 1, hold: false } },
   'Plucked tone': { data: [11, 9, 8, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1].map(v => [94, v]), tone: { note: true, click: 0, hold: false } }, 'Held tone': { data: [6, 8, 8, 7, 7, 7, 6].map(v => [94, v]), tone: { note: true, click: 0, hold: true } } };
-const usesSample = S => S.sounds.some(p => p.type === 'sample'), formatOf = S => S.sounds.some(p => p.type === 'guitar') ? 'hardbass-5' : usesSample(S) ? 'hardbass-4' : usesTone(S) ? 'hardbass-3' : 'hardbass-2';
+const usesSample = S => S.sounds.some(p => p.type === 'sample'), formatOf = S => S.filter ? 'hardbass-6' : S.sounds.some(p => p.type === 'guitar') ? 'hardbass-5' : usesSample(S) ? 'hardbass-4' : usesTone(S) ? 'hardbass-3' : 'hardbass-2';
 const usesTone = S => S.drums.some(d => d.tone) || S.drum.some(p => p.includes('x'));
 function compile(S) {
-  const errors = [], step = S.step, sil = new Uint8Array(FRAME).fill(0x18), chunks = [sil], first = [0, 0], length = [1, 1], ids = new Map(), pats = [], pid = new Map(), used = {};
+  const filt = !!S.filter, ifb = [0], moves = [], errors = [], step = S.step, sil = new Uint8Array(FRAME).fill(0x18), chunks = [sil], first = [0, 0], length = [1, 1], ids = new Map(), pats = [], pid = new Map(), used = {};
   const add = v => { const k = v.join(); if (!pid.has(k)) { pid.set(k, pats.length); pats.push(v); } return pid.get(k); };
   const bcell = (c, h) => {
     if (!c) return 0; if (c === 'x') return 1; const p = S.sounds[c[0]]; if (!p) return 0; const m = c[1] || h.bass, kick = fixed(p), key = [c[0], kick ? 0 : m, !kick && p.pad && p.pad !== 'off' ? h.pad.join('/') : ''].join();
@@ -160,18 +166,19 @@ function compile(S) {
     }
     return ids.get(key);
   };
-  const nval = [], nix = new Map(), note = (m, w) => { const n = pitch(clamp(m, 24, 107), w); if (!nix.has(n)) { nix.set(n, nval.length); nval.push(n); } return nix.get(n); };
+  const nval = [], nix = new Map(), note = (m, w) => { const n = filt ? filterF(m) : pitch(clamp(m, 24, 107), w); if (!nix.has(n)) { nix.set(n, nval.length); nval.push(n); } return nix.get(n); };
   const chords = [], cix = new Map(), quad = a => { const k = a.join(); if (!cix.has(k)) { cix.set(k, chords.length); chords.push(...a); } return cix.get(k); };
   const envs = [[0]], eix = new Map([['0', 0]]), ienv = [0], ifl = [0], ivd = [255], ivo = [0], irel = [0], ipw = [0], pwt = [], pix = new Map(), vib = [], vix = new Map(), iid = new Map(), evn = [], evi = [], evs = new Map();
   const instr = i => {
     if (!iid.has(i)) {
-      const p = S.inst[i], lv = a => cut(a.map(v => scale(v, master(S, 1)))).map(v => WAVE[p.wave] | v), buzz = p.wave === 'buzz'; let e = [...lv(cut(p.env)), 0], off = 0;
+      const p = filt ? { ...S.inst[i], wave: 'pure', click: 0 } : S.inst[i], lv = a => cut(a.map(v => scale(v, master(S, 1)))).map(v => WAVE[p.wave] | v), buzz = p.wave === 'buzz'; let e = [...lv(cut(p.env)), 0], off = 0;
       if (p.adsr && master(S, 1)) { const { up, h, rel } = adsrParts(p.adsr), u = lv(up); e = h ? [...u, WAVE[p.wave] | scale(h, master(S, 1)), 1] : [...u, 0]; off = e.length; e.push(...lv(rel), 0); }
       else off = e.length - 1; for (let j = 0; j < (p.click || 0) && e[j] > 1; j++) e[j] = 0x80 | e[j] & 15;
       let pw = 0; if (p.wave === 'sid') { const q = widths(p.sid), w = q.join(); if (!pix.has(w)) { pix.set(w, pwt.length / 64); pwt.push(...q); } pw = 0x20 | p.sid.speed | (pix.get(w) & 3) << 6; } ipw.push(pw);
       const k = e.join(); if (!eix.has(k)) { eix.set(k, envs.length); envs.push(e); }
-      let o = 0; if (p.vib && !buzz) { const t = S.vib.map((_, j) => clamp(rnd(S.vib[(j - p.delay) & 15] * p.vib / 100), -127, 127)), q = t.join(); if (!vix.has(q)) { vix.set(q, vib.length); vib.push(...t); } o = vix.get(q); }
+      let o = 0; if (p.vib && !buzz) { const t = S.vib.map((_, j) => clamp(rnd(S.vib[(j - p.delay) & 15] * p.vib / (filt ? 1600 : 100)), filt ? -4 : -127, filt ? 4 : 127)), q = t.join(); if (!vix.has(q)) { vix.set(q, vib.length); vib.push(...t); } o = vix.get(q); }
       iid.set(i, ienv.length); ienv.push(eix.get(k)); ifl.push(p.mode !== 'note' ? 0x80 | (p.slow ? 1 : 0) : buzz ? 0 : p.glide); ivd.push(p.vib && !buzz ? p.delay : 255); ivo.push(o); irel.push(off);
+      if (filt) { const f = { ...FILTER, ...p.filter }; if (!moves.includes(f.move)) moves.push(f.move); ifb.push(f.square | moves.indexOf(f.move) << 4 | (f.click ? 128 : 0)); }
     } return iid.get(i);
   };
   const lcell = c => {
@@ -199,14 +206,14 @@ function compile(S) {
   if (el > 4096) errors.push(`The volume curves take ${el} frames, 4096 are possible.`);
   if (nst.length > (tone ? 80 : 16)) errors.push(`Channel 3 uses ${dev.length} different pairs of sound and note, ${79 - S.drums.length} are possible.`);
   if (noise.length > 256) errors.push('The drums are too long: 256 frames in all are possible.');
-  return { step, loop: min(S.loop || 0, S.order.length - 1), chunks, first, length, pats, order, noise, nst, nval, chords, envs, eat, envd: envs.flat(), ienv, ifl, ivd, ivo, irel, ipw, pwt, sid: pwt.length > 0, ndn, tone, vib, evn, evi, errors, used };
+  return { step, loop: min(S.loop || 0, S.order.length - 1), chunks, first, length, pats, order, noise, nst, nval, chords, envs, eat, envd: envs.flat(), ienv, ifl, ivd, ivo, irel, ipw, pwt, sid: !filt && pwt.length > 0, ndn, tone, vib, evn, evi, errors, used, filt, ifb, fpd: moves.flatMap(i => FILTER_MOVES[i][1]), fsd: moves.flatMap(i => FILTER_MOVES[i][2]) };
 }
 
 /* ---- the player routine ---- */
 class Player {
-  constructor(D, bar = 0, only = false) { this.next = this.D = D; this.only = only; this.cnt = 1; this.step = 15; this.bar = bar - 1; this.start = bar; this.left = 0; this.ch = 0; this.note = 0; this.ins = 0; this.env = D.envs[0]; this.le = 0; this.vt = 0; this.cur = 0; this.v = 0; this.pw = 0; this.dn = 0; this.ni = D.noise.length - 1; this.B = this.L = this.N = D; }
+  constructor(D, bar = 0, only = false) { this.next = this.D = D; this.only = only; this.cnt = 1; this.step = 15; this.bar = bar - 1; this.start = bar; this.left = 0; this.ch = 0; this.note = 0; this.ins = 0; this.env = D.envs[0]; this.le = 0; this.vt = 0; this.cur = 0; this.v = 0; this.pw = 0; this.dn = 0; this.ni = D.noise.length - 1; this.fm = this.sq = 0; this.B = this.L = this.N = D; }
   bass(b) { this.B = this.D; this.ch = this.D.first[b]; this.left = this.D.length[b]; }
-  lead(l) { const D = this.D; if (l === 1) { let y = this.L.irel[this.ins]; while (this.env[y] > this.v) y++; this.le = y; return; } this.le = 0; this.L = D; this.vt = this.pw = 0; this.note = D.evn[l - 2]; this.ins = D.evi[l - 2]; this.env = D.envs[D.ienv[this.ins]]; }
+  lead(l) { const D = this.D; if (l === 1) { let y = this.L.irel[this.ins]; while (this.env[y] > this.v) y++; this.le = y; return; } this.le = 0; this.L = D; this.vt = this.pw = this.fm = 0; this.note = D.evn[l - 2]; this.ins = D.evi[l - 2]; this.env = D.envs[D.ienv[this.ins]]; }
   drum(d) { this.N = this.D; this.ni = this.D.nst[d]; this.dn = this.D.ndn[d]; }
   frame(seq = true) {
     if (seq && --this.cnt <= 0) {
@@ -216,16 +223,21 @@ class Player {
       if (b) this.bass(b); if (l) this.lead(l); if (d) this.drum(d);
     }
     let c = this.B.chunks[0]; if (this.left) { c = this.B.chunks[this.ch++]; this.left--; }
-    const L = this.L, w = this.env[this.le], v = this.v = w === 1 ? this.env[this.le - 1] : w; if (w > 1) this.le++;
+    const L = this.L, w = this.env[this.le], was = this.v, v = this.v = w === 1 ? this.env[this.le - 1] : w; if (w > 1) this.le++;
     const fl = L.ifl[this.ins]; let q = this.note, g = 0;
     if (fl & 0x80) q = L.chords[q | (fl & 1 ? this.vt >> 1 : this.vt) & 3];
     else if (fl) { g = (L.nval[q] - this.cur) >> fl; this.cur += g; }
     if (!g) this.cur = L.nval[q];
     const n = this.cur + (this.vt >= L.ivd[this.ins] ? L.vib[L.ivo[this.ins] | this.vt & 15] : 0) & 0xFFFF;
     let p = null; const pw = L.ipw[this.ins]; if (pw && v && n >= 768) { this.pw = this.pw + (pw & 31) & 255; const s = max(256, n - (n * L.pwt[pw & 0xC0 | this.pw >> 2] >> 8)); p = [s, 2 * n - s]; }
+    let q24; if (this.D.filt) {
+      const s = L.filt ? L.ifb[this.ins] : 0, i = s & 0x70 | this.fm, N = n & 255; let f4 = N + (L.fsd[i] || 0) & 255, a4 = 0;
+      if (!this.fm && s & 128) { if (v) { f4 = 0; a4 = 0x83; } } else { const u = this.fm ? was : v, k = s & 3; a4 = !k ? 0 : k & 1 ? 0xA0 | (u & 15) >> 1 : u; }
+      q24 = [N + (L.fpd[i] || 0) & 255, f4, a4]; this.fm = this.fm === 15 ? 8 : this.fm + 1;
+    }
     if (++this.vt === 248) this.vt = 232;
     const [f0, a, k = 0x80] = this.N.noise[this.ni], f = k & 0x20 && !f0 ? this.dn : f0; if (a && !(k & 0x10)) this.ni++;
-    return { c, n, p, v, f, a: a ? k & 0xE0 | a : 0, bar: this.bar, step: this.step };
+    return { c, n, p, v, f, q: q24, a: a ? k & 0xE0 | a : 0, bar: this.bar, step: this.step };
   }
 }
 
@@ -240,11 +252,17 @@ const TAPS = 24, PHASES = 64, KERNEL = (() => {
 const POLY4 = (() => { const b = []; let p = 0; for (let i = 0; i < 15; i++) { b.push(p & 1); p = (p << 1 | ((p >> 2 ^ p >> 3) & 1 ^ 1)) & 15; } return b; })();
 const POLY = (() => { const b = new Uint8Array(131071); let p = 0; for (let i = 0; i < 131071; i++) { b[i] = p & 1; p = p >> 1 | ((p ^ p >> 5) & 1 ^ 1) << 16; } return b; })();
 class Pokey {
-  constructor(fs) { this.fs = fs; this.k = fs / CLK; this.buf = new Float32Array(Math.ceil(FCYC * this.k) + TAPS + 4); this.off = 0; this.t = [0, 0]; this.on = [0, 0]; this.lev = [0, 0, 0]; this.cyc = this.c15 = this.h = 0; this.y = 0; }
+  constructor(fs) { this.fs = fs; this.k = fs / CLK; this.buf = new Float32Array(Math.ceil(FCYC * this.k) + TAPS + 4); this.off = 0; this.t = [0, 0, 0, 0]; this.on = [0, 0, 0, 0, 0]; this.lev = [0, 0, 0, 0]; this.cyc = this.c15 = this.h = 0; this.y = 0; }
   set(ch, t, v) { const d = v - this.lev[ch]; if (!d) return; this.lev[ch] = v; const s = this.off + t * this.k, i = Math.floor(s), K = KERNEL[Math.floor((s - i) * PHASES)]; for (let k = 0; k < TAPS; k++) this.buf[i + k] += d * K[k]; }
   frame(r, mute = [0, 0, 0]) {
     const vl = mute[1] ? 0 : r.v & 15, vn = mute[2] ? 0 : r.a & 15;
-    this.set(1, 0, this.on[0] ? vl : 0); let t = this.t[0]; const w = r.v >> 4; for (; t < FCYC; t += (r.p ? r.p[this.h ^= 1] : r.n) + 7) { this.on[0] = w === 12 ? POLY4[(this.c15 + t) % 15] : w === 8 ? POLY[(this.cyc + t) % 131071] : this.on[0] ^ 1; this.set(1, t, this.on[0] ? vl : 0); } this.t[0] = t - FCYC;
+    let t = this.t[0]; const w = r.v >> 4;
+    if (r.q) {   // filter bass: channel 2 = its square XOR the state it had at the last tick of channel 4
+      const [f2, f4, a4] = r.q, v4 = mute[1] ? 0 : a4 & 15, on = this.on, put = t => { this.set(1, t, on[2] !== on[3] ? vl : 0); this.set(3, t, on[4] ? v4 : 0); }; let t2 = this.t[2], t4 = this.t[3]; put(0);
+      while (t2 < FCYC || t4 < FCYC) { const t = min(t2, t4); if (t2 === t) { on[2] ^= 1; t2 += (f2 + 1) * 114; } if (t4 === t) { on[3] = on[2]; on[4] = a4 & 0x20 ? on[4] ^ 1 : POLY[(this.cyc + t) % 131071]; t4 += (f4 + 1) * 114; } put(t); }
+      this.t[2] = t2 - FCYC; this.t[3] = t4 - FCYC; t = FCYC + this.t[0];
+    } else { this.set(3, 0, 0); this.set(1, 0, this.on[0] ? vl : 0); }
+    for (; t < FCYC; t += (r.p ? r.p[this.h ^= 1] : r.n) + 7) { this.on[0] = w === 12 ? POLY4[(this.c15 + t) % 15] : w === 8 ? POLY[(this.cyc + t) % 131071] : this.on[0] ^ 1; this.set(1, t, this.on[0] ? vl : 0); } this.t[0] = t - FCYC;
     this.set(2, 0, this.on[1] ? vn : 0); t = this.t[1]; const slow = r.a & 0x20; for (; t < FCYC; t += slow ? (r.f + 1) * 114 : r.f + 4) { this.on[1] = slow ? this.on[1] ^ 1 : POLY[(this.cyc + t) % 131071]; this.set(2, t, this.on[1] ? vn : 0); } this.t[1] = t - FCYC;
     for (let i = 0; i < FRAME; i++) this.set(0, i * 912, mute[0] ? 8 : r.c[i] & 15);
     this.cyc = (this.cyc + FCYC) % 131071; this.c15 = (this.c15 + FCYC) % 15;
@@ -270,7 +288,7 @@ function incFile(D, title) {
   let o = `* ${title.replace(/[^\x20-\x7e]/g, '?')} - made by hardbass_tracker.html ${VERSION}\nMUSIC_BAR_COUNT                     = ${D.order.length}\nMUSIC_LOOP_BAR                      = ${D.loop}\nMUSIC_FRAMES_PER_STEP               = ${D.step}\nSILENT_NOISE_POSITION               = ${D.noise.length - 1}\n`;
   o += '* sounds of channel 4: first frame, number of frames\n' + T('sound_first_frame', D.first) + T('sound_frame_count', D.length) + '* notes, 16 bit\n' + T('lead_period_low', lo) + T('lead_period_high', hi) + '* chords, 4 notes each\n' + T('chord_notes', D.chords.length ? D.chords : [0], 4);
   o += '* lead, pairs of note and instrument: place of the note in lead_period or chord_notes; instrument\n' + T('lead_event_note', D.evn.length ? D.evn : [0]) + T('lead_event_instrument', D.evi.length ? D.evi : [0]);
-  o += '* instruments, 0 = silence: volume curve; $80 = arpeggio, 1-5 = glide; vibrato from this frame on; its table; place in the curve for note off: release or end\n' + T('instrument_volume_curve_low', D.ienv.map(i => `<[volume_curves+${D.eat[i]}]`), 8) + T('instrument_volume_curve_high', D.ienv.map(i => `>[volume_curves+${D.eat[i]}]`), 8) + T('instrument_arpeggio_or_glide', D.ifl) + T('instrument_vibrato_delay', D.ivd) + T('instrument_vibrato_table', D.ivo) + T('instrument_release_position', D.irel) + (D.sid ? '* SID pulse: 32 + speed + 64 * table; width, 0 = 50 percent\n' + T('instrument_pulse_movement', D.ipw) + T('pulse_width_table', D.pwt) : '');
+  o += '* instruments, 0 = silence: volume curve; $80 = arpeggio, 1-5 = glide; vibrato from this frame on; its table; place in the curve for note off: release or end\n' + T('instrument_volume_curve_low', D.ienv.map(i => `<[volume_curves+${D.eat[i]}]`), 8) + T('instrument_volume_curve_high', D.ienv.map(i => `>[volume_curves+${D.eat[i]}]`), 8) + T('instrument_arpeggio_or_glide', D.ifl) + T('instrument_vibrato_delay', D.ivd) + T('instrument_vibrato_table', D.ivo) + T('instrument_release_position', D.irel) + (D.sid ? '* SID pulse: 32 + speed + 64 * table; width, 0 = 50 percent\n' + T('instrument_pulse_movement', D.ipw) + T('pulse_width_table', D.pwt) : '') + (D.filt ? '* filter bass: square 0 off, 1 half, 2 full + 16 * movement + 128 = click; distance of channel 2 and of channel 4 from the pitch, 16 frames for each movement\n' + T('instrument_filter_settings', D.ifb) + T('filter_pulse_distance', D.fpd.map(v => v & 255), 16) + T('filter_square_distance', D.fsd.map(v => v & 255), 16) : '');
   o += '* volume curves with waveform, 0 = end, 1 = hold until note off\n' + T('volume_curves', D.envd) + '* vibrato, + 128\n' + T('vibrato_table', vib128(D)) + '* noise: pitch, volume\n' + T('channel_3_event_start', D.nst) + (D.tone ? T('channel_3_event_note', D.ndn) : '') + T('channel_3_pitch', D.noise.map(q => q[0])) + T('channel_3_volume', nsc(D)) + '* patterns of every bar: bass, lead, drums\n';
   ['bar_bass_pattern', 'bar_lead_pattern', 'bar_drum_pattern'].forEach((k, i) => o += T(k, D.order.map(q => q[i])));
   o += '* patterns, 16 steps; the first ones are between the samples\n' + T('pattern_address_low', at.map(a => `<[${a}]`), 8) + T('pattern_address_high', at.map(a => `>[${a}]`), 8) + 'more_patterns\n' + P.slice(hole).map(p => T('', p)).join('');
@@ -280,7 +298,7 @@ function incFile(D, title) {
 }
 function sizes(D) {
   const n = D.chunks.length, hole = Math.floor((n - 1) / 6), smp = Math.floor((n - 1) / 6) * 256 + ((n - 1) % 6 + 1) * FRAME;
-  const tab = 2 * (D.first.length + D.nval.length + D.pats.length + n + D.noise.length + max(1, D.evn.length)) + max(1, D.chords.length) + (D.sid ? 7 : 6) * D.ienv.length + D.pwt.length + (D.tone ? D.ndn.length : 0) + D.envd.length + D.vib.length + D.nst.length + 3 * D.order.length + 16 * max(0, D.pats.length - hole);
+  const tab = 2 * (D.first.length + D.nval.length + D.pats.length + n + D.noise.length + max(1, D.evn.length)) + max(1, D.chords.length) + (D.sid || D.filt ? 7 : 6) * D.ienv.length + D.pwt.length + D.fpd.length + D.fsd.length + (D.tone ? D.ndn.length : 0) + D.envd.length + D.vib.length + D.nst.length + 3 * D.order.length + 16 * max(0, D.pats.length - hole);
   return { tab, smp, total: tab + smp, song: tab + 16 * min(hole, D.pats.length), samples: smp - 16 * min(hole, D.pats.length) };
 }
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -294,15 +312,15 @@ const loopTime = D => { const t = D.loop * 16 * D.step * 1314, m = mmss(t / 6553
 const codes = t => [...t].map(c => { c = c.charCodeAt(0); return c < 96 ? c - 32 : c; });
 /* the whole program as one MADS source: host.asm without its fixed addresses, player.inc, the tune */
 /* the player for this tune: the SID part only if the tune needs it */
-const playerFile = (D, src) => `WITH_SID_PULSE                      = ${D.sid ? 1 : 0}                    ; 1 = with the SID pulse; made for this tune\nWITH_CHANNEL_3_TONES                = ${D.tone ? 1 : 0}                    ; 1 = with tones on channel 3\n` + src;
+const playerFile = (D, src) => `WITH_SID_PULSE                      = ${D.sid ? 1 : 0}                    ; 1 = with the SID pulse; made for this tune\nWITH_CHANNEL_3_TONES                = ${D.tone ? 1 : 0}                    ; 1 = with tones on channel 3\n` + (D.filt ? `WITH_FILTER_BASS                    = 1                    ; the lead is a bass on channels 2+4, the samples are on channel 1. Start the samples with IRQEN = SAMPLE_TIMER_INTERRUPT\n` : '') + src;
 function asmFile(D, S, host, player) {
   const a = host.indexOf('* ---- the tune'), b = host.indexOf('frame_has_started                   ='), i = host.indexOf("        icl 'player.inc'"); if (a < 0 || b < a || i < b) throw Error('host.asm');
   const text = screenText(D, S).map(t => /['"]/.test(t) ? '        .byte ' + codes(t).join(',') + '\n' : `        dta d'${t}'\n`).join('');
   return `* ${S.title.replace(/[^\x20-\x7e]/g, '?')} - whole program, made by hardbass_tracker.html ${VERSION}\n* mads <this file> -o:tune.xex        Atari XL/XE with 64 KB, PAL and NTSC\n` + host.slice(host.indexOf('\n') + 1, a) + host.slice(b, i) + playerFile(D, player)
     + `        ert *>FONT_COPY\n\n        org INFO_SCREEN         ; title, author, time, raster time, stripes\n${text}        :120 .byte 0\n        .byte ${loopTime(D).join(',')}      ; time of the loop\n\n        org $3000               ; the tune\n` + incFile(D, S.title) + '        ert *>$CFFF\n        run program_start\n';
 }
-/* which of the four players */
-const playerOf = (D, T) => D.sid ? D.tone ? T.sidtone : T.sid : D.tone ? T.tone : T;
+/* which of the six players */
+const playerOf = (D, T) => D.filt ? D.tone ? T.filtertone : T.filter : D.sid ? D.tone ? T.sidtone : T.sid : D.tone ? T.tone : T;
 function xexFile(D, S, T) {
   T = playerOf(D, T);
   const x = unb64(T.xex), L = T.labels, poke = (a, v) => { for (let i = 2; i < x.length;) { if (x[i] === 255 && x[i + 1] === 255) { i += 2; continue; } const s = x[i] | x[i + 1] << 8, e = x[i + 2] | x[i + 3] << 8; if (a >= s && a <= e) { x[i + 4 + a - s] = v; return; } i += 5 + e - s; } throw Error('template'); };
@@ -310,11 +328,11 @@ function xexFile(D, S, T) {
   const out = [...x], seg = (a, v) => { if (!v.length) return; const e = a + v.length - 1; out.push(a & 255, a >> 8, e & 255, e >> 8); for (const q of v) out.push(q); };
   const [lo, hi] = lohi(D);
   seg(L.info_screen, codes(screenText(D, S).join('')).concat(new Array(120).fill(0), loopTime(D)));
-  seg(L.sound_first_frame, D.first); seg(L.sound_frame_count, D.length); seg(L.lead_period_low, lo); seg(L.lead_period_high, hi); seg(L.chord_notes, D.chords); const EN = 0x5200, ep = D.ienv.map(i => EN + D.eat[i]); seg(L.lead_event_note, D.evn); seg(L.lead_event_instrument, D.evi); seg(L.instrument_volume_curve_low, ep.map(v => v & 255)); seg(L.instrument_volume_curve_high, ep.map(v => v >> 8)); seg(L.instrument_arpeggio_or_glide, D.ifl); seg(L.instrument_vibrato_delay, D.ivd); seg(L.instrument_vibrato_table, D.ivo); seg(L.instrument_release_position, D.irel); if (D.sid) { seg(L.instrument_pulse_movement, D.ipw); seg(L.pulse_width_table, D.pwt); } seg(EN, D.envd); seg(L.vibrato_table, vib128(D)); seg(L.channel_3_event_start, D.nst); if (D.tone) seg(L.channel_3_event_note, D.ndn); seg(L.channel_3_pitch, D.noise.map(q => q[0])); seg(L.channel_3_volume, nsc(D));
+  seg(L.sound_first_frame, D.first); seg(L.sound_frame_count, D.length); seg(L.lead_period_low, lo); seg(L.lead_period_high, hi); seg(L.chord_notes, D.chords); const EN = 0x5200, ep = D.ienv.map(i => EN + D.eat[i]); seg(L.lead_event_note, D.evn); seg(L.lead_event_instrument, D.evi); seg(L.instrument_volume_curve_low, ep.map(v => v & 255)); seg(L.instrument_volume_curve_high, ep.map(v => v >> 8)); seg(L.instrument_arpeggio_or_glide, D.ifl); seg(L.instrument_vibrato_delay, D.ivd); seg(L.instrument_vibrato_table, D.ivo); seg(L.instrument_release_position, D.irel); if (D.sid) { seg(L.instrument_pulse_movement, D.ipw); seg(L.pulse_width_table, D.pwt); } if (D.filt) { seg(L.instrument_filter_settings, D.ifb); seg(L.filter_pulse_distance, D.fpd.map(v => v & 255)); seg(L.filter_square_distance, D.fsd.map(v => v & 255)); } seg(EN, D.envd); seg(L.vibrato_table, vib128(D)); seg(L.channel_3_event_start, D.nst); if (D.tone) seg(L.channel_3_event_note, D.ndn); seg(L.channel_3_pitch, D.noise.map(q => q[0])); seg(L.channel_3_volume, nsc(D));
   ['bar_bass_pattern', 'bar_lead_pattern', 'bar_drum_pattern'].forEach((k, i) => seg(L[k], D.order.map(q => q[i])));
   const PA = 0x4000, SM = 0x6200; seg(L.pattern_address_low, D.pats.map((_, i) => PA + i * 16 & 255)); seg(L.pattern_address_high, D.pats.map((_, i) => PA + i * 16 >> 8)); seg(PA, D.pats.flat());
   seg(L.sample_frame_address_low, D.chunks.map((_, i) => i % 6 * FRAME)); seg(L.sample_frame_address_high, D.chunks.map((_, i) => (SM >> 8) + Math.floor(i / 6)));
   for (let i = 0; i < D.chunks.length; i += 6) seg(SM + i / 6 * 256, D.chunks.slice(i, i + 6).flatMap(c => [...c]));
   return new Uint8Array(out);
 }
-if (typeof module !== 'undefined') module.exports = { RATE, toSample, sound, formatOf, TONES, cents, slowF, slowM, playerFile, adsrCurve, migrate, compile, Player, Pokey, wav, incFile, xexFile, asmFile, sizes, parseNote, nname };
+if (typeof module !== 'undefined') module.exports = { RATE, toSample, sound, formatOf, FILTER_MOVES, TONES, cents, slowF, slowM, playerFile, adsrCurve, migrate, compile, Player, Pokey, wav, incFile, xexFile, asmFile, sizes, parseNote, nname };

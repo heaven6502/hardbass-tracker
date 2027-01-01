@@ -34,8 +34,8 @@ program_start
         sta NMIVEC
         lda #>vertical_blank_handler
         sta NMIVEC+1
-        jsr music_initialize                                ; 3. sets IRQVEC and POKEY, starts timer 4
-        lda #4                                              ; 4. timer 4 may interrupt
+        jsr music_initialize                                ; 3. sets IRQVEC and POKEY, starts the timers
+        lda #SAMPLE_TIMER_INTERRUPT                         ; 4. the timer of the samples may interrupt
         sta IRQEN
         cli
         lda #$40                                            ; 5. vertical blank on

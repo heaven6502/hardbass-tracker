@@ -47,7 +47,22 @@ write_addresses_loop
         bpl write_addresses_loop
 ''' % '        iny\n'.join(f'        lda (bass_pattern_pointer),y\n        sta {l}+1\n' for l in NUMBERS.values())
 
+def without_filter_bass(source):
+    """the shared player has no filter bass: takes the .else part of every '.if WITH_FILTER_BASS', and leaves out the switch"""
+    out, stack = [], []
+    for line in source.split('\n'):
+        word = line.partition(';')[0].split()
+        if word[:1] in (['.if'], ['.ifdef'], ['.ifndef']):
+            stack.append([word[1] == 'WITH_FILTER_BASS', word[0] == '.ifndef' or word[0] == '.if'])
+            if stack[-1][0]: continue
+        elif word[:1] == ['.else'] and stack[-1][0]: stack[-1][1] = False; continue
+        elif word[:1] == ['.endif'] and stack.pop()[0]: continue
+        if not any(filt and hide for filt, hide in stack): out.append(line)
+    out = '\n'.join(l for l in out if not l.startswith('*') or 'WITH_FILTER_BASS' not in l); assert 'WITH_FILTER_BASS' not in out and not stack
+    return out
+
 def make(source, folder):
+    source = without_filter_bass(source)
     out, places, stack, name = [], [], [], re.compile(r'(?<!\w)(' + '|'.join(WORDS) + r')(-1)?(?!\w)'); minus = {}
     for line in source.split('\n'):
         code, _, note = line.partition(';'); word = code.split()
@@ -77,6 +92,9 @@ def make(source, folder):
     open(folder + '/hardbass_shared_player.inc', 'w', newline='\n').write(text)
     h = '''* The header of a song for hardbass_shared_player.inc. Made by make_shared_player.py
 * Behind every tune, in the same .local block:   icl 'hardbass_music.inc'   icl 'hardbass_song_header.inc'
+        .ifdef instrument_filter_settings
+        ert 1                                               ; this song has the filter bass: only the player for one song can play it
+        .endif
         .ifdef instrument_pulse_movement
         ert WITH_SID_PULSE=0                                ; this song needs the player with WITH_SID_PULSE = 1
         .else

@@ -1,6 +1,6 @@
 # Hardbass tracker: manual
 
-This manual explains every button, field and setting of the tracker. For version 1.3.
+This manual explains every button, field and setting of the tracker. For version 1.4.
 
 The [reference](REFERENCE.md) covers the inside: source files, the song format and the memory map. The [programming guide](programming/README.md) shows how to play a song in your own program.
 
@@ -19,6 +19,8 @@ The tracker makes music for the Atari XL/XE (64 KB, PAL and NTSC) and plays it i
 | **Kick and bass** | 4 | samples: kicks, snares, basses, guitars, voices. One sound at a time |
 | **Lead** | 1 and 2 together | one melody voice, in tune in every octave |
 | **Drums** | 3 | hats and claps from noise, or simple tones and a second melody |
+
+Since 1.4 a song can have a [filter bass](#filter-bass) instead of the lead. Then the samples play on channel 1, and the bass on channels 2 and 4.
 
 Music is written in **patterns**. A pattern is 16 steps for one voice. A **bar** plays one pattern of each voice at the same time, and the **song list** puts the bars in a row. The same pattern can be used in many bars.
 
@@ -46,7 +48,7 @@ Ten more lessons, each with an example song, are in the folder [tutorials](tutor
 | | Part | See |
 |---|---|---|
 | 1 | Play buttons, Follow, speed, time and file name | [Playing](#playing) |
-| 2 | New song, Clear song, demo songs, files, export, colours, language, undo, help | [Songs and files](#songs-and-files) |
+| 2 | New song, Clear song, demo songs, files, export, theme, language, undo, help | [Songs and files](#songs-and-files) |
 | 3 | Title and author | [Songs and files](#songs-and-files) |
 | 4 | Song list, one line for each bar | [Song list](#song-list) |
 | 5 | Buttons for the selected bar | [Song list](#song-list) |
@@ -71,7 +73,7 @@ Hold the mouse over a button or a setting: a short text explains it.
 | **Play from start** | Ctrl + Space | plays the song from the first bar |
 | **Play from here** | Space | plays from the bar and step of the cursor |
 | **Loop this bar** | Shift + Space | repeats the selected bar. Click another bar in the song list and it goes on with that one |
-| **Play all demo songs** | | plays every demo song once, in the order of the menu, and then starts over |
+| **Play all demo songs** | | plays every demo song once, in the order of the groups, and then starts over |
 | **Next song** | | only visible while the demo songs play: goes to the next one |
 | **Follow** | | on: the window always shows the bar that is playing. Off: you can work on one bar while the song goes on |
 | **Speed** - and + | | length of a step, 2 to 12 frames. A smaller number is faster |
@@ -103,12 +105,12 @@ You can change anything while the song plays; you hear it from the next step on.
 |---|---|
 | **New song** | four bars with kick, bass and roots; lead and drums are empty. The sounds of the first demo song are there |
 | **Clear song** | empties the song and keeps its sounds: one empty bar is left. All kicks, basses, instruments and drums stay, also roots, chords, speed, volumes and the author. The title is reset and the file name becomes `noname`, so that saving does not replace the old file. Undo brings the song back |
-| **Open demo songs** | a menu with 99 songs and their BPM. You can change them and save them as your own file |
+| **Demo songs** | a window with 111 songs in 11 groups, see [Demo songs](#demo-songs). You can change them and save them as your own file |
 | **Open file** | opens a song (`.json.hbs`, older ones `.json`). A `.mod`, `.xm` or `.rmt` file goes to the [import](#import) |
 | **Import MOD/XM/RMT (experimental)** | makes a song out of a module, see [Import](#import) |
 | **Save file** | opens a dialog for the folder and the name; the name next to the time is the suggestion. If you choose another name, the song keeps it. An existing file is only replaced after a question. Browsers without this dialog (Firefox, Safari, phones) download the file instead |
 | **Export** | program, source, include files or sound file, see [Export](#export) |
-| **Colours** (the menu left of the language) | seven colour themes. The choice stays in the browser and is not part of the song |
+| **Theme:** | seven colour themes. The choice stays in the browser and is not part of the song |
 | **Language** (EN, DE, FR, IT, ES, HU, SR, PL, CS) | the language of buttons, tips, messages and the help window. It changes at once and stays in the browser. Names of songs and sounds, notes, exports and this manual are always English |
 | **Undo**, **Redo** | up to 200 steps back, also over opening and importing a song. Closing the page clears them |
 | **Help** | the keyboard shortcuts |
@@ -118,6 +120,30 @@ You can change anything while the song plays; you hear it from the next step on.
 **The browser remembers the current song.** It is still there after closing the page. Save a file anyway: clearing the browser data deletes it.
 
 **File name.** A new song is called `noname`. As long as the file name comes from the title, it changes with the title. An opened file keeps its name.
+
+### Demo songs
+
+New in 1.4. Click **Demo songs** in the second row of buttons. A window opens with 111 songs in 11 groups:
+
+![The window with the demo songs](img/songs.png)
+
+| | Part | What it does |
+|---|---|---|
+| 1 | **Search** | type a part of a title, a style or a speed. Several words together are possible |
+| 2 | **Open or close all groups** | opens all groups, or closes them if all are open |
+| 3 | A group, with the number of its songs | a click opens or closes it |
+| 4 | **Play this group** | plays all songs of the group in a row. **Next song**, next to the play buttons, skips one |
+| 5 | A song, with its speed | a click opens the song and closes the window |
+| 6 | **Listen** | plays the song and the window stays open. The button then says **Stop** |
+| 7 | Yellow mark at the left | the song that is open now |
+
+**Search** shows only the songs that fit. `trance 150` finds all trance songs with 150 BPM, in every group:
+
+![Search for trance 150](img/songs_search.png)
+
+- Empty the search field to see all groups again.
+- **Keys:** Enter in the search field goes to the first song found. Arrow up and down go through the list, Enter opens the song, Esc closes the window.
+- **Your own song is safe.** It goes to Undo once, no matter how many demo songs you listen to. Close the window and click **Undo** to get it back.
 
 ## Song list
 
@@ -287,6 +313,7 @@ Load WAV cuts off the silence at both ends and keeps the first 64 frames. The At
 
 | Function | What it does |
 |---|---|
+| **Channels** | the first line of the tab, for the whole song: a normal lead on channels 1+2, or the [filter bass](#filter-bass) on channels 2+4 |
 | Buttons with numbers | select an instrument and play it. Up to 32 |
 | **Name**, **Listen**, **Copy**, **Delete** | as in the Kick and bass tab |
 | **Add solo guitar** | a ready instrument: SID pulse with pick noise and vibrato |
@@ -310,6 +337,40 @@ Load WAV cuts off the silence at both ends and keeps the first 64 frames. The At
 Buzz has no glide and no vibrato, because POKEY plays it in tune only at certain pitches.
 
 **SID pulse costs raster time** on the Atari: about 6 lines at C-4, 13 at C-5 and 26 at C-6. From D-6 on it plays a plain square. A song can use four different pairs of widths.
+
+### Filter bass
+
+New in 1.4. A deep, growling bass that plays on under the kick. You switch it on for the whole song:
+
+1. Click the tab **Lead**. It is on the right, or below the pattern in a narrow window.
+2. The first line of the tab is **Channels** (number 1 in the picture).
+3. Choose **Filter bass on 2+4, samples on 1**.
+
+![Lead tab with the filter bass](img/filterbass.png)
+
+| | Setting | For | What it does |
+|---|---|---|---|
+| 1 | **Channels** | the whole song | **Lead on 1+2, samples on 4**: the normal lead. **Filter bass on 2+4, samples on 1**: the bass |
+| 2 | **Movement** | each instrument | how the width of the pulse moves: Growl, Deep growl, Slow sweep, Sweep, Fast sweep or Still |
+| 3 | **Deep square** | each instrument | volume of channel 4, one octave below the pulse: off, half or full |
+| 4 | **Click at start** | each instrument | one frame of noise at the start of each note |
+
+What changes in the song:
+
+| Column | Without filter bass | With filter bass |
+|---|---|---|
+| **Kick and bass** | samples on channel 4 | the same samples, on channel 1 |
+| **Lead** | melody on channels 1+2 | bass on channels 2+4 |
+| **Drums** | noise and tones on channel 3 | the same |
+
+- **You cannot switch in the middle of a song.** For different basses in one song, make several instruments with different settings.
+- **Notes:** C-1 to E-3 sound best. Higher up they are more and more out of tune. If you switch an old song, its lead plays as a bass: move the notes down with **Half tone down**, or write new ones.
+- **Melodies** go to the Drums column: make a sound with **Tone that plays notes** in the [Drums tab](#drums-tab).
+- Volume, arpeggio, chords, glide and vibrato work as usual. **Waveform**, **Noise at start** and **Add solo guitar** are not there, and the SID pulse is not possible.
+- To go back, choose **Lead on 1+2, samples on 4**. The settings of the instruments are kept.
+- All exports work. Only the player for several songs in the [programming guide](programming/README.md) cannot play the filter bass.
+
+**Examples:** the six songs of the group **Filter bass** in the window [Demo songs](#demo-songs).
 
 ### Volume
 
@@ -463,7 +524,8 @@ The keys do not work while the cursor is in a text field. Enter in the title or 
 | use a sound from another song? | Open that song and click **Clear song**: its sounds stay and you write your own song with them. Sounds cannot be copied into a song that already exists |
 | make a snare roll? | Put the snare on every step, at the end of a break |
 | make a break? | Give those bars their own bass pattern without the kick: click **New** or **Copy** above the column |
-| make the bass and the kick play together? | They share a channel. Put the bass between the kicks, or use a guitar or voice with **Kick mixed in** |
+| make the bass and the kick play together? | Use the [filter bass](#filter-bass): it has its own channels. A bass made of samples shares the channel with the kick: put it between the kicks, or use a guitar or voice with **Kick mixed in** |
+| find a demo song? | Click **Demo songs** and type a style or a speed into the search field, see [Demo songs](#demo-songs) |
 | make the song smaller? | Fewer different bass notes and shorter samples: they need most of the memory |
 | get only the melody as a sound file? | **Mute** the other two channels, then **Export .wav** |
 | use the music in my own program? | Export both `.inc` files and follow the [programming guide](programming/README.md) |

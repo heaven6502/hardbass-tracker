@@ -1,5 +1,8 @@
 * The header of a song for hardbass_shared_player.inc. Made by make_shared_player.py
 * Behind every tune, in the same .local block:   icl 'hardbass_music.inc'   icl 'hardbass_song_header.inc'
+        .ifdef instrument_filter_settings
+        ert 1                                               ; this song has the filter bass: only the player for one song can play it
+        .endif
         .ifdef instrument_pulse_movement
         ert WITH_SID_PULSE=0                                ; this song needs the player with WITH_SID_PULSE = 1
         .else

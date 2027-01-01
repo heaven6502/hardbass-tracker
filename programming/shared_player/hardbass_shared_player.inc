@@ -17,6 +17,9 @@ AUDCTL                              = $D208
 STIMER                              = $D209
 SKCTL                               = $D20F
 SAMPLE_TIMER_START_VCOUNT           = 126                   ; line / 2 where timer 4 starts
+SAMPLE_OUTPUT                       = $D207                 ; AUDC4
+SAMPLE_TIMER_PITCH                  = $D206                 ; AUDF4
+SAMPLE_TIMER_INTERRUPT              = 4
 * ---- short names from versions before 1.3.0042, so that programs written for them still assemble
 minit                               = music_initialize
 mout                                = music_output_frame
@@ -40,13 +43,13 @@ sample_interrupt
         pha                                                 ; every 8 scanlines, 46 cycles
 sample_address                      = *+1                   ; word inside of the code: address of the next sample
         lda $FFFF                                           ; it changes all the time
-        sta AUDC4                                           ; volume only: the value goes straight to the loudspeaker
+        sta SAMPLE_OUTPUT                                   ; volume only: the value goes straight to the loudspeaker
         inc sample_address                                  ; the 39 samples of a frame never cross a page
-timer_4_confirm_value_1             = *+1                   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6
+timer_4_confirm_value_1             = *+1                   ; the two values that confirm timer 4: 0, 4 or with the pulse on 2, 6. Filter bass: timer 1, 0, 1
         lda #0                                              ; confirm the interrupt
         sta IRQEN
 timer_4_confirm_value_2             = *+1
-        lda #4
+        lda #SAMPLE_TIMER_INTERRUPT
         sta IRQEN
 end_of_sample_interrupt
         pla                                                 ; NTSC: music_initialize writes dec samples_until_next_tick over these three bytes
@@ -241,8 +244,8 @@ clear_pokey_loop
         sta SKCTL
         lda #$71                                            ; 1 and 3 with 1.77 MHz, 1+2 joined, 4 with 15.6 kHz = one step per scanline
         sta AUDCTL
-        lda #7                                              ; timer 4: 8 scanlines
-        sta AUDF1+6
+        lda #7                                              ; timer 4 (filter bass: 1): 8 scanlines
+        sta SAMPLE_TIMER_PITCH
 wait_for_last_lines_loop
         lda VCOUNT                                          ; PAL or NTSC? VCOUNT goes up to 155 with PAL, only to 130 with NTSC
         cmp #120

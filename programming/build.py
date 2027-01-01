@@ -6,12 +6,15 @@ import numpy as np
 import make_shared_player
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-FLAGS = '''* The two switches. The tracker sets them in every export; here they are set only if your program has not done it
+FLAGS = '''* The three switches. The tracker sets them in every export; here they are set only if your program has not done it
         .ifndef WITH_SID_PULSE
 WITH_SID_PULSE                      = 0                     ; 1 = with the SID pulse
         .endif
         .ifndef WITH_CHANNEL_3_TONES
 WITH_CHANNEL_3_TONES                = 0                     ; 1 = with tones on channel 3
+        .endif
+        .ifndef WITH_FILTER_BASS
+WITH_FILTER_BASS                    = 0                     ; 1 = with the filter bass: lead on channels 2+4, samples on channel 1
         .endif
 '''
 open('player/hardbass_player.inc', 'w', newline='\n').write(FLAGS + open('../player.inc', encoding='utf-8').read())
