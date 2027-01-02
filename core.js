@@ -335,4 +335,12 @@ function xexFile(D, S, T) {
   for (let i = 0; i < D.chunks.length; i += 6) seg(SM + i / 6 * 256, D.chunks.slice(i, i + 6).flatMap(c => [...c]));
   return new Uint8Array(out);
 }
-if (typeof module !== 'undefined') module.exports = { RATE, toSample, sound, formatOf, FILTER_MOVES, TONES, cents, slowF, slowM, playerFile, adsrCurve, migrate, compile, Player, Pokey, wav, incFile, xexFile, asmFile, sizes, parseNote, nname };
+/* the same program packed: one piece of memory from $2000 on, it unpacks itself and starts */
+function packedXexFile(D, S, T) {
+  const x = xexFile(D, S, T), mem = new Uint8Array(65536), START = 0x2000; let end = 0;
+  for (let i = 2; i < x.length;) { if (x[i] === 255 && x[i + 1] === 255) { i += 2; continue; } const s = x[i] | x[i + 1] << 8, n = (x[i + 2] | x[i + 3] << 8) + 1 - s; if (s >= START) { mem.set(x.subarray(i + 4, i + 4 + n), s); end = Math.max(end, s + n); } i += 4 + n; }
+  const p = selfUnpacking(mem.subarray(START, end), START, T.unpack); if (!p) return x; const last = START + p.length - 1, o = new Uint8Array(6 + p.length + 6);
+  o.set([255, 255, 0, START >> 8, last & 255, last >> 8]); o.set(p, 6); o.set([0xE0, 2, 0xE1, 2, 0, START >> 8], 6 + p.length); return o;
+}
+if (typeof module !== 'undefined') globalThis.selfUnpacking = require('./exo.js').selfUnpacking;
+if (typeof module !== 'undefined') module.exports = { RATE, toSample, sound, formatOf, FILTER_MOVES, TONES, cents, slowF, slowM, playerFile, adsrCurve, migrate, compile, Player, Pokey, wav, incFile, xexFile, packedXexFile, asmFile, sizes, parseNote, nname };

@@ -2,6 +2,14 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.4.0010 (2027-01-02)
+
+- New: the `.xex` export is packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer/wiki/Home) by Magnus Lind. The file unpacks itself in about a second, then the music starts. The 111 demo songs are 40 to 73 % of their size before, 4.7 KB on average.
+- Fixed: exported programs (.xex and .asm) could lose a vertical blank now and then, and the music rested for a frame. It happened with the SID pulse, about once in 1,000 to 3,000 frames, measured in Altirra with "Allow BRK/IRQ to block NMI". That option imitates the real processor. Export your songs again to get the fix.
+- Fixed: the colors of the [five compilations](programming/README.md#compilations) do not flicker any more, and the vertical blank is never lost there.
+- New example `stadium_band`: three long-haired Peeks play Stadium lights, in time with the music.
+- For programmers: the guide explains [how a vertical blank gets lost](programming/README.md#a-lost-vertical-blank) and what to do. The player has not changed.
+
 ## 1.4.0006 (2027-01-01)
 
 - New: the [filter bass](MANUAL.md#filter-bass), a deep, growling bass that plays on under the kick. It uses POKEY channels 2+4, and the samples move to channel 1. Switch it on for a song with **Channels**, the first line of the Lead tab. It works in all exports, on PAL and NTSC.

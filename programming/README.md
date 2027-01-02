@@ -108,6 +108,34 @@ interrupts_stay_off
 
 The main loop waits for `frame_has_started`, sets it back to 0 and calls `music_calculate_frame`. You can also call `music_calculate_frame` in the vertical blank, behind the `cli`. Then the main program has nothing to do with the music, which is handy in a game. For NTSC the main loop is better: there the interrupts sometimes stay off in the handler, and a long calculation would then hold up a sample.
 
+### A lost vertical blank
+
+If a 6502 starts an IRQ in cycle 4 of a line, it misses a vertical blank or display list interrupt of this line completely. With the SID pulse this happens to the vertical blank about once in 1,000 to 3,000 frames, and the music rests for a frame. Altirra shows it only if "Allow BRK/IRQ to block NMI" is on in the CPU settings.
+
+The cure is an interrupt in the last line before the vertical blank. No IRQ can start while it waits there:
+
+1. Fill the display list with empty lines so that the jump at its end is in line 247, and make it `$C1` instead of `$41`. All lines together, with the empty ones at the top, are then 239 and the jump.
+2. Write `$C0` to `NMIEN` instead of `$40`.
+3. Switch the screen on in the vertical blank, so that the first picture is a whole one.
+4. Begin your handler like this:
+
+```
+wait_for_vertical_blank
+        lda VCOUNT                  ; $D40B
+        cmp #124                    ; line 248
+        bcc wait_for_vertical_blank
+        pla
+        rti
+vertical_blank_handler
+        pha
+        lda VCOUNT
+        cmp #124
+        bcc wait_for_vertical_blank
+        txa                         ; and so on, as above
+```
+
+The exported programs do it this way. Your other display list interrupts can get lost, too. [stadium_band.asm](stadium_band/stadium_band.asm) shows how to notice that and make up for it in the same line: `NMIST` knows about an interrupt even if the 6502 has missed it.
+
 ## Example: EU flag
 
 ![The flag of Europe on the Atari](eu_flag/eu_flag.png)
@@ -255,12 +283,13 @@ Every one of the 99 demo songs fits into these buffers. The ROM is off anyway wh
 
 A sample has only 16 levels, so two of them go into one byte. Then Exomizer packs them. All 99 songs need about 250,000 bytes this way, and five programs have room for 220,000. So 12 songs are missing: the five with the cowbell, and some that are similar to others.
 
-**The colors.** One display list interrupt starts at the top of the screen and stays until the last line of text. For every line it takes the color of the letters and of the background from two tables. The sample interrupts go on meanwhile (`cli`), so no sample is lost.
+**The colors.** One display list interrupt starts at the top of the screen and stays until the last line of text. Every second line it takes the color of the letters and of the background from two tables. It is in [color_kernel.inc](compilations/color_kernel.inc) and runs at `$0200`.
 
 - **Shaded lines:** the background is lighter in the middle of each line of text, and the letters get darker from top to bottom.
 - **Bars:** one for the lead, one for channel 3, one for kick and bass. The louder the voice, the brighter its bar.
-- **One detail:** if a sample interrupt falls exactly on a change of color, that change comes a little late, and the left end of one line has the old color. The list is placed so that this is rare: at most one line per picture on average, measured with the first song of each program. Songs with the SID pulse have more interrupts, so it can happen more often there.
-- **CPU time:** while the interrupt runs, your program gets no time. It has the rest: the vertical blank and the lines above and below the text. `music_calculate_frame` and the bars need only a part of that.
+- **No flicker:** a sample or SID pulse interrupt would delay a change of color by a line, each time at another place. So these interrupts are off while the colors are shown. Between two changes the routine asks POKEY which timer has run out, and does the work of the player itself. On NTSC it also begins the new frame of the music, in small steps.
+- **No lost vertical blank:** a 6502 that starts an IRQ in cycle 4 of a line misses an NMI in that line completely. With the SID pulse this happened to the vertical blank about once in 1,000 frames. Now the jump at the end of the display list has an interrupt, too (`$C1`). It waits in the last line before the vertical blank, so no IRQ can start there. To see the effect in Altirra, switch on "Allow BRK/IRQ to block NMI" in the CPU settings.
+- **CPU time:** while the colors are shown, your program gets no time. It has the rest: the vertical blank and the lines above and below the text. `music_calculate_frame` and the bars need only a part of that.
 
 **Your own compilation**
 

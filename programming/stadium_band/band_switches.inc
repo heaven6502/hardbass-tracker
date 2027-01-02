@@ -1,0 +1,22 @@
+* made by make_band.py
+WITH_SID_PULSE                      = 1
+WITH_CHANNEL_3_TONES                = 1
+WITH_FILTER_BASS                    = 0
+PART_COUNT                          = 10
+KIND_KICK                           = 1
+KIND_GUITAR                         = 3
+KIND_CRASH                          = 4
+HAIR_LINES                          = 72
+HAIR_FIRST_LINE                     = 120
+LONG_REST                           = 1
+TYPED_AT_ONCE                       = 2
+LAMPS                               = 0
+DRUMMER                             = 1
+FIST                                = 2
+SNARE_SIDE                          = 3
+HAT_SIDE                            = 4
+SINGER                              = 5
+BASSIST                             = 6
+FRET_HAND                           = 7
+BASS_DRUM                           = 8
+CROWD                               = 9

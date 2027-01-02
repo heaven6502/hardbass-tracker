@@ -2531,6 +2531,16 @@ sr: Svira melodiju sa naslovom, autorom i tri pruge koje se pomeraju uz nju. Za 
 pl: Gra utwór z tytułem, autorem i trzema paskami, które poruszają się w jego rytm. Dla XL/XE z 64 KB, PAL / NTSC. OPTION wyłącza i włącza muzykę.
 cs: Hraje skladbu s názvem, autorem a třemi pruhy, které se s ní pohybují. Pro XL/XE s 64 KB, PAL / NTSC. OPTION hudbu vypíná a zapíná.
 
+en: The file is packed with the method of Exomizer. It unpacks itself, then the music starts.
+de: Die Datei ist nach dem Verfahren von Exomizer gepackt. Sie entpackt sich selbst, dann beginnt die Musik.
+fr: Le fichier est compressé avec la méthode d'Exomizer. Il se décompresse lui-même, puis la musique commence.
+it: Il file è compresso con il metodo di Exomizer. Si decomprime da solo, poi inizia la musica.
+es: El archivo está comprimido con el método de Exomizer. Se descomprime solo y después empieza la música.
+hu: A fájl az Exomizer módszerével van tömörítve. Kicsomagolja magát, aztán elindul a zene.
+sr: Datoteka je spakovana metodom programa Exomizer. Sama se raspakuje, a zatim počinje muzika.
+pl: Plik jest spakowany metodą programu Exomizer. Sam się rozpakowuje, potem zaczyna się muzyka.
+cs: Soubor je zabalen metodou programu Exomizer. Sám se rozbalí a pak začne hudba.
+
 en: Export {0}
 de: {0} exportieren
 fr: Exporter {0}

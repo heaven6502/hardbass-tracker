@@ -183,7 +183,7 @@ show_number_of_lines_is_done
         bne *-5
         lda #$22
         sta DMACTL
-        lda #$40
+        lda #$C0
         sta NMIEN
 
 main_loop
@@ -440,8 +440,19 @@ colored_sample_interrupt
 wait_17_cycles
         rts
 
+* ---- a 6502 that starts an IRQ in cycle 4 of a line misses the vertical blank interrupt completely: the music would rest for a frame.
+*      So no IRQ may start there: a display list interrupt in the last line before it waits for the vertical blank
+wait_for_vertical_blank
+        lda VCOUNT
+        cmp #124                                            ; line 248
+        bcc wait_for_vertical_blank
+        pla
+        rti
 vertical_blank_handler
         pha
+        lda VCOUNT
+        cmp #124
+        bcc wait_for_vertical_blank                         ; not yet: it is the display list interrupt
         txa
         pha
         tya
@@ -466,7 +477,8 @@ info_display_list
         .byte $42,a(STRIPE_LINES),$42,a(STRIPE_LINES),$42,a(STRIPE_LINES),$70
         .byte $42,a(STRIPE_LINES+40),$42,a(STRIPE_LINES+40),$42,a(STRIPE_LINES+40),$70
         .byte $42,a(STRIPE_LINES+80),$42,a(STRIPE_LINES+80),$42,a(STRIPE_LINES+80),$70
-        .byte $42,a(INFO_SCREEN+120),$42,a(INFO_SCREEN+160),$70,$70,$70,$70,$70,$41,a(info_display_list)
+        .byte $42,a(INFO_SCREEN+120),$42,a(INFO_SCREEN+160),$70,$70,$70,$70,$70
+        .byte $70,$70,$70,$70,$00,$C1,a(info_display_list)  ; the jump is in line 247 and has an interrupt: see wait_for_vertical_blank
         icl 'player.inc'
 PROGRAM_END                         = *
         ert *>FONT_COPY

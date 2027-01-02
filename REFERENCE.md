@@ -225,7 +225,7 @@ Songs are saved as `.json.hbs` (hard bass song). It is a text file in JSON. It b
 
 | Export | What it is |
 |---|---|
-| `.xex` | program for the Atari with title, author, time, bar and raster time |
+| `.xex` | program for the Atari with title, author, time, bar and raster time. Packed, see [The packed program](#the-packed-program) |
 | `.asm` | the same program as one MADS source file: `mads song.asm -o:song.xex` |
 | `hardbass_music.inc`, `hardbass_player.inc` | tune and player for your own program |
 | `.wav` | the song once from start to end, 44.1 kHz, without muted channels |
@@ -456,6 +456,9 @@ If a song goes over a limit, the tracker says which one, and the exports are blo
 | `rmt.js` | reads RMT songs, with a rebuild of the RMT player |
 | `player.inc` | the player for the 6502 |
 | `host.asm` | the program around it for the `.xex` and `.asm` exports |
+| `exo.js` | packs the `.xex` export |
+| `unpack_host.asm`, `exodecrunch3.inc` | unpack it on the Atari |
+| `test_packed.js` | `node test_packed.js atari 0 1`: packs all demo songs, unpacks them with the real 6502 code in a small simulator and compares the memory |
 | `songs.js`, `songs.json` | 107 of the 111 demo songs: text patterns, and the result. Fractured comes from `modules/`. A new song also needs a place in `GROUPS` in `ui.template`; `build.py` checks it |
 | `voices.js` | calculates the voices hey, oh, yeah, ah and olé for the demo songs (formant synthesis, no recordings) |
 | `presets.py`, `presets.json` | the four oldest demo songs, converted once from `../leaf3d` |
@@ -486,10 +489,16 @@ python manual.py     only after a change in MANUAL.md or img: writes manual.html
 
 `build.py` assembles `host.asm` four times (without and with `WITH_SID_PULSE` and `WITH_CHANNEL_3_TONES`) and puts the four programs into the page. The `.xex` export takes the right one and fills in the tune, so the browser needs no assembler.
 
+### The packed program
+
+`packedXexFile` in `core.js` takes the normal program (`xexFile`), makes one piece of memory of it, from `$2000` to the end of the samples, and packs it with `exo.js`. That is a packer of its own in JavaScript which writes the stream of Exomizer 3, as `exomizer mem -c -M255` does. Five programs of 18 to 46 KB came out 0.2 to 1.1 % larger than with Exomizer 3.0.2 itself.
+
+`unpack_host.asm` stands in front of the packed data. It switches off the picture, the interrupts and BASIC, copies the unpacker to `$0480`, moves the packed data down and unpacks it over itself, from the end to the start. This takes up to 1.9 million cycles, about a second. It uses `$0110-$01AB` for tables and the zero page `$A7-$A8`, `$AE-$AF`, `$FC-$FF`. Then it starts the program as if it had been loaded that way.
+
 Rules for changes:
 
 - `Player.frame()` in `core.js` and `music_calculate_frame` in `player.inc` must do the same. Change both or none.
-- New features of the player go into a conditional part. A song that does not use them must give the same `.xex` as before, byte for byte.
+- New features of the player go into a conditional part. A song that does not use them must give the same program as before (`xexFile`), byte for byte.
 - The version has two parts, for example `1.3.0001`. `1.3` is `VERSION` in `core.js`: raise it only for a real new version, by hand, and add it to [Versions](#versions). `0001` is the build number: `build.py` raises it by itself if the page has changed, and starts again at 0001 after a new `VERSION`. It reads the last number from `hardbass_tracker.html`, so do not delete that file.
 - Raise the song format only if older trackers cannot read the data any more.
 - `programming/` has its own copies of the player and of the tune `ode`. Run `python programming/build.py` after changes to them.
@@ -658,6 +667,7 @@ Also checked:
 - RMT import: the rebuilt player against the original 6502 player (`rmtplayr.asm`, all features on) in 501 different songs, the first 1,500 calls each: all POKEY registers the same. In 125 of them, the first 600 rows: 99.4 % of the bass and melody notes have the pitch that is heard; the others are mostly slides and effects without a fixed pitch.
 - Songs without tones gave the same `.xex` in 1.3 as in 1.2, byte for byte (22 songs), until the player got its new zero page in 1.3.0072. The program without the SID pulse is the same as before the SID pulse was added.
 - 1.4 gives the same `.xex`, the same tune and the same calculated sound as 1.3.0078 for the 105 songs from before (the first 9,000 frames at most). The four players without the filter bass are the same, byte for byte.
+- Packed `.xex`: all 111 demo songs unpack to the same memory as the normal program (`test_packed.js`). Three of them run in Altirra, PAL or NTSC, one also with BASIC on.
 - All 99 songs of 1.3.0075 assemble as `.asm`.
 - Tempo: Breadbin heroes over its whole length and with nine start timings, no frame lost.
 - Channel 3 has the slow clock in tone frames only, and all 39 samples are played in every frame.

@@ -4,17 +4,18 @@
 *  Keys 1 to 9 and A ... = this song, SELECT or joystick down = next song, joystick up = the one before, START = from the start, OPTION = music off and on
 *  A song is unpacked when it is chosen: its tables to TABLE_BUFFER, its samples to SAMPLE_BUFFER, the RAM under the OS ROM. pack_songs.py packs them
 *
+*  $0200-$047F  colors of the lines: the program, color_kernel.inc
 *  $0110-$01AB  tables of the unpacker, below the stack        $1C00-$1FFF  letters, copied from the OS
 *  $0480-$05FF  colors of the lines                            $2000-$23FF  this program
 *  $0600-$10FF  tables of the song that plays                  $2400-$CFFF  all packed songs
 *  $1100-$1BFF  screen, unpacker, player                       $D800-$FFF9  samples of the song that plays
 *
 *  The colors: a display list interrupt starts at the top of the screen and stays until the last line. It takes the colors of every second line
-*  from two tables, by VCOUNT. The sample interrupts go on meanwhile: they may be late by a few cycles, but none is lost
+*  from two tables, by VCOUNT. No other interrupt may come meanwhile, because it would make a color late, and that flickers.
+*  So color_kernel.inc looks after the timers of the player by itself, whenever there is time between two colors
 * ============================================================================
 RTCLOK                              = 20
 SDMCTL                              = $022F
-COLPF0                              = $D016
 COLPF1                              = $D017
 COLPF2                              = $D018
 COLBK                               = $D01A
@@ -39,6 +40,8 @@ NMIVEC                              = $FFFA
 OS_FONT                             = $E000
 LOW_PART                            = $1100                 ; screen, unpacker and player run here ...
 LOW_PART_PAGES                      = 11
+KERNEL                              = $0200                 ; the colors of the lines: 2.5 pages, in the same way
+KERNEL_PAGES                        = 3
 FONT_COPY                           = $1C00                 ; 1 KB, must start at a multiple of 1024
 * ---- the file is loaded while the OS ROM is on. So what belongs under it is loaded here first, and copied by copy_under_rom
 LOAD_SONGS_PART_2                   = $2000
@@ -60,6 +63,19 @@ bar_number                          = $8E
 bar_line                            = $90                   ; 3 bytes: where the bars are
 bar_phase                           = $93                   ; 3 bytes: place in the movement
 bar_level                           = $96                   ; 3 bytes: brightness, 0 to 3
+* ---- only while the colors are shown. The unpacker uses $A7, $A8, $AE, $AF and $FC up
+kernel_sample_page                  = $99                   ; word: page of the samples; its low byte is always 0
+kernel_copies                       = $9A                   ; 9 numbers from the code of the player, in the order of place_in_player:
+kernel_sample_index                 = $9B                   ; low byte of the address of the next sample
+kernel_confirm_1                    = $9C
+kernel_confirm_2                    = $9D
+kernel_half_wave                    = $9E                   ; bit 7: which one is next
+kernel_half_wave_pitches            = $9F                   ; 4 bytes
+kernel_samples_left                 = $A3                   ; NTSC: until the next frame of the music
+kernel_end                          = $A4
+kernel_changes_left                 = $A5
+kernel_tick_step                    = $A6                   ; NTSC: low byte of the address of the next step, 0 = nothing to do
+kernel_place                        = $A9                   ; word
 * ---- tables below the program
 DECRUNCH_TABLE                      = $0110                 ; 156 bytes, only while unpacking. Not $0100: the unpacker reads from DECRUNCH_TABLE-1,x, and $FF,x would stay in the zero page
 text_color                          = $0480                 ; for every value of VCOUNT: color of the letters ...
@@ -87,14 +103,17 @@ display_list
         .byte $00,$30,$47,<title_line,>title_line,$50                    ; the list starts here so that on PAL a sample interrupt never falls on a change of the background
         .byte $42,<song_lines,>song_lines
         :SONG_COUNT-1 .byte $02
-        :21-SONG_COUNT .byte $70
+        :21-SONG_COUNT .byte $42,<empty_line,>empty_line    ; not just empty lines: every row has to take the same time from the color routine
         .byte $42,<credit_line,>credit_line
-        .byte $30,$42,<status_line,>status_line,$41,<display_list,>display_list
+        .byte $30,$42,<status_line,>status_line
+        .byte $70,$70,$C1,<display_list,>display_list       ; the last line before the vertical blank has an interrupt, too: see wait_for_vertical_blank
         ert >display_list<>>[*-1]
 title_line
         icl 'title.inc'
 song_lines
         icl 'song_names.inc'
+empty_line
+        :36 .byte 0                                         ; the other 4 are the spaces at the start of the next line
 credit_line
         dta d'    made with AI in Hardbass Tracker    '
         ert *-credit_line<>40
@@ -111,39 +130,53 @@ bar_count_text
 bar_shades                          .byte 0,0,0,2,2,0,0,0, 0,0,2,4,4,2,0,0, 0,2,4,6,6,4,2,0, 2,4,6,8,8,6,4,2
 bar_movement                        .byte sin(57,48,128)
 
-* ---- display list interrupt: the colors of all lines
-line_colors_handler
-        pha
-        txa
-        pha
-        tya
-        pha
-        tsx
-        lda $0104,x
-        and #4                                              ; has it hit a sample interrupt? Then that one must end first: wait for the next line with an interrupt
-        bne line_colors_are_done
-        lda #$40                                            ; no more of them in this frame
-        sta NMIEN
-        cli                                                 ; the samples go on
-line_colors_loop
-        ldx VCOUNT
-        lda text_color,x
-        ldy background_color,x
-        sta WSYNC
-        sty COLBK
-        sty COLPF2
-        sta COLPF1
-        sta COLPF0
-        cpx #LAST_VCOUNT
-        bcc line_colors_loop
-        inc colors_are_done
-line_colors_are_done
-        pla
-        tay
-        pla
-        tax
-        pla
-        rti
+* ---- the color routine has its own copies of the numbers that change in the code of the player
+take_over_from_player
+        ldx #8
+take_over_loop
+        jsr find_place_in_player
+        lda (kernel_place),y
+        sta kernel_copies,x
+        dex
+        bpl take_over_loop
+        sty kernel_sample_page
+        sty kernel_tick_step
+        lda samples_until_next_tick
+        ldy music_runs_on_ntsc
+        bne *+4
+        lda #$FF                                            ; PAL: the vertical blank counts
+        sta kernel_samples_left
+        rts
+give_back_to_player
+        ldx #8
+give_back_loop
+        jsr find_place_in_player
+        lda kernel_copies,x
+        sta (kernel_place),y
+        dex
+        bpl give_back_loop
+        lda kernel_samples_left                             ; PAL: nobody needs it
+        sta samples_until_next_tick
+        rts
+find_place_in_player
+        lda place_in_player_low,x
+        sta kernel_place
+        lda place_in_player_high,x
+        sta kernel_place+1
+        ldy #0
+        rts
+place_in_player_low                 .byte <[sample_address+1],<[sample_address],<[timer_4_confirm_value_1],<[timer_4_confirm_value_2],<[switch_half_wave+1],<[load_first_half_wave_low+1],<[load_first_half_wave_high+1],<[load_second_half_wave_low+1],<[load_second_half_wave_high+1]
+place_in_player_high                .byte >[sample_address+1],>[sample_address],>[timer_4_confirm_value_1],>[timer_4_confirm_value_2],>[switch_half_wave+1],>[load_first_half_wave_low+1],>[load_first_half_wave_high+1],>[load_second_half_wave_low+1],>[load_second_half_wave_high+1]
+copy_kernel_down
+        ldx #0                                              ; the ROM and the variables of the OS are not needed any more
+copy_kernel_loop
+        .rept KERNEL_PAGES,#
+        lda LOW_PART_UNDER_ROM+[LOW_PART_PAGES+:1]*256,x
+        sta KERNEL+:1*256,x
+        .endr
+        inx
+        bne copy_kernel_loop
+        rts
 
 * ---- the player, and its list with only one song: the one in the buffers
 music_song_list
@@ -153,7 +186,11 @@ bars_of_this_song                   = compare_with_bar_count+1
         ert *>LOW_PART+LOW_PART_PAGES*256
         ert *>FONT_COPY
 
-        org LOAD_LOW_PART+LOW_PART_PAGES*256
+        org KERNEL,LOAD_LOW_PART+LOW_PART_PAGES*256
+        icl 'color_kernel.inc'
+        ert *>text_color
+
+        org LOAD_LOW_PART+[LOW_PART_PAGES+KERNEL_PAGES]*256
 copy_under_rom
         lda #0                                              ; screen off: the rest of the file is loaded over the screen of the OS
         sta SDMCTL
@@ -178,7 +215,7 @@ copy_songs_loop
         inc copy_songs_loop+5
         dex
         bne copy_songs_loop
-        ldx #LOW_PART_PAGES
+        ldx #LOW_PART_PAGES+KERNEL_PAGES
 copy_low_part_loop
         lda LOAD_LOW_PART,y
         sta LOW_PART_UNDER_ROM,y
@@ -238,6 +275,7 @@ copy_down_loop
         inc copy_down_loop+5
         dey
         bne copy_down_loop
+        jsr copy_kernel_down
         lda #<interrupt_handler
         sta NMIVEC
         lda #>interrupt_handler
@@ -332,7 +370,6 @@ silence_loop
         sta COLBK
         lda #$0C
         sta COLPF1
-        sta COLPF0
         lda #<song_lines                                    ; an arrow in front of this song
         sta screen_pointer
         lda #>song_lines

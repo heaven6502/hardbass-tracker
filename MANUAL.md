@@ -455,7 +455,7 @@ It needs an instrument that is set to **Chords from the list**. New songs have o
 
 | Export | What you get |
 |---|---|
-| **Export .xex** | a program for the Atari. It shows title, author, time, bar and raster time. OPTION switches the music off and on |
+| **Export .xex** | a program for the Atari. It shows title, author, time, bar and raster time. OPTION switches the music off and on. The file is packed and unpacks itself in about a second |
 | **Export .asm** | the same program as MADS source. The window shows the command to assemble it |
 | **Export hardbass_music.inc** and **hardbass_player.inc** | tune and player for your own program. Always export both together: the player is made for the tune. How to use them is in the [programming guide](programming/README.md) |
 | **Export .wav** | the song once from start to end, 44.1 kHz |

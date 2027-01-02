@@ -36,7 +36,7 @@ def song(path, folder):
     a, b = pack_block(data, TABLE_BUFFER, folder), pack_block(half, at, folder); return dict(title=title, tables=a, samples=b, header=header, half=at, frames=len(frames), raw=len(data) + (len(frames) - 1) // 6 * 256 + ((len(frames) - 1) % 6 + 1) * 39)
 
 def pack(title, out, paths):
-    assert len(paths) <= 21, 'more than 21 songs do not fit on the screen'; assert len(title) <= 20, 'the title is too long'; os.makedirs(out, exist_ok=True)
+    assert len(paths) <= 21, 'more than 21 songs do not fit on the screen'; assert len(title) <= 20 and title.isascii() and title == title.upper(), 'the title is too long, or has small letters'; os.makedirs(out, exist_ok=True)
     with tempfile.TemporaryDirectory() as t: songs = [song(p, t.replace('\\', '/')) for p in paths]
     data = b''
     for s in songs: data += s['samples'] + s['tables']; s['end'] = SONGS_START + len(data); print(f"{s['title'][:44]:44} {s['raw']:6} -> {len(s['tables']) + len(s['samples']):5}")
@@ -48,7 +48,7 @@ def pack(title, out, paths):
     for name, f in (('packed_song_end', 'end'), ('header_address', 'header'), ('half_bytes', 'half')):
         for part in ('low', 'high'): o += f'{name}_{part}\n' + ''.join(f'        .byte {"<" if part == "low" else ">"}${s[f]:04X}\n' for s in songs)
     o += 'sample_frame_count\n' + ''.join(f"        .byte {s['frames'] & 255}\n" for s in songs) + 'song_key_codes\n' + ''.join(f'        .byte ${KEYS[key[i]]:02X}                                         ; {key[i]}\n' for i in range(len(songs)))
-    names = '* made by pack_songs.py: one line of 40 characters for each song\n'; open(out + '/title.inc', 'w', newline='\n').write(f"        dta d'{title.center(20)}'\n")
+    names = '* made by pack_songs.py: one line of 40 characters for each song\n'; open(out + '/title.inc', 'w', newline='\n').write('* made by pack_songs.py: the title, +$40 = with the color of the other letters\n        .byte ' + ','.join(str(ord(c) + 32) for c in title.center(20)) + '\n')
     for i, s in enumerate(songs):
         name = s['title'].replace(chr(39), chr(96)); name = name if len(name) < 35 else name.split(' (')[0]; line = f"  {key[i]}  {name}"[:39].ljust(40); names += f"        dta d'{line}'\n"
     open(out + '/packed_song_tables.inc', 'w', newline='\n').write(o); open(out + '/song_names.inc', 'w', newline='\n').write(names)

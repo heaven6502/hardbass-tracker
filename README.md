@@ -18,7 +18,7 @@ A music tracker for the Atari XL/XE in one HTML file: hard kick and bass samples
 | **Lead** | one voice with exact 16 bit pitch: arpeggios, chords, glide, vibrato, ADSR, and a pulse sound like the C64's SID. Or a deep [filter bass](MANUAL.md#filter-bass) that plays on under the kick |
 | **Drums** | hats, claps and toms, or a second melody |
 | **Demo songs** | 111 in 11 groups with a search, from hard trance to metal, Latin, karate games and film music |
-| **Export** | `.xex` for the Atari, `.asm` for MADS, two include files for your own program, `.wav` |
+| **Export** | `.xex` for the Atari, packed, `.asm` for MADS, two include files for your own program, `.wav` |
 | **Import** | Amiga `.mod`, FastTracker `.xm` and RMT songs (experimental: an arrangement, not a copy) |
 | **Page** | nine languages, [seven colour themes](#colour-themes), tooltips, also for phones and tablets |
 
@@ -77,3 +77,5 @@ You need Python 3 and [MADS](https://github.com/tebe6502/Mad-Assembler). `build.
 ## Credits
 
 Vibe coded by Heaven based on HARD's hard bass routine.
+
+Exported programs are packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer/wiki/Home) by Magnus Lind and contain an altered version of its unpacker.
