@@ -2,6 +2,11 @@
 
 What is new in each release. The packages are on the [release page](https://github.com/heaven6502/hardbass-tracker/releases).
 
+## 1.4.0011 (2027-01-02)
+
+- Fixed: the piano on the screen shows the octave of the new channel at once when you click into another column. Before, it kept the old octave until you used the arrow keys or chose a sound. The notes written were always the ones the keys showed, so your songs are not affected.
+- The player and the exported programs have not changed.
+
 ## 1.4.0010 (2027-01-02)
 
 - New: the `.xex` export is packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer) by Magnus Lind. The file unpacks itself in about a second, then the music starts. The 111 demo songs are 40 to 73 % of their size before, 4.7 KB on average.
