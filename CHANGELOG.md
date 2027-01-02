@@ -4,7 +4,7 @@ What is new in each release. The packages are on the [release page](https://gith
 
 ## 1.4.0010 (2027-01-02)
 
-- New: the `.xex` export is packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer/wiki/Home) by Magnus Lind. The file unpacks itself in about a second, then the music starts. The 111 demo songs are 40 to 73 % of their size before, 4.7 KB on average.
+- New: the `.xex` export is packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer) by Magnus Lind. The file unpacks itself in about a second, then the music starts. The 111 demo songs are 40 to 73 % of their size before, 4.7 KB on average.
 - Fixed: exported programs (.xex and .asm) could lose a vertical blank now and then, and the music rested for a frame. It happened with the SID pulse, about once in 1,000 to 3,000 frames, measured in Altirra with "Allow BRK/IRQ to block NMI". That option imitates the real processor. Export your songs again to get the fix.
 - Fixed: the colors of the [five compilations](programming/README.md#compilations) do not flicker any more, and the vertical blank is never lost there.
 - New example `stadium_band`: three long-haired Peeks play Stadium lights, in time with the music.

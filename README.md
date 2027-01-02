@@ -78,4 +78,4 @@ You need Python 3 and [MADS](https://github.com/tebe6502/Mad-Assembler). `build.
 
 Vibe coded by Heaven based on HARD's hard bass routine.
 
-Exported programs are packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer/wiki/Home) by Magnus Lind and contain an altered version of its unpacker.
+Exported programs are packed with the method of [Exomizer](https://bitbucket.org/magli143/exomizer) by Magnus Lind and contain an altered version of its unpacker.
